@@ -185,7 +185,7 @@ impl<'a> Data<'a> {
             "cache_write": write,
             "reasoning": self.usage.iter().filter_map(|(u, _)| u.reasoning).reduce(|a, b| a + b),
             "responses": self.usage.len(),
-            "cache_hit_rate": (prompt > 0).then(|| read as f64 / prompt as f64),
+            "cache_hit_rate": (prompt > 0).then_some(read as f64 / prompt as f64),
         })
     }
 
