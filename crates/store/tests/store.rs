@@ -673,18 +673,29 @@ fn child_writer() {
     write_some(Path::new(&db), std::process::id());
 }
 
+/// The store gives up after a second so that a hook never holds up the agent. Sixteen writers on a slow
+/// disk can reach that limit: what must hold is that a refused write can be repeated and nothing is lost.
+fn patiently<T>(mut f: impl FnMut() -> Result<T, String>) -> T {
+    let start = std::time::Instant::now();
+    loop {
+        match f() {
+            Err(e) if e.contains("locked") && start.elapsed().as_secs() < 60 => {}
+            other => return other.unwrap(),
+        }
+    }
+}
+
 fn write_some(db: &Path, who: u32) {
     for i in 0..20 {
         // Like a hook: open, work, close.
-        let s = Store::open_at(db).unwrap();
+        let s = patiently(|| Store::open_at(db));
         let text = format!("{who} {i} ").repeat(500);
-        let r = s.put("p", &text, &Config::default()).unwrap();
-        s.add_event(&event(now(), &who.to_string(), 100, 10, 1))
-            .unwrap();
-        s.add_usage(&[usage(now(), &who.to_string(), &i.to_string(), "m")])
-            .unwrap();
-        s.mark_seen(&who.to_string(), "k", "h", &r).unwrap();
-        assert_eq!(s.get("p", &r).unwrap().unwrap(), text);
+        let who = who.to_string();
+        let r = patiently(|| s.put("p", &text, &Config::default()));
+        patiently(|| s.add_event(&event(now(), &who, 100, 10, 1)));
+        patiently(|| s.add_usage(&[usage(now(), &who, &i.to_string(), "m")]));
+        patiently(|| s.mark_seen(&who, "k", "h", &r));
+        assert_eq!(patiently(|| s.get("p", &r)).unwrap(), text);
     }
 }
 
