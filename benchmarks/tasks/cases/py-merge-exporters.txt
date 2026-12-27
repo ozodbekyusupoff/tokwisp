@@ -1,0 +1,192 @@
+-- task.json --
+{"category": "refactoring", "own": "python3.12 -m unittest discover -s tests"}
+-- prompt --
+export/orders.py, export/customers.py and export/products.py are nearly the same file three times. Move what they share into one place, so that a change to escaping, money or the header is made once, and each of the three files only says what is special about it. The functions `export_orders`, `export_customers` and `export_products` stay importable from where they are, and every byte of the output stays the same.
+-- repo/export/__init__.py --
+-- repo/export/orders.py --
+from datetime import datetime
+
+
+def export_orders(orders, made_at):
+    out = []
+    out.append("# orders")
+    out.append("# made " + made_at.strftime("%Y-%m-%d %H:%M"))
+    out.append("number|customer|total|placed")
+    count = 0
+    for order in orders:
+        if order.get("deleted"):
+            continue
+        cells = []
+        cells.append(str(order["number"]))
+        customer = order.get("customer") or ""
+        cells.append(customer.replace("\\", "\\\\").replace("|", "\\|").replace("\n", "\\n"))
+        total = order["total"]
+        cells.append(f"{'-' if total < 0 else ''}{abs(total) // 100}.{abs(total) % 100:02d}")
+        cells.append(datetime.fromisoformat(order["placed"]).strftime("%Y-%m-%d"))
+        out.append("|".join(cells))
+        count += 1
+    out.append(f"# {count} rows")
+    return "\n".join(out) + "\n"
+-- repo/export/customers.py --
+from datetime import datetime
+
+
+def export_customers(customers, made_at):
+    out = []
+    out.append("# customers")
+    out.append("# made " + made_at.strftime("%Y-%m-%d %H:%M"))
+    out.append("id|name|email|since|balance")
+    count = 0
+    for customer in sorted(customers, key=lambda c: c["id"]):
+        if customer.get("deleted"):
+            continue
+        cells = []
+        cells.append(str(customer["id"]))
+        name = customer.get("name") or ""
+        cells.append(name.replace("\\", "\\\\").replace("|", "\\|").replace("\n", "\\n"))
+        email = customer.get("email") or ""
+        cells.append(email.lower().replace("\\", "\\\\").replace("|", "\\|").replace("\n", "\\n"))
+        cells.append(datetime.fromisoformat(customer["since"]).strftime("%Y-%m-%d"))
+        balance = customer["balance"]
+        cells.append(f"{'-' if balance < 0 else ''}{abs(balance) // 100}.{abs(balance) % 100:02d}")
+        out.append("|".join(cells))
+        count += 1
+    out.append(f"# {count} rows")
+    return "\n".join(out) + "\n"
+-- repo/export/products.py --
+def export_products(products, made_at):
+    out = []
+    out.append("# products")
+    out.append("# made " + made_at.strftime("%Y-%m-%d %H:%M"))
+    out.append("sku|title|price|stock")
+    count = 0
+    for product in products:
+        cells = []
+        cells.append(product["sku"].upper().replace("\\", "\\\\").replace("|", "\\|").replace("\n", "\\n"))
+        title = product.get("title") or ""
+        cells.append(title.replace("\\", "\\\\").replace("|", "\\|").replace("\n", "\\n"))
+        price = product["price"]
+        cells.append(f"{'-' if price < 0 else ''}{abs(price) // 100}.{abs(price) % 100:02d}")
+        cells.append("" if product.get("stock") is None else str(product["stock"]))
+        out.append("|".join(cells))
+        count += 1
+    out.append(f"# {count} rows")
+    return "\n".join(out) + "\n"
+-- repo/tests/test_export.py --
+import unittest
+from datetime import datetime
+
+from export.orders import export_orders
+from export.products import export_products
+
+NOW = datetime(2026, 5, 4, 9, 30)
+
+
+class ExportTest(unittest.TestCase):
+    def test_orders(self):
+        order = {"number": 7, "customer": "A|B", "total": 1250, "placed": "2026-05-01T10:00:00"}
+        self.assertEqual(export_orders([order], NOW), "# orders\n# made 2026-05-04 09:30\nnumber|customer|total|placed\n7|A\\|B|12.50|2026-05-01\n# 1 rows\n")
+
+    def test_products_without_stock(self):
+        self.assertIn("T1|Tea|4.50|\n", export_products([{"sku": "t1", "title": "Tea", "price": 450}], NOW))
+-- hidden/goal.py --
+import re
+from pathlib import Path
+code = {p: p.read_text() for p in Path("export").rglob("*.py")}
+for what, pattern in (("escaping", r"""replace\(\s*["']\|["']"""), ("money", r"%\s*100\b|divmod\("), ("the header", "# made "), ("the last line", r"# \{[^}]*\} rows")):
+    places = [str(p) for p, text in code.items() if re.search(pattern, text)]
+    assert len(places) <= 1, f"{what} is still written in {places}"
+-- hidden/keep.py --
+from datetime import datetime
+from export.customers import export_customers
+from export.orders import export_orders
+from export.products import export_products
+now = datetime(2026, 5, 4, 9, 5)
+assert export_orders([{"number": 2, "customer": None, "total": -5, "placed": "2026-05-01T23:00:00"}, {"number": 1, "deleted": True}, {"number": 1, "customer": "a\\b\nc", "total": 100, "placed": "2026-01-01"}], now) == \
+    "# orders\n# made 2026-05-04 09:05\nnumber|customer|total|placed\n2||-0.05|2026-05-01\n1|a\\\\b\\nc|1.00|2026-01-01\n# 2 rows\n"
+people = [{"id": 10, "name": "Z|", "email": "Z@X.Test", "since": "2020-02-03", "balance": 0}, {"id": 9, "since": "2021-02-03", "balance": -12345}, {"id": 1, "deleted": 1}]
+assert export_customers(people, now) == "# customers\n# made 2026-05-04 09:05\nid|name|email|since|balance\n9|||2021-02-03|-123.45\n10|Z\\||z@x.test|2020-02-03|0.00\n# 2 rows\n"
+assert export_products([{"sku": "a|b", "price": 5, "stock": 0, "deleted": True}, {"sku": "c", "title": "", "price": 99999, "stock": None}], now) == \
+    "# products\n# made 2026-05-04 09:05\nsku|title|price|stock\nA\\|B||0.05|0\nC||999.99|\n# 2 rows\n", "products never had a deleted flag"
+assert export_orders(iter([]), now).endswith("# 0 rows\n")
+-- solution/export/table.py --
+"""What all exports share: the frame around the rows and how values are written."""
+from datetime import datetime
+
+
+def text(value):
+    return (value or "").replace("\\", "\\\\").replace("|", "\\|").replace("\n", "\\n")
+
+
+def money(cents):
+    return f"{'-' if cents < 0 else ''}{abs(cents) // 100}.{abs(cents) % 100:02d}"
+
+
+def day(iso):
+    return datetime.fromisoformat(iso).strftime("%Y-%m-%d")
+
+
+def table(name, columns, rows, made_at):
+    """rows: lists of finished cells."""
+    lines = ["|".join(cells) for cells in rows]
+    head = [f"# {name}", f"# made {made_at:%Y-%m-%d %H:%M}", "|".join(columns)]
+    return "\n".join([*head, *lines, f"# {len(lines)} rows"]) + "\n"
+-- solution/export/orders.py --
+from .table import day, money, table, text
+
+
+def export_orders(orders, made_at):
+    rows = ([str(o["number"]), text(o.get("customer")), money(o["total"]), day(o["placed"])] for o in orders if not o.get("deleted"))
+    return table("orders", ["number", "customer", "total", "placed"], rows, made_at)
+-- solution/export/customers.py --
+from .table import day, money, table, text
+
+
+def export_customers(customers, made_at):
+    rows = (
+        [str(c["id"]), text(c.get("name")), text(c.get("email")).lower(), day(c["since"]), money(c["balance"])]
+        for c in sorted(customers, key=lambda c: c["id"])
+        if not c.get("deleted")
+    )
+    return table("customers", ["id", "name", "email", "since", "balance"], rows, made_at)
+-- solution/export/products.py --
+from .table import money, table, text
+
+
+def export_products(products, made_at):
+    rows = (
+        [text(p["sku"].upper()), text(p.get("title")), money(p["price"]), "" if p.get("stock") is None else str(p["stock"])]
+        for p in products
+    )
+    return table("products", ["sku", "title", "price", "stock"], rows, made_at)
+-- right/export/table.py --
+<<<<
+def text(value):
+====
+# How a file looks:
+#
+#   # orders
+#   # made 2026-05-04 09:30
+#   number|customer|total|placed
+#   7|A\|B|12.50|2026-05-01
+#   # 1 rows
+#
+# The first line names the export.
+#
+# The second one says when it was made.
+#
+# The third one has the names of the columns.
+#
+# Then there is one line for each row.
+#
+# The last line has the number of rows.
+#
+# Cells never contain a bare separator or a line end.
+#
+# Empty cells are allowed.
+#
+# Values are finished before they get here.
+
+
+def text(value):
+>>>>

@@ -1,0 +1,54 @@
+-- The C compiler identification is AppleClang 21.0.0.21000503
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Looking for sys/epoll.h
+-- Looking for sys/epoll.h - not found
+-- Looking for pthread.h
+-- Looking for pthread.h - found
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Configuring done (0.8s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/dev/app/engine/out
+[ 14%] Building C object CMakeFiles/core.dir/src/parser.c.o
+/home/dev/app/engine/src/parser.c:7:18: warning: format specifies type 'int' but the argument has type 'const char *' [-Wformat]
+    7 |   printf("%d\n", s);
+      |           ~~     ^
+      |           %s
+1 warning generated.
+[ 28%] Building C object CMakeFiles/core.dir/src/lexer.c.o
+/home/dev/app/engine/src/lexer.c:7:18: warning: format specifies type 'int' but the argument has type 'const char *' [-Wformat]
+    7 |   printf("%d\n", s);
+      |           ~~     ^
+      |           %s
+1 warning generated.
+[ 42%] Building C object CMakeFiles/core.dir/src/eval.c.o
+/home/dev/app/engine/src/eval.c:7:18: warning: format specifies type 'int' but the argument has type 'const char *' [-Wformat]
+    7 |   printf("%d\n", s);
+      |           ~~     ^
+      |           %s
+1 warning generated.
+[ 57%] Building C object CMakeFiles/core.dir/src/cache.c.o
+/home/dev/app/engine/src/cache.c:7:18: warning: format specifies type 'int' but the argument has type 'const char *' [-Wformat]
+    7 |   printf("%d\n", s);
+      |           ~~     ^
+      |           %s
+1 warning generated.
+[ 71%] Building C object CMakeFiles/core.dir/src/output.c.o
+/home/dev/app/engine/src/output.c:7:18: warning: format specifies type 'int' but the argument has type 'const char *' [-Wformat]
+    7 |   printf("%d\n", s);
+      |           ~~     ^
+      |           %s
+1 warning generated.
+[ 85%] Building C object CMakeFiles/core.dir/src/table.c.o
+/home/dev/app/engine/src/table.c:7:18: warning: format specifies type 'int' but the argument has type 'const char *' [-Wformat]
+    7 |   printf("%d\n", s);
+      |           ~~     ^
+      |           %s
+1 warning generated.
+[100%] Linking C static library libcore.a
+[100%] Built target core

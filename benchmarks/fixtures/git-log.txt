@@ -1,0 +1,325 @@
+commit a816260a36637069900479a4c9d9dbde2bacf37a
+Author: Dev Example <dev@example.com>
+Date:   Fri Nov 20 16:15:00 2026 +0000
+
+    Cover coupon edge cases
+    
+    The old code did it once per item, which was slow for carts
+    with more than 400 lines.
+    
+    Closes #139
+
+commit 4c7c7d7b19bbd453b6c728617177dabd3d717768
+Author: Sam Reviewer <sam@example.com>
+Date:   Fri Nov 20 15:15:00 2026 +0000
+
+    Move config into one file
+
+commit 72cf0961c5c9ed15f4945f067c35b8a31d00622e
+Author: Dev Example <dev@example.com>
+Date:   Thu Nov 19 14:15:00 2026 +0000
+
+    Bump express to 4.19
+
+commit 9d76a9ada5d2b28a62c5d4ca844f9658cef2eec7
+Author: Dev Example <dev@example.com>
+Date:   Thu Nov 19 13:15:00 2026 +0000
+
+    Document the webhook format
+    
+    The old code did it once per item, which was slow for carts
+    with more than 370 lines.
+    
+    Closes #136
+
+commit d5dc932409aeefc35199069fe340081309153241
+Author: Dev Example <dev@example.com>
+Date:   Wed Nov 18 12:15:00 2026 +0000
+
+    Handle empty address book
+    
+    Signed-off-by: Dev Example <dev@example.com>
+
+commit 11166506d9103638d1fe35e3726ce74c9e99e06b
+Author: Dev Example <dev@example.com>
+Date:   Wed Nov 18 11:15:00 2026 +0000
+
+    Speed up search index build
+
+commit 9ca932be7749da6040eabf76fbc4e827d7b0bb53
+Author: Dev Example <dev@example.com>
+Date:   Tue Nov 17 10:15:00 2026 +0000
+
+    Drop support for Node 16
+    
+    The old code did it once per item, which was slow for carts
+    with more than 340 lines.
+    
+    Closes #133
+
+commit c2d2c0d22fd1056738a1557b59b6d9b610b4bd87
+Author: Dev Example <dev@example.com>
+Date:   Tue Nov 17 09:15:00 2026 +0000
+
+    Rename cart helpers
+
+commit 556062468a4548f19969b4236caa2664ba4d8388
+Author: Sam Reviewer <sam@example.com>
+Date:   Mon Nov 16 16:15:00 2026 +0000
+
+    Fix rounding error in tax totals
+
+commit 5302563c5fe1642b486012f5c05817eaafa8ba54
+Author: Dev Example <dev@example.com>
+Date:   Mon Nov 16 15:15:00 2026 +0000
+
+    Add retry to upload queue
+    
+    The old code did it once per item, which was slow for carts
+    with more than 310 lines.
+    
+    Closes #130
+    
+    Signed-off-by: Dev Example <dev@example.com>
+
+commit a02d38b38690a3e0a9e36a0f99183a2769a421ba
+Author: Dev Example <dev@example.com>
+Date:   Sun Nov 15 14:15:00 2026 +0000
+
+    Cover coupon edge cases
+
+commit 0dd7db00de4d28ca4260825dc3e9fa60866c1d36
+Author: Dev Example <dev@example.com>
+Date:   Sun Nov 15 13:15:00 2026 +0000
+
+    Move config into one file
+
+commit f264b2d461ecf7acc94873be02ade4bc11821461
+Author: Dev Example <dev@example.com>
+Date:   Sat Nov 14 12:15:00 2026 +0000
+
+    Bump express to 4.19
+    
+    The old code did it once per item, which was slow for carts
+    with more than 280 lines.
+    
+    Closes #127
+
+commit 3c3712e666acd8569c5fa42c4da19f6261116385
+Author: Dev Example <dev@example.com>
+Date:   Sat Nov 14 11:15:00 2026 +0000
+
+    Document the webhook format
+
+commit a42bb0639f17458eeff351d7437e8bf9a6df3ac9
+Author: Dev Example <dev@example.com>
+Date:   Fri Nov 13 10:15:00 2026 +0000
+
+    Handle empty address book
+    
+    Signed-off-by: Dev Example <dev@example.com>
+
+commit 2148a4e58009c553406dccf9cac03828299b3a8d
+Author: Sam Reviewer <sam@example.com>
+Date:   Fri Nov 13 09:15:00 2026 +0000
+
+    Speed up search index build
+    
+    The old code did it once per item, which was slow for carts
+    with more than 250 lines.
+    
+    Closes #124
+
+commit 8dd8170697ce19ee615f625c74cd1e89c38b89f5
+Author: Dev Example <dev@example.com>
+Date:   Thu Nov 12 16:15:00 2026 +0000
+
+    Drop support for Node 16
+
+commit 59402888e213665c5d2edc2689d38d54b8b5c5b1
+Author: Dev Example <dev@example.com>
+Date:   Thu Nov 12 15:15:00 2026 +0000
+
+    Rename cart helpers
+
+commit 2e551f2a0f9ad53ecdb8beee74f792b3b3918e16
+Author: Dev Example <dev@example.com>
+Date:   Wed Nov 11 14:15:00 2026 +0000
+
+    Fix rounding error in tax totals
+    
+    The old code did it once per item, which was slow for carts
+    with more than 220 lines.
+    
+    Closes #121
+
+commit cd7b2c421c9d95f5805a5adceae3742f6f1468e9
+Author: Dev Example <dev@example.com>
+Date:   Wed Nov 11 13:15:00 2026 +0000
+
+    Add retry to upload queue
+    
+    Signed-off-by: Dev Example <dev@example.com>
+
+commit 1ba167d72ceb01e9fcd0388e2bdb15b51db3ae08
+Author: Dev Example <dev@example.com>
+Date:   Tue Nov 10 12:15:00 2026 +0000
+
+    Cover coupon edge cases
+
+commit 4b8027fbdf9ef22d50c4fddc6473904c9ca99bf6
+Author: Dev Example <dev@example.com>
+Date:   Tue Nov 10 11:15:00 2026 +0000
+
+    Move config into one file
+    
+    The old code did it once per item, which was slow for carts
+    with more than 190 lines.
+    
+    Closes #118
+
+commit b1403b94b6d9d270705413e862ad3b24b05175fe
+Author: Sam Reviewer <sam@example.com>
+Date:   Mon Nov 9 10:15:00 2026 +0000
+
+    Bump express to 4.19
+
+commit 556140dc2a6d1be5772a353ce6abe7d2a4e429a3
+Author: Dev Example <dev@example.com>
+Date:   Mon Nov 9 09:15:00 2026 +0000
+
+    Document the webhook format
+
+commit 2837d9ee87aa11057a910ee6976f9d379fbcc9a0
+Author: Dev Example <dev@example.com>
+Date:   Sun Nov 8 16:15:00 2026 +0000
+
+    Handle empty address book
+    
+    The old code did it once per item, which was slow for carts
+    with more than 160 lines.
+    
+    Closes #115
+    
+    Signed-off-by: Dev Example <dev@example.com>
+
+commit 99158d969fa8b24643e526d128c0245eaf78e460
+Author: Dev Example <dev@example.com>
+Date:   Sun Nov 8 15:15:00 2026 +0000
+
+    Speed up search index build
+
+commit d6db8a962faef71d838dbb3d27795c3f66e8fc53
+Author: Dev Example <dev@example.com>
+Date:   Sat Nov 7 14:15:00 2026 +0000
+
+    Drop support for Node 16
+
+commit 725f4c52e1d52a117b266d73075c6ccd933852ef
+Author: Dev Example <dev@example.com>
+Date:   Sat Nov 7 13:15:00 2026 +0000
+
+    Rename cart helpers
+    
+    The old code did it once per item, which was slow for carts
+    with more than 130 lines.
+    
+    Closes #112
+
+commit 546d6e2c0e09c2cd99accce40c167a0a59489cc7
+Author: Dev Example <dev@example.com>
+Date:   Fri Nov 6 12:15:00 2026 +0000
+
+    Fix rounding error in tax totals
+
+commit 2a072848b8c7209db9b9800c05c54541212af8d4
+Author: Sam Reviewer <sam@example.com>
+Date:   Fri Nov 6 11:15:00 2026 +0000
+
+    Add retry to upload queue
+    
+    Signed-off-by: Dev Example <dev@example.com>
+
+commit 04047c1e74d251390e310d55b1b558b9b37aefdb
+Author: Dev Example <dev@example.com>
+Date:   Thu Nov 5 10:15:00 2026 +0000
+
+    Cover coupon edge cases
+    
+    The old code did it once per item, which was slow for carts
+    with more than 100 lines.
+    
+    Closes #109
+
+commit 682b44fcbb723290ba1ea731d451ecc0408d2d3a
+Author: Dev Example <dev@example.com>
+Date:   Thu Nov 5 09:15:00 2026 +0000
+
+    Move config into one file
+
+commit 9dca831cbb67ab9f266d44a5860effa60f322781
+Author: Dev Example <dev@example.com>
+Date:   Wed Nov 4 16:15:00 2026 +0000
+
+    Bump express to 4.19
+
+commit fea2caadfec1361eec6dfef91c111313e713e173
+Author: Dev Example <dev@example.com>
+Date:   Wed Nov 4 15:15:00 2026 +0000
+
+    Document the webhook format
+    
+    The old code did it once per item, which was slow for carts
+    with more than 70 lines.
+    
+    Closes #106
+
+commit b3399d2d7837c6d499e21cd6b512bd3b5acf0d88
+Author: Dev Example <dev@example.com>
+Date:   Tue Nov 3 14:15:00 2026 +0000
+
+    Handle empty address book
+    
+    Signed-off-by: Dev Example <dev@example.com>
+
+commit dd75e2cd45471cab3ac11a949c33d621df602d9d
+Author: Dev Example <dev@example.com>
+Date:   Tue Nov 3 13:15:00 2026 +0000
+
+    Speed up search index build
+
+commit a9541848ab367657c7923049ea2f52fcf574f218
+Author: Sam Reviewer <sam@example.com>
+Date:   Mon Nov 2 12:15:00 2026 +0000
+
+    Drop support for Node 16
+    
+    The old code did it once per item, which was slow for carts
+    with more than 40 lines.
+    
+    Closes #103
+
+commit 6161b8fdacf1c06a8f3feb9de534484e311a441d
+Author: Dev Example <dev@example.com>
+Date:   Mon Nov 2 11:15:00 2026 +0000
+
+    Rename cart helpers
+
+commit b1c64cb3aba59974526bdc5cb84d2d3597348d8e
+Author: Dev Example <dev@example.com>
+Date:   Sun Nov 1 10:15:00 2026 +0000
+
+    Fix rounding error in tax totals
+
+commit 1179128b107b8420ecb1c822ac420ab00e9a847b
+Author: Dev Example <dev@example.com>
+Date:   Sun Nov 1 09:15:00 2026 +0000
+
+    Add retry to upload queue
+    
+    The old code did it once per item, which was slow for carts
+    with more than 10 lines.
+    
+    Closes #100
+    
+    Signed-off-by: Dev Example <dev@example.com>

@@ -1,0 +1,87 @@
+commit 9b810487bb2ab4b18b1b5fe31fbecece66b9925a
+Author: Dev Example <dev@example.com>
+Date:   Sun Dec 27 15:49:25 2026 +0500
+
+    Add lockfile
+---
+ src/cart.js  | 9 ++++++---
+ src/queue.js | 3 ++-
+ src/tax.js   | 9 ++++++---
+ 3 files changed, 14 insertions(+), 7 deletions(-)
+
+diff --git a/src/cart.js b/src/cart.js
+index d85c2e5..ff630f2 100644
+--- a/src/cart.js
++++ b/src/cart.js
+@@ -1,5 +1,6 @@
+ export function cartStep0(input) {
+-  const value = input + 0;
++  const value = input + 0; // checked
++  if (Number.isNaN(value)) throw new Error('not a number');
+   return value;
+ }
+ 
+@@ -48,7 +49,8 @@ export function cartStep9(input) {
+   return value;
+ }
+ 
+-export function cartStep10(input) {
++export function cartStep10(input) { // checked
++  if (Number.isNaN(value)) throw new Error('not a number');
+   const value = input + 10;
+   return value;
+ }
+@@ -97,7 +99,8 @@ export function cartStep19(input) {
+   const value = input * 15 + 96;
+   return value;
+ }
+-
++ // checked
++  if (Number.isNaN(value)) throw new Error('not a number');
+ export function cartStep20(input) {
+   const value = input + 20;
+   return value;
+diff --git a/src/queue.js b/src/queue.js
+index f593167..b46b634 100644
+--- a/src/queue.js
++++ b/src/queue.js
+@@ -29,7 +29,8 @@ export function queueStep5(input) {
+ }
+ 
+ export function queueStep6(input) {
+-  const value = input + 6;
++  const value = input + 6; // checked
++  if (Number.isNaN(value)) throw new Error('not a number');
+   return value;
+ }
+ 
+diff --git a/src/tax.js b/src/tax.js
+index 000e59c..ad899f5 100644
+--- a/src/tax.js
++++ b/src/tax.js
+@@ -9,11 +9,13 @@ export function taxStep1(input) {
+ }
+ 
+ export function taxStep2(input) {
+-  const value = input + 2;
++  const value = input + 2; // checked
++  if (Number.isNaN(value)) throw new Error('not a number');
+   return value;
+ }
+ 
+-export function taxStep3(input) {
++export function taxStep3(input) { // checked
++  if (Number.isNaN(value)) throw new Error('not a number');
+   const value = input + 3;
+   return value;
+ }
+@@ -147,7 +149,8 @@ export function taxStep29(input) {
+   const value = input + 29;
+   return value;
+ }
+-
++ // checked
++  if (Number.isNaN(value)) throw new Error('not a number');
+ export function taxStep30(input) {
+   const value = input + 30;
+   return value;

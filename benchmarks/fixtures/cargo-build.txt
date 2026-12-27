@@ -1,0 +1,79 @@
+    Updating crates.io index
+     Locking 35 packages to highest compatible versions
+   Compiling proc-macro2 v1.0.112
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling memchr v2.8.4
+   Compiling utf8parse v0.2.2
+   Compiling serde_core v1.0.230
+   Compiling zmij v1.0.23
+   Compiling is_terminal_polyfill v1.70.2
+   Compiling colorchoice v1.0.6
+   Compiling anstyle-query v1.1.6
+   Compiling anstyle v1.0.15
+   Compiling anstyle-parse v1.0.1
+   Compiling serde_json v1.0.157
+   Compiling heck v0.5.0
+   Compiling regex-syntax v0.8.12
+   Compiling strsim v0.11.1
+   Compiling clap_lex v1.1.2
+   Compiling anstream v1.0.1
+   Compiling anyhow v1.0.105
+   Compiling thiserror v2.0.24
+   Compiling serde v1.0.230
+   Compiling clap_builder v4.6.10
+   Compiling itoa v1.0.19
+   Compiling aho-corasick v1.1.5
+   Compiling syn v3.0.10
+   Compiling regex-automata v0.4.19
+   Compiling serde_derive v1.0.230
+   Compiling clap_derive v4.6.9
+   Compiling thiserror-impl v2.0.24
+   Compiling regex v1.13.2
+   Compiling clap v4.6.10
+   Compiling ledger v0.3.0 (/home/dev/app/ledger)
+warning: unused dependency `anyhow`
+ --> Cargo.toml:9:1
+  |
+9 | anyhow = "1"
+  | ^^^^^^^^^^^^
+  |
+  = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `anyhow`
+warning: unused dependency `clap`
+ --> Cargo.toml:8:1
+  |
+8 | clap = { version = "4", features = ["derive"] }
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+help: consider removing the dependency on `clap`
+warning: unused dependency `regex`
+  --> Cargo.toml:10:1
+   |
+10 | regex = "1"
+   | ^^^^^^^^^^^
+   |
+help: consider removing the dependency on `regex`
+warning: unused dependency `serde`
+ --> Cargo.toml:6:1
+  |
+6 | serde = { version = "1", features = ["derive"] }
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+help: consider removing the dependency on `serde`
+warning: unused dependency `serde_json`
+ --> Cargo.toml:7:1
+  |
+7 | serde_json = "1"
+  | ^^^^^^^^^^^^^^^^
+  |
+help: consider removing the dependency on `serde_json`
+warning: unused dependency `thiserror`
+  --> Cargo.toml:11:1
+   |
+11 | thiserror = "2"
+   | ^^^^^^^^^^^^^^^
+   |
+help: consider removing the dependency on `thiserror`
+warning: `ledger` (manifest) generated 6 warnings
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 7.66s

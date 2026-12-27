@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "tokwisp": {
+      "command": "tokwisp",
+      "args": [
+        "mcp"
+      ]
+    }
+  }
+}

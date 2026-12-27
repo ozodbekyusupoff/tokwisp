@@ -1,0 +1,82 @@
+---
+import data from '../data/benchmarks.json';
+import { REPO } from '../lib/site.ts';
+import type { AgentBenchmark } from '../lib/types.ts';
+import { int, pct, percent } from '../lib/format.ts';
+interface Offline { mode: string; tokenizer: string; kept: number; missing: number; captured: number; reproduced: number; fixtures: { id: string; kind: string; original: number; optimized: number }[] }
+const { agent, offline } = data as unknown as { agent: AgentBenchmark | null; offline?: Offline | null };
+const rows = offline?.fixtures.map((r) => ({ ...r, saved: pct(r.original, r.optimized) })).sort((a, b) => b.saved - a.saved) ?? [];
+const median = rows.length ? (rows[Math.floor((rows.length - 1) / 2)]!.saved + rows[Math.ceil((rows.length - 1) / 2)]!.saved) / 2 : 0;
+const untouched = rows.filter((r) => r.saved < 1).length;
+const sum = (k: 'original' | 'optimized') => rows.reduce((n, r) => n + r[k], 0);
+const signed = (n: number) => (Math.abs(n) < 0.05 ? '0%' : `${n > 0 ? '+' : '-'}${percent(Math.abs(n))}`);
+const cents = (n: number | null) => (n === null ? 'cost not known' : `$${n.toFixed(3)}`);
+---
+<section class="section border-t border-line" id="benchmarks">
+  <div class="wrap">
+    <div class="mb-14 grid items-end gap-6 lg:grid-cols-[1fr_26rem]">
+      <h2 class="h2">Measured, including where it loses.</h2>
+      <p class="lead">Two different questions. How much shorter does the text get? And does an agent still finish the job? The second one is what counts.</p>
+    </div>
+
+    <div class="space-y-16">
+      <div class="grid min-w-0 gap-x-16 gap-y-4 border-t border-line pt-8 lg:grid-cols-[22rem_minmax(0,1fr)]">
+        <h3 class="text-2xl leading-tight tracking-tight">Does the agent still finish the job?</h3>
+        {agent ? (
+          <div class="min-w-0">
+            <p class="max-w-[68ch] text-muted">{agent.tasks.length} coding tasks, {agent.runs} runs, Claude Code {agent.claude_code} with {agent.model}, effort {agent.effort}, {agent.date}. Every result is checked by tests the agent does not see.{agent.config && <Fragment> TokWisp settings that differ from the default: <code>{agent.config}</code>.</Fragment>}</p>
+            <div class="scroll mt-8" tabindex="0" role="group" aria-label="Results by setup"><table class="num w-full text-left text-[0.9375rem]">
+              <thead class="text-muted"><tr><th scope="col">Setup</th><th scope="col">Solved</th><th scope="col">Broke something</th><th scope="col">Cost</th><th scope="col">Context tokens</th><th scope="col">Tasks that cost more</th></tr></thead>
+              <tbody>
+                {agent.arms.map((a) => <tr><th scope="row" class="whitespace-nowrap">{a.name}</th><td class="whitespace-nowrap">{a.passed} of {a.runs}</td><td>{a.regressions}</td>{[a.cost, a.context].map((c) => <td class="whitespace-nowrap">{c ? <Fragment><span class:list={[c.ci95[1] < 0 && 'text-success']}>{signed(c.percent)}</span> <span class="block text-sm text-muted">{signed(c.ci95[0])} to {signed(c.ci95[1])}</span></Fragment> : a.id === 'none' ? 'baseline' : 'not known'}</td>)}<td>{a.cost ? a.cost.higher : '–'}</td></tr>)}
+              </tbody>
+            </table></div>
+            <p class="mt-4 max-w-[68ch] text-sm text-muted">Change of the total against Claude Code alone on the same tasks, with the 95% interval below it. If the interval includes 0, this benchmark shows no difference. Cost: {agent.cost_label}.{agent.arms.some((a) => a.id === 'ponytail') && ' The ponytail plugin mainly aims at less code, so its row says nothing about that aim.'}</p>
+            <details class="mt-6">
+              <summary class="min-h-11 cursor-pointer py-2 font-display font-medium">Every task, wins and losses</summary>
+              <div class="scroll" tabindex="0" role="group" aria-label="Results by task"><table class="num w-full text-left text-sm">
+                <thead class="text-muted"><tr><th scope="col">Task</th><th scope="col">Alone</th><th scope="col">{agent.main}</th><th scope="col">Cost</th></tr></thead>
+                <tbody>{agent.tasks.map((t) => <tr><th scope="row"><span class="font-mono text-[0.8125rem]">{t.id}</span></th>{[t.without, t.with].map((s) => <td class="whitespace-nowrap">{cents(s.cost)}{s.passed < s.runs && <span class="text-muted">, {s.runs === 1 ? 'not solved' : `solved ${s.passed} of ${s.runs}`}</span>}</td>)}<td>{t.without.cost && t.with.cost !== null ? signed((t.with.cost / t.without.cost - 1) * 100) : 'not known'}</td></tr>)}</tbody>
+              </table></div>
+            </details>
+            <p class="mt-6"><a class="link" href={`${REPO}/blob/main/benchmarks/results/agent.json`}>Raw data</a>, <a class="link" href={`${REPO}/blob/main/benchmarks/README.md`}>method and limits</a></p>
+          </div>
+        ) : (
+          <div class="border-l-2 border-primary pl-5">
+            <p class="font-display text-lg font-medium">Results pending</p>
+            <p class="mt-2 max-w-[62ch] text-muted">The same coding tasks are run with and without TokWisp, and each result is checked by tests the agent does not see. Until those runs are finished there is no number here, and we make no claim about agent-level savings.</p>
+          </div>
+        )}
+      </div>
+
+      <div class="border-t border-line pt-8">
+        <div class="grid gap-x-16 gap-y-4 lg:grid-cols-[22rem_minmax(0,1fr)]">
+          <h3 class="text-2xl leading-tight tracking-tight">How much shorter does the text get?</h3>
+          {rows.length ? (
+            <div class="space-y-3 text-muted">
+              <p class="max-w-[68ch]"><span class="text-text">Half of the outputs shrank by more than {percent(median)}. {untouched} of {rows.length} did not shrink at all.</span> All together, {int(sum('original'))} tokens became {int(sum('optimized'))}. No model is involved, mode is {offline!.mode}.</p>
+              <p class="max-w-[68ch]">{offline!.captured} outputs were captured from real runs, {offline!.reproduced} were reproduced in the format of the real program. {offline!.tokenizer === 'estimate' ? "Tokens are counted with TokWisp's own estimator." : `Tokens are counted with the ${offline!.tokenizer} tokenizer.`} Each output lists strings that must survive, such as a failed assertion: {offline!.kept} of {offline!.kept + offline!.missing} did.</p>
+              <p class="max-w-[68ch]">These numbers describe single outputs, not a whole session. Most of a session is other text, so expect the total saving to be much smaller. <a class="link text-text" href={`${REPO}/tree/main/benchmarks`}>Outputs, method and scripts</a></p>
+            </div>
+          ) : (
+            <div class="border-l-2 border-primary pl-5"><p class="font-display text-lg font-medium">Results pending</p><p class="mt-2 text-muted">The recorded outputs have not been measured in this build.</p></div>
+          )}
+        </div>
+        {rows.length > 0 && (
+          <Fragment>
+            <ul class="num mt-10 gap-x-12 font-mono text-[0.8125rem] max-md:max-h-[29.4rem] max-md:overflow-y-auto md:columns-2 lg:columns-3" tabindex="0" role="list" aria-label="Every measured output, sorted by how much it shrank">
+              {rows.map((r) => (
+                <li class="flex break-inside-avoid items-center gap-3 py-[0.3rem]">
+                  <span class="w-40 flex-none truncate text-muted" title={`${r.id}: ${int(r.original)} to ${int(r.optimized)} tokens`}>{r.id}</span>
+                  <svg viewBox="0 0 100 4" preserveAspectRatio="none" class="h-2 min-w-0 flex-1" aria-hidden="true"><rect width="100" height="4" fill="#232733" /><rect width={Math.min(100, 100 - r.saved)} height="4" fill="#8b5cf6" /></svg>
+                  <span class="w-12 flex-none text-right">{signed(-r.saved)}</span>
+                </li>
+              ))}
+            </ul>
+            <p class="mt-5 flex flex-wrap gap-x-6 gap-y-1 text-sm text-muted"><span class="flex items-center gap-2"><svg width="20" height="8" aria-hidden="true"><rect width="20" height="8" fill="#8b5cf6" /></svg>What is left</span><span class="flex items-center gap-2"><svg width="20" height="8" aria-hidden="true"><rect width="20" height="8" fill="#232733" /></svg>What was left out</span><span class="md:hidden">Scroll the list for all {rows.length}</span></p>
+          </Fragment>
+        )}
+      </div>
+    </div>
+  </div>
+</section>

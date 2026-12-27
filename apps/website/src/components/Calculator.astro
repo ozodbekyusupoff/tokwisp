@@ -1,0 +1,77 @@
+---
+import pricing from '../../../../packages/pricing/pricing.json';
+import { estimate } from '../lib/calc.ts';
+import { percent, usd } from '../lib/format.ts';
+interface Model { name: string; input: number; output: number; cache_read?: number }
+const providers = Object.entries(pricing.providers as unknown as Record<string, { name: string; source: string; verified: string; models: Record<string, Model> }>);
+const compact = Object.fromEntries(providers.map(([id, p]) => [id, { source: p.source, verified: p.verified, models: Object.entries(p.models).map(([mid, m]) => ({ id: mid, name: m.name, input: m.input, output: m.output, cache_read: m.cache_read })) }]));
+const [firstId, first] = providers[0]!;
+const models = Object.entries(first.models);
+const [modelId, model] = models.find(([id]) => id === 'claude-sonnet-5-6') ?? models[0]!;
+const start = { input: 20, output: 5, cached: 200, compression: 15 };
+const r = estimate(model, { input: start.input * 1e6, output: start.output * 1e6, cached: start.cached * 1e6, compression: start.compression });
+const fields = [['input', 'Fresh input'], ['output', 'Output'], ['cached', 'Cached input']] as const;
+---
+<section class="section border-t border-line" id="calculator">
+  <div class="wrap">
+    <div class="mb-12 grid items-end gap-6 lg:grid-cols-[1fr_26rem]">
+      <h2 class="h2">Work out what it is worth to you.</h2>
+      <p class="lead">Fill in your own numbers. <code>tw stats --month</code> shows them once TokWisp has run for a while.</p>
+    </div>
+    <div class="grid overflow-hidden rounded-xl border border-line lg:grid-cols-2" data-calc={JSON.stringify(compact)}>
+      <form class="grid content-start gap-5 bg-surface p-5 sm:grid-cols-6 sm:p-8">
+        <label class="sm:col-span-3"><span class="mb-1.5 block text-sm text-muted">Provider</span><select name="provider" class="field">{providers.map(([id, p]) => <option value={id} selected={id === firstId}>{p.name}</option>)}</select></label>
+        <label class="sm:col-span-3"><span class="mb-1.5 block text-sm text-muted">Model</span><select name="model" class="field">{models.map(([id, m]) => <option value={id} selected={id === modelId}>{m.name}</option>)}</select></label>
+        {fields.map(([name, label]) => <label class="sm:col-span-2"><span class="mb-1.5 block text-sm text-muted">{label}</span><span class="relative block"><input name={name} type="number" inputmode="decimal" min="0" step="any" value={start[name]} class="field num pr-10 font-mono" /><span class="absolute inset-y-0 right-3 grid place-items-center text-sm text-muted">M</span></span></label>)}
+        <p class="-mt-2 text-sm text-muted sm:col-span-6">Millions of tokens per month. Costs are per month too.</p>
+        <label class="sm:col-span-6"><span class="mb-2 flex justify-between text-sm text-muted"><span>Input removed</span><output name="shown" class="num font-mono text-text">{start.compression}%</output></span><input name="compression" type="range" min="0" max="90" step="1" value={start.compression} class="range w-full" /></label>
+      </form>
+      <div class="flex flex-col justify-between gap-8 border-t border-line p-5 sm:p-8 lg:border-t-0 lg:border-l" aria-live="polite" aria-atomic="true">
+        <dl class="space-y-6 num">
+          {([['original', 'Without TokWisp', '#3b4050', 100, r.original], ['optimized', 'With TokWisp', '#8b5cf6', (r.optimized / r.original) * 100, r.optimized]] as const).map(([key, label, fill, width, value]) => (
+            <div><dt class="flex items-baseline justify-between gap-4 text-muted">{label}<span class="font-mono text-text"><span data-r={key}>{usd(value)}</span><span class="text-muted max-sm:hidden"> / month</span></span></dt>
+            <dd class="mt-2"><svg viewBox="0 0 100 4" preserveAspectRatio="none" class="h-3 w-full" aria-hidden="true"><rect data-bar={key} width={width} height="4" fill={fill} /></svg></dd></div>
+          ))}
+        </dl>
+        <dl class="grid grid-cols-2 gap-x-6 gap-y-6 num">
+          <div class="col-span-2"><dt class="text-muted">Saved per month</dt><dd data-r="monthly" class="font-display text-[clamp(3rem,7vw,4.5rem)] leading-none font-semibold tracking-tighter">{usd(r.monthly)}</dd></div>
+          <div><dt class="text-muted">Saved per year</dt><dd data-r="annual" class="font-display text-2xl font-medium">{usd(r.annual)}</dd></div>
+          <div><dt class="text-muted">More work, same budget</dt><dd data-r="extra" class="font-display text-2xl font-medium">{percent(r.extraCapacity * 100)}</dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="mt-6 grid gap-x-16 gap-y-3 text-sm text-muted lg:grid-cols-2">
+      <p><strong class="font-medium text-text">API-equivalent, not a subscription entitlement.</strong> On a flat plan you do not get this money back. Fewer tokens can make usage limits last longer, but providers do not publish how limits are counted, so we give no number for that.</p>
+      <p>Assumptions: the same share is removed from fresh and cached input. Output does not change. Cache writes, long-context rates, batch discounts and taxes are left out. Prices are from <a class="link" data-source href={first.source}>the provider's price list</a>, checked <span data-verified>{first.verified}</span>. The starting numbers are only an example.</p>
+    </div>
+  </div>
+</section>
+<script>
+  import { estimate, type Price } from '../lib/calc.ts';
+  import { percent, usd } from '../lib/format.ts';
+  const root = document.querySelector<HTMLElement>('[data-calc]')!;
+  const data: Record<string, { source: string; verified: string; models: (Price & { id: string; name: string })[] }> = JSON.parse(root.dataset.calc!);
+  const form = root.querySelector('form')!;
+  const field = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
+  const set = (n: string, v: string) => { root.querySelector(`[data-r=${n}]`)!.textContent = v; };
+  form.addEventListener('submit', (e) => e.preventDefault());
+  form.addEventListener('input', (e) => {
+    const provider = data[field('provider').value]!;
+    if ((e.target as HTMLElement) === field('provider')) {
+      field('model').replaceChildren(...provider.models.map((m) => new Option(m.name, m.id)));
+      document.querySelector<HTMLAnchorElement>('[data-source]')!.href = provider.source;
+      document.querySelector('[data-verified]')!.textContent = provider.verified;
+    }
+    const model = provider.models.find((m) => m.id === field('model').value)!;
+    const million = (n: string) => field(n).valueAsNumber * 1e6;
+    const compression = field('compression').valueAsNumber;
+    const r = estimate(model, { input: million('input'), output: million('output'), cached: million('cached'), compression });
+    field('shown').value = `${compression}%`;
+    set('original', usd(r.original));
+    set('optimized', usd(r.optimized));
+    set('monthly', usd(r.monthly));
+    set('annual', usd(r.annual));
+    set('extra', percent(r.extraCapacity * 100));
+    root.querySelector('[data-bar=optimized]')!.setAttribute('width', String(r.original ? (r.optimized / r.original) * 100 : 0));
+  });
+</script>

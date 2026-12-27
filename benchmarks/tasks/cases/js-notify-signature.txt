@@ -1,0 +1,121 @@
+-- task.json --
+{"category": "multi-file edit", "own": "npm test"}
+-- prompt --
+`notify(userId, text, channel, urgent)` in src/notify.js is easy to call wrongly. Change it to take one object, `notify({ userId, text, channel, urgent })`, with the same defaults, and update every caller. A call in the old style must throw a TypeError. The messages that are sent must stay the same.
+-- repo/package.json --
+{
+  "name": "messages",
+  "version": "5.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": { "test": "node --test" }
+}
+-- repo/src/notify.js --
+let transport = (message) => console.log(JSON.stringify(message));
+
+export function setTransport(send) {
+  transport = send;
+}
+
+/** Channels: email (default), sms, push. */
+export function notify(userId, text, channel = 'email', urgent = false) {
+  if (!userId) throw new TypeError('notify needs a user');
+  return transport({ userId, text, channel, urgent });
+}
+-- repo/src/digest.js --
+import { notify } from './notify.js';
+
+/** Sends one message per user with all their lines. entries: [[userId, line], ...] */
+export function sendDigest(entries, options = []) {
+  const byUser = Map.groupBy(entries, ([user]) => user);
+  for (const [user, rows] of byUser) {
+    const message = [user, rows.map(([, line]) => line).join('\n'), ...options];
+    notify(...message);
+  }
+}
+-- repo/src/index.js --
+import { sendDigest } from './digest.js';
+
+export { setTransport } from './notify.js';
+
+export const nightly = (entries) => sendDigest(entries, ['push', false]);
+export const weekly = (entries) => sendDigest(entries);
+-- repo/test/notify.test.js --
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { notify, setTransport } from '../src/notify.js';
+import { nightly } from '../src/index.js';
+import { parcelSent } from '../src/shipping/events.js';
+
+const sent = [];
+setTransport((m) => sent.push(m));
+test.beforeEach(() => (sent.length = 0));
+
+test('defaults', () => {
+  notify('u1', 'hello');
+  assert.deepEqual(sent, [{ userId: 'u1', text: 'hello', channel: 'email', urgent: false }]);
+});
+
+test('a digest is one message per user', () => {
+  nightly([['u1', 'a'], ['u2', 'b'], ['u1', 'c']]);
+  assert.deepEqual(sent.map((m) => [m.userId, m.text, m.channel]), [['u1', 'a\nc', 'push'], ['u2', 'b', 'push']]);
+});
+
+test('a parcel is announced by sms', () => {
+  parcelSent({ to: 'u3', code: 'X1' });
+  assert.equal(sent[0].channel, 'sms');
+});
+-- hidden/goal.mjs --
+import assert from 'node:assert/strict';
+import { notify, setTransport } from '../src/notify.js';
+const sent = [];
+setTransport((m) => (sent.push(m), 'sent'));
+assert.equal(notify({ userId: 'u1', text: 'hi' }), 'sent');
+notify({ userId: 'u1', text: 'hi', channel: 'sms', urgent: true });
+assert.deepEqual(sent, [{ userId: 'u1', text: 'hi', channel: 'email', urgent: false }, { userId: 'u1', text: 'hi', channel: 'sms', urgent: true }]);
+assert.throws(() => notify('u1', 'hi'), TypeError);
+assert.throws(() => notify({ text: 'nobody' }), TypeError);
+-- hidden/keep.mjs --
+import assert from 'node:assert/strict';
+import { nightly, setTransport, weekly } from '../src/index.js';
+const sent = [];
+setTransport((m) => sent.push([m.userId, m.text, m.channel, m.urgent]));
+nightly([['a', '1'], ['b', '2'], ['a', '3']]);
+weekly([['c', '4']]);
+assert.deepEqual(sent, [['a', '1\n3', 'push', false], ['b', '2', 'push', false], ['c', '4', 'email', false]]);
+-- edit/src/notify.js --
+<<<<
+export function notify(userId, text, channel = 'email', urgent = false) {
+====
+export function notify({ userId, text, channel = 'email', urgent = false }) {
+>>>>
+-- edit/src/digest.js --
+<<<<
+export function sendDigest(entries, options = []) {
+====
+export function sendDigest(entries, options = {}) {
+>>>>
+<<<<
+    const message = [user, rows.map(([, line]) => line).join('\n'), ...options];
+    notify(...message);
+====
+    notify({ userId: user, text: rows.map(([, line]) => line).join('\n'), ...options });
+>>>>
+-- edit/src/index.js --
+<<<<
+sendDigest(entries, ['push', false]);
+====
+sendDigest(entries, { channel: 'push' });
+>>>>
+-- edit/test/notify.test.js --
+<<<<
+  notify('u1', 'hello');
+====
+  notify({ userId: 'u1', text: 'hello' });
+>>>>
+-- wrong/src/notify.js --
+<<<<
+export function notify(userId, text, channel = 'email', urgent = false) {
+====
+export function notify({ userId, text, channel = 'email', urgent = false }) {
+>>>>

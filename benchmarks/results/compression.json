@@ -1,0 +1,3299 @@
+{
+  "schema": 1,
+  "version": "0.1.0",
+  "tokenizer": "o200k_base",
+  "fixtures": [
+    {
+      "name": "npm-install",
+      "command": "npm install request@2.88.2 rimraf@3.0.2 glob@7.2.3 express@4.17.1 lodash@4.17.15 mkdirp@0.5.1 uuid@3.4.0 left-pad@1.3.0 core-js@2.6.12 inflight@1.0.6 har-validator@5.1.5",
+      "origin": "captured",
+      "category": "install",
+      "kind": "install",
+      "bytes": 2402,
+      "results": [
+        {
+          "mode": "safe",
+          "applied_mode": "safe",
+          "original": 596,
+          "optimized": 596,
+          "percent": 0.0,
+          "time_us": 38.8,
+          "must_keep_total": 2,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "balanced",
+          "applied_mode": "balanced",
+          "original": 596,
+          "optimized": 279,
+          "percent": 53.2,
+          "time_us": 50.8,
+          "must_keep_total": 2,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "aggressive",
+          "applied_mode": "aggressive",
+          "original": 596,
+          "optimized": 279,
+          "percent": 53.2,
+          "time_us": 45.1,
+          "must_keep_total": 2,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "extreme",
+          "applied_mode": "extreme",
+          "original": 596,
+          "optimized": 279,
+          "percent": 53.2,
+          "time_us": 43.4,
+          "must_keep_total": 2,
+          "must_keep_missing": []
+        }
+      ]
+    },
+    {
+      "name": "npm-install-dev",
+      "command": "npm install -D typescript@5 eslint@9 @eslint/js@9 typescript-eslint@8 jest@29 vitest@3 esbuild pnpm@9 @types/node@22",
+      "origin": "captured",
+      "category": "install",
+      "kind": "install",
+      "bytes": 994,
+      "results": [
+        {
+          "mode": "safe",
+          "applied_mode": "safe",
+          "original": 249,
+          "optimized": 249,
+          "percent": 0.0,
+          "time_us": 18.7,
+          "must_keep_total": 1,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "balanced",
+          "applied_mode": "balanced",
+          "original": 249,
+          "optimized": 245,
+          "percent": 1.6,
+          "time_us": 24.4,
+          "must_keep_total": 1,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "aggressive",
+          "applied_mode": "aggressive",
+          "original": 249,
+          "optimized": 245,
+          "percent": 1.6,
+          "time_us": 26.6,
+          "must_keep_total": 1,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "extreme",
+          "applied_mode": "extreme",
+          "original": 249,
+          "optimized": 245,
+          "percent": 1.6,
+          "time_us": 26.6,
+          "must_keep_total": 1,
+          "must_keep_missing": []
+        }
+      ]
+    },
+    {
+      "name": "npm-eresolve",
+      "command": "npm install",
+      "origin": "captured",
+      "category": "install",
+      "kind": "install",
+      "bytes": 857,
+      "results": [
+        {
+          "mode": "safe",
+          "applied_mode": "safe",
+          "original": 246,
+          "optimized": 246,
+          "percent": 0.0,
+          "time_us": 12.5,
+          "must_keep_total": 4,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "balanced",
+          "applied_mode": "balanced",
+          "original": 246,
+          "optimized": 246,
+          "percent": 0.0,
+          "time_us": 17.3,
+          "must_keep_total": 4,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "aggressive",
+          "applied_mode": "aggressive",
+          "original": 246,
+          "optimized": 246,
+          "percent": 0.0,
+          "time_us": 17.5,
+          "must_keep_total": 4,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "extreme",
+          "applied_mode": "extreme",
+          "original": 246,
+          "optimized": 246,
+          "percent": 0.0,
+          "time_us": 17.6,
+          "must_keep_total": 4,
+          "must_keep_missing": []
+        }
+      ]
+    },
+    {
+      "name": "npm-audit",
+      "command": "npm audit",
+      "origin": "captured",
+      "category": "install",
+      "kind": "install",
+      "bytes": 4676,
+      "results": [
+        {
+          "mode": "safe",
+          "applied_mode": "safe",
+          "original": 1322,
+          "optimized": 1322,
+          "percent": 0.0,
+          "time_us": 105.6,
+          "must_keep_total": 2,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "balanced",
+          "applied_mode": "balanced",
+          "original": 1322,
+          "optimized": 1322,
+          "percent": 0.0,
+          "time_us": 110.4,
+          "must_keep_total": 2,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "aggressive",
+          "applied_mode": "aggressive",
+          "original": 1322,
+          "optimized": 1317,
+          "percent": 0.4,
+          "time_us": 114.1,
+          "must_keep_total": 2,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "extreme",
+          "applied_mode": "extreme",
+          "original": 1322,
+          "optimized": 1317,
+          "percent": 0.4,
+          "time_us": 113.8,
+          "must_keep_total": 2,
+          "must_keep_missing": []
+        }
+      ]
+    },
+    {
+      "name": "npm-audit-json",
+      "command": "npm audit --json",
+      "origin": "captured",
+      "category": "json",
+      "kind": "json",
+      "bytes": 19249,
+      "results": [
+        {
+          "mode": "safe",
+          "applied_mode": "safe",
+          "original": 5733,
+          "optimized": 4074,
+          "percent": 28.9,
+          "time_us": 136.7,
+          "must_keep_total": 2,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "balanced",
+          "applied_mode": "balanced",
+          "original": 5733,
+          "optimized": 4074,
+          "percent": 28.9,
+          "time_us": 130.4,
+          "must_keep_total": 2,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "aggressive",
+          "applied_mode": "aggressive",
+          "original": 5733,
+          "optimized": 4074,
+          "percent": 28.9,
+          "time_us": 129.5,
+          "must_keep_total": 2,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "extreme",
+          "applied_mode": "extreme",
+          "original": 5733,
+          "optimized": 4074,
+          "percent": 28.9,
+          "time_us": 136.9,
+          "must_keep_total": 2,
+          "must_keep_missing": []
+        }
+      ]
+    },
+    {
+      "name": "npm-ls-json",
+      "command": "npm ls --all --json",
+      "origin": "captured",
+      "category": "json",
+      "kind": "json",
+      "bytes": 27109,
+      "results": [
+        {
+          "mode": "safe",
+          "applied_mode": "safe",
+          "original": 7393,
+          "optimized": 5361,
+          "percent": 27.5,
+          "time_us": 195.7,
+          "must_keep_total": 2,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "balanced",
+          "applied_mode": "balanced",
+          "original": 7393,
+          "optimized": 5361,
+          "percent": 27.5,
+          "time_us": 199.0,
+          "must_keep_total": 2,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "aggressive",
+          "applied_mode": "aggressive",
+          "original": 7393,
+          "optimized": 5361,
+          "percent": 27.5,
+          "time_us": 190.7,
+          "must_keep_total": 2,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "extreme",
+          "applied_mode": "extreme",
+          "original": 7393,
+          "optimized": 3922,
+          "percent": 46.9,
+          "time_us": 229.2,
+          "must_keep_total": 2,
+          "must_keep_missing": []
+        }
+      ]
+    },
+    {
+      "name": "pnpm-install",
+      "command": "/home/dev/app/web/node_modules/.bin/pnpm install --store-dir /home/dev/pnpmstore",
+      "origin": "captured",
+      "category": "install",
+      "kind": "install",
+      "bytes": 1080,
+      "results": [
+        {
+          "mode": "safe",
+          "applied_mode": "safe",
+          "original": 352,
+          "optimized": 352,
+          "percent": 0.0,
+          "time_us": 20.8,
+          "must_keep_total": 2,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "balanced",
+          "applied_mode": "balanced",
+          "original": 352,
+          "optimized": 274,
+          "percent": 22.2,
+          "time_us": 25.7,
+          "must_keep_total": 2,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "aggressive",
+          "applied_mode": "aggressive",
+          "original": 352,
+          "optimized": 274,
+          "percent": 22.2,
+          "time_us": 28.4,
+          "must_keep_total": 2,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "extreme",
+          "applied_mode": "extreme",
+          "original": 352,
+          "optimized": 274,
+          "percent": 22.2,
+          "time_us": 27.9,
+          "must_keep_total": 2,
+          "must_keep_missing": []
+        }
+      ]
+    },
+    {
+      "name": "pnpm-install-fail",
+      "command": "/home/dev/app/web/node_modules/.bin/pnpm install --store-dir /home/dev/pnpmstore",
+      "origin": "captured",
+      "category": "install",
+      "kind": "install",
+      "bytes": 719,
+      "results": [
+        {
+          "mode": "safe",
+          "applied_mode": "safe",
+          "original": 234,
+          "optimized": 234,
+          "percent": 0.0,
+          "time_us": 14.7,
+          "must_keep_total": 1,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "balanced",
+          "applied_mode": "balanced",
+          "original": 234,
+          "optimized": 234,
+          "percent": 0.0,
+          "time_us": 17.9,
+          "must_keep_total": 1,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "aggressive",
+          "applied_mode": "aggressive",
+          "original": 234,
+          "optimized": 234,
+          "percent": 0.0,
+          "time_us": 19.5,
+          "must_keep_total": 1,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "extreme",
+          "applied_mode": "extreme",
+          "original": 234,
+          "optimized": 234,
+          "percent": 0.0,
+          "time_us": 19.5,
+          "must_keep_total": 1,
+          "must_keep_missing": []
+        }
+      ]
+    },
+    {
+      "name": "pip-install",
+      "command": ".venv/bin/python -m pip install --disable-pip-version-check flask requests pytest mypy ruff sqlalchemy pydantic cmake ninja",
+      "origin": "captured",
+      "category": "install",
+      "kind": "install",
+      "bytes": 7144,
+      "results": [
+        {
+          "mode": "safe",
+          "applied_mode": "safe",
+          "original": 2616,
+          "optimized": 2616,
+          "percent": 0.0,
+          "time_us": 128.1,
+          "must_keep_total": 2,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "balanced",
+          "applied_mode": "balanced",
+          "original": 2616,
+          "optimized": 288,
+          "percent": 89.0,
+          "time_us": 114.5,
+          "must_keep_total": 2,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "aggressive",
+          "applied_mode": "aggressive",
+          "original": 2616,
+          "optimized": 288,
+          "percent": 89.0,
+          "time_us": 112.2,
+          "must_keep_total": 2,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "extreme",
+          "applied_mode": "extreme",
+          "original": 2616,
+          "optimized": 176,
+          "percent": 93.3,
+          "time_us": 111.6,
+          "must_keep_total": 2,
+          "must_keep_missing": []
+        }
+      ]
+    },
+    {
+      "name": "uv-pip-install",
+      "command": "uv venv .uv && VIRTUAL_ENV=.uv uv pip install fastapi httpx rich pandas",
+      "origin": "captured",
+      "category": "install",
+      "kind": "install",
+      "bytes": 916,
+      "results": [
+        {
+          "mode": "safe",
+          "applied_mode": "safe",
+          "original": 369,
+          "optimized": 369,
+          "percent": 0.0,
+          "time_us": 26.4,
+          "must_keep_total": 1,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "balanced",
+          "applied_mode": "balanced",
+          "original": 369,
+          "optimized": 181,
+          "percent": 50.9,
+          "time_us": 35.8,
+          "must_keep_total": 1,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "aggressive",
+          "applied_mode": "aggressive",
+          "original": 369,
+          "optimized": 110,
+          "percent": 70.2,
+          "time_us": 33.4,
+          "must_keep_total": 1,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "extreme",
+          "applied_mode": "extreme",
+          "original": 369,
+          "optimized": 110,
+          "percent": 70.2,
+          "time_us": 37.5,
+          "must_keep_total": 1,
+          "must_keep_missing": []
+        }
+      ]
+    },
+    {
+      "name": "cargo-build",
+      "command": "cargo build",
+      "origin": "captured",
+      "category": "build",
+      "kind": "build",
+      "bytes": 2349,
+      "results": [
+        {
+          "mode": "safe",
+          "applied_mode": "safe",
+          "original": 776,
+          "optimized": 776,
+          "percent": 0.0,
+          "time_us": 58.1,
+          "must_keep_total": 1,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "balanced",
+          "applied_mode": "balanced",
+          "original": 776,
+          "optimized": 395,
+          "percent": 49.1,
+          "time_us": 59.8,
+          "must_keep_total": 1,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "aggressive",
+          "applied_mode": "aggressive",
+          "original": 776,
+          "optimized": 265,
+          "percent": 65.9,
+          "time_us": 59.6,
+          "must_keep_total": 1,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "extreme",
+          "applied_mode": "extreme",
+          "original": 776,
+          "optimized": 265,
+          "percent": 65.9,
+          "time_us": 59.4,
+          "must_keep_total": 1,
+          "must_keep_missing": []
+        }
+      ]
+    },
+    {
+      "name": "cargo-build-error",
+      "command": "cargo build",
+      "origin": "captured",
+      "category": "build",
+      "kind": "build",
+      "bytes": 2369,
+      "results": [
+        {
+          "mode": "safe",
+          "applied_mode": "safe",
+          "original": 684,
+          "optimized": 684,
+          "percent": 0.0,
+          "time_us": 46.1,
+          "must_keep_total": 11,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "balanced",
+          "applied_mode": "balanced",
+          "original": 684,
+          "optimized": 656,
+          "percent": 4.1,
+          "time_us": 63.5,
+          "must_keep_total": 11,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "aggressive",
+          "applied_mode": "aggressive",
+          "original": 684,
+          "optimized": 591,
+          "percent": 13.6,
+          "time_us": 65.6,
+          "must_keep_total": 11,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "extreme",
+          "applied_mode": "extreme",
+          "original": 684,
+          "optimized": 381,
+          "percent": 44.3,
+          "time_us": 58.5,
+          "must_keep_total": 11,
+          "must_keep_missing": []
+        }
+      ]
+    },
+    {
+      "name": "cargo-test-pass",
+      "command": "cargo test",
+      "origin": "captured",
+      "category": "test",
+      "kind": "test",
+      "bytes": 4102,
+      "results": [
+        {
+          "mode": "safe",
+          "applied_mode": "safe",
+          "original": 1135,
+          "optimized": 1135,
+          "percent": 0.0,
+          "time_us": 95.2,
+          "must_keep_total": 1,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "balanced",
+          "applied_mode": "balanced",
+          "original": 1135,
+          "optimized": 442,
+          "percent": 61.1,
+          "time_us": 105.0,
+          "must_keep_total": 1,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "aggressive",
+          "applied_mode": "aggressive",
+          "original": 1135,
+          "optimized": 312,
+          "percent": 72.5,
+          "time_us": 103.7,
+          "must_keep_total": 1,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "extreme",
+          "applied_mode": "extreme",
+          "original": 1135,
+          "optimized": 312,
+          "percent": 72.5,
+          "time_us": 103.7,
+          "must_keep_total": 1,
+          "must_keep_missing": []
+        }
+      ]
+    },
+    {
+      "name": "cargo-test-fail",
+      "command": "cd /home/dev/app/ledger && RUST_BACKTRACE=0 cargo test",
+      "origin": "captured",
+      "category": "test",
+      "kind": "test",
+      "bytes": 4370,
+      "results": [
+        {
+          "mode": "safe",
+          "applied_mode": "safe",
+          "original": 1178,
+          "optimized": 1178,
+          "percent": 0.0,
+          "time_us": 83.6,
+          "must_keep_total": 7,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "balanced",
+          "applied_mode": "balanced",
+          "original": 1178,
+          "optimized": 630,
+          "percent": 46.5,
+          "time_us": 150.5,
+          "must_keep_total": 7,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "aggressive",
+          "applied_mode": "aggressive",
+          "original": 1178,
+          "optimized": 500,
+          "percent": 57.6,
+          "time_us": 119.7,
+          "must_keep_total": 7,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "extreme",
+          "applied_mode": "extreme",
+          "original": 1178,
+          "optimized": 500,
+          "percent": 57.6,
+          "time_us": 112.3,
+          "must_keep_total": 7,
+          "must_keep_missing": []
+        }
+      ]
+    },
+    {
+      "name": "rust-backtrace",
+      "command": "RUST_BACKTRACE=1 cargo test --lib amount::tests::handles_overflow_edge",
+      "origin": "captured",
+      "category": "trace",
+      "kind": "test",
+      "bytes": 1883,
+      "results": [
+        {
+          "mode": "safe",
+          "applied_mode": "safe",
+          "original": 600,
+          "optimized": 600,
+          "percent": 0.0,
+          "time_us": 32.3,
+          "must_keep_total": 5,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "balanced",
+          "applied_mode": "balanced",
+          "original": 600,
+          "optimized": 358,
+          "percent": 40.3,
+          "time_us": 44.4,
+          "must_keep_total": 5,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "aggressive",
+          "applied_mode": "aggressive",
+          "original": 600,
+          "optimized": 358,
+          "percent": 40.3,
+          "time_us": 46.2,
+          "must_keep_total": 5,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "extreme",
+          "applied_mode": "extreme",
+          "original": 600,
+          "optimized": 358,
+          "percent": 40.3,
+          "time_us": 46.1,
+          "must_keep_total": 5,
+          "must_keep_missing": []
+        }
+      ]
+    },
+    {
+      "name": "cargo-clippy",
+      "command": "cargo clippy",
+      "origin": "captured",
+      "category": "lint",
+      "kind": "lint",
+      "bytes": 6005,
+      "results": [
+        {
+          "mode": "safe",
+          "applied_mode": "safe",
+          "original": 1798,
+          "optimized": 1798,
+          "percent": 0.0,
+          "time_us": 124.5,
+          "must_keep_total": 16,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "balanced",
+          "applied_mode": "balanced",
+          "original": 1798,
+          "optimized": 640,
+          "percent": 64.4,
+          "time_us": 162.3,
+          "must_keep_total": 16,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "aggressive",
+          "applied_mode": "aggressive",
+          "original": 1798,
+          "optimized": 640,
+          "percent": 64.4,
+          "time_us": 146.8,
+          "must_keep_total": 16,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "extreme",
+          "applied_mode": "extreme",
+          "original": 1798,
+          "optimized": 632,
+          "percent": 64.8,
+          "time_us": 148.2,
+          "must_keep_total": 16,
+          "must_keep_missing": []
+        }
+      ]
+    },
+    {
+      "name": "git-log",
+      "command": "git log",
+      "origin": "captured",
+      "category": "git",
+      "kind": "git-log",
+      "bytes": 8364,
+      "results": [
+        {
+          "mode": "safe",
+          "applied_mode": "safe",
+          "original": 3009,
+          "optimized": 2995,
+          "percent": 0.5,
+          "time_us": 156.9,
+          "must_keep_total": 2,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "balanced",
+          "applied_mode": "balanced",
+          "original": 3009,
+          "optimized": 2009,
+          "percent": 33.2,
+          "time_us": 154.3,
+          "must_keep_total": 2,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "aggressive",
+          "applied_mode": "aggressive",
+          "original": 3009,
+          "optimized": 1450,
+          "percent": 51.8,
+          "time_us": 149.5,
+          "must_keep_total": 2,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "extreme",
+          "applied_mode": "extreme",
+          "original": 3009,
+          "optimized": 485,
+          "percent": 83.9,
+          "time_us": 127.8,
+          "must_keep_total": 2,
+          "must_keep_missing": []
+        }
+      ]
+    },
+    {
+      "name": "git-log-oneline",
+      "command": "git log --oneline",
+      "origin": "captured",
+      "category": "git",
+      "kind": "git-log",
+      "bytes": 1348,
+      "results": [
+        {
+          "mode": "safe",
+          "applied_mode": "safe",
+          "original": 418,
+          "optimized": 418,
+          "percent": 0.0,
+          "time_us": 23.8,
+          "must_keep_total": 4,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "balanced",
+          "applied_mode": "balanced",
+          "original": 418,
+          "optimized": 418,
+          "percent": 0.0,
+          "time_us": 22.7,
+          "must_keep_total": 4,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "aggressive",
+          "applied_mode": "aggressive",
+          "original": 418,
+          "optimized": 418,
+          "percent": 0.0,
+          "time_us": 22.3,
+          "must_keep_total": 4,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "extreme",
+          "applied_mode": "extreme",
+          "original": 418,
+          "optimized": 418,
+          "percent": 0.0,
+          "time_us": 22.3,
+          "must_keep_total": 4,
+          "must_keep_missing": []
+        }
+      ]
+    },
+    {
+      "name": "git-diff",
+      "command": "git diff",
+      "origin": "captured",
+      "category": "git",
+      "kind": "git-diff",
+      "bytes": 1994,
+      "results": [
+        {
+          "mode": "safe",
+          "applied_mode": "safe",
+          "original": 623,
+          "optimized": 623,
+          "percent": 0.0,
+          "time_us": 32.7,
+          "must_keep_total": 11,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "balanced",
+          "applied_mode": "balanced",
+          "original": 623,
+          "optimized": 615,
+          "percent": 1.3,
+          "time_us": 32.5,
+          "must_keep_total": 11,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "aggressive",
+          "applied_mode": "aggressive",
+          "original": 623,
+          "optimized": 543,
+          "percent": 12.8,
+          "time_us": 35.0,
+          "must_keep_total": 11,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "extreme",
+          "applied_mode": "extreme",
+          "original": 623,
+          "optimized": 474,
+          "percent": 23.9,
+          "time_us": 34.1,
+          "must_keep_total": 11,
+          "must_keep_missing": []
+        }
+      ]
+    },
+    {
+      "name": "git-diff-lockfile",
+      "command": "git diff",
+      "origin": "captured",
+      "category": "git",
+      "kind": "git-diff",
+      "bytes": 57441,
+      "results": [
+        {
+          "mode": "safe",
+          "applied_mode": "safe",
+          "original": 24308,
+          "optimized": 24308,
+          "percent": 0.0,
+          "time_us": 822.1,
+          "must_keep_total": 2,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "balanced",
+          "applied_mode": "balanced",
+          "original": 24308,
+          "optimized": 24302,
+          "percent": 0.0,
+          "time_us": 812.8,
+          "must_keep_total": 2,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "aggressive",
+          "applied_mode": "aggressive",
+          "original": 24308,
+          "optimized": 210,
+          "percent": 99.1,
+          "time_us": 642.3,
+          "must_keep_total": 2,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "extreme",
+          "applied_mode": "extreme",
+          "original": 24308,
+          "optimized": 201,
+          "percent": 99.2,
+          "time_us": 608.0,
+          "must_keep_total": 2,
+          "must_keep_missing": []
+        }
+      ]
+    },
+    {
+      "name": "git-show",
+      "command": "git show --stat -p HEAD~1 -- src",
+      "origin": "captured",
+      "category": "git",
+      "kind": "git-diff",
+      "bytes": 2271,
+      "results": [
+        {
+          "mode": "safe",
+          "applied_mode": "safe",
+          "original": 735,
+          "optimized": 735,
+          "percent": 0.0,
+          "time_us": 38.4,
+          "must_keep_total": 6,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "balanced",
+          "applied_mode": "balanced",
+          "original": 735,
+          "optimized": 707,
+          "percent": 3.8,
+          "time_us": 39.5,
+          "must_keep_total": 6,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "aggressive",
+          "applied_mode": "aggressive",
+          "original": 735,
+          "optimized": 635,
+          "percent": 13.6,
+          "time_us": 42.2,
+          "must_keep_total": 6,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "extreme",
+          "applied_mode": "extreme",
+          "original": 735,
+          "optimized": 566,
+          "percent": 23.0,
+          "time_us": 40.6,
+          "must_keep_total": 6,
+          "must_keep_missing": []
+        }
+      ]
+    },
+    {
+      "name": "git-status",
+      "command": "git status -uall",
+      "origin": "captured",
+      "category": "git",
+      "kind": "git-status",
+      "bytes": 1208,
+      "results": [
+        {
+          "mode": "safe",
+          "applied_mode": "safe",
+          "original": 443,
+          "optimized": 443,
+          "percent": 0.0,
+          "time_us": 32.4,
+          "must_keep_total": 3,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "balanced",
+          "applied_mode": "balanced",
+          "original": 443,
+          "optimized": 410,
+          "percent": 7.4,
+          "time_us": 32.2,
+          "must_keep_total": 3,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "aggressive",
+          "applied_mode": "aggressive",
+          "original": 443,
+          "optimized": 171,
+          "percent": 61.4,
+          "time_us": 28.9,
+          "must_keep_total": 3,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "extreme",
+          "applied_mode": "extreme",
+          "original": 443,
+          "optimized": 129,
+          "percent": 70.9,
+          "time_us": 28.3,
+          "must_keep_total": 3,
+          "must_keep_missing": []
+        }
+      ]
+    },
+    {
+      "name": "git-status-short",
+      "command": "git status --short -uall",
+      "origin": "captured",
+      "category": "git",
+      "kind": "git-status",
+      "bytes": 947,
+      "results": [
+        {
+          "mode": "safe",
+          "applied_mode": "safe",
+          "original": 355,
+          "optimized": 355,
+          "percent": 0.0,
+          "time_us": 24.5,
+          "must_keep_total": 3,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "balanced",
+          "applied_mode": "balanced",
+          "original": 355,
+          "optimized": 355,
+          "percent": 0.0,
+          "time_us": 37.5,
+          "must_keep_total": 3,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "aggressive",
+          "applied_mode": "aggressive",
+          "original": 355,
+          "optimized": 146,
+          "percent": 58.9,
+          "time_us": 21.5,
+          "must_keep_total": 3,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "extreme",
+          "applied_mode": "extreme",
+          "original": 355,
+          "optimized": 104,
+          "percent": 70.7,
+          "time_us": 23.7,
+          "must_keep_total": 3,
+          "must_keep_missing": []
+        }
+      ]
+    },
+    {
+      "name": "pytest-pass",
+      "command": ".venv/bin/python -m pytest -v tests/test_total.py",
+      "origin": "captured",
+      "category": "test",
+      "kind": "test",
+      "bytes": 14749,
+      "results": [
+        {
+          "mode": "safe",
+          "applied_mode": "safe",
+          "original": 3882,
+          "optimized": 3882,
+          "percent": 0.0,
+          "time_us": 222.3,
+          "must_keep_total": 1,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "balanced",
+          "applied_mode": "balanced",
+          "original": 3882,
+          "optimized": 73,
+          "percent": 98.1,
+          "time_us": 241.6,
+          "must_keep_total": 1,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "aggressive",
+          "applied_mode": "aggressive",
+          "original": 3882,
+          "optimized": 73,
+          "percent": 98.1,
+          "time_us": 242.4,
+          "must_keep_total": 1,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "extreme",
+          "applied_mode": "extreme",
+          "original": 3882,
+          "optimized": 73,
+          "percent": 98.1,
+          "time_us": 249.7,
+          "must_keep_total": 1,
+          "must_keep_missing": []
+        }
+      ]
+    },
+    {
+      "name": "pytest-fail",
+      "command": ".venv/bin/python -m pytest",
+      "origin": "captured",
+      "category": "test",
+      "kind": "test",
+      "bytes": 9519,
+      "results": [
+        {
+          "mode": "safe",
+          "applied_mode": "safe",
+          "original": 2050,
+          "optimized": 2006,
+          "percent": 2.1,
+          "time_us": 162.5,
+          "must_keep_total": 12,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "balanced",
+          "applied_mode": "balanced",
+          "original": 2050,
+          "optimized": 891,
+          "percent": 56.5,
+          "time_us": 226.5,
+          "must_keep_total": 12,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "aggressive",
+          "applied_mode": "aggressive",
+          "original": 2050,
+          "optimized": 891,
+          "percent": 56.5,
+          "time_us": 255.0,
+          "must_keep_total": 12,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "extreme",
+          "applied_mode": "extreme",
+          "original": 2050,
+          "optimized": 891,
+          "percent": 56.5,
+          "time_us": 225.9,
+          "must_keep_total": 12,
+          "must_keep_missing": []
+        }
+      ]
+    },
+    {
+      "name": "unittest-fail",
+      "command": ".venv/bin/python -m unittest -v tests.test_unit",
+      "origin": "captured",
+      "category": "test",
+      "kind": "test",
+      "bytes": 3412,
+      "results": [
+        {
+          "mode": "safe",
+          "applied_mode": "safe",
+          "original": 882,
+          "optimized": 882,
+          "percent": 0.0,
+          "time_us": 51.1,
+          "must_keep_total": 3,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "balanced",
+          "applied_mode": "balanced",
+          "original": 882,
+          "optimized": 177,
+          "percent": 79.9,
+          "time_us": 60.5,
+          "must_keep_total": 3,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "aggressive",
+          "applied_mode": "aggressive",
+          "original": 882,
+          "optimized": 177,
+          "percent": 79.9,
+          "time_us": 60.8,
+          "must_keep_total": 3,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "extreme",
+          "applied_mode": "extreme",
+          "original": 882,
+          "optimized": 177,
+          "percent": 79.9,
+          "time_us": 61.7,
+          "must_keep_total": 3,
+          "must_keep_missing": []
+        }
+      ]
+    },
+    {
+      "name": "python-traceback",
+      "command": ".venv/bin/python -c \"from billing.invoice import load; load('sqlite://', 7)\"",
+      "origin": "captured",
+      "category": "trace",
+      "kind": "stack-trace",
+      "bytes": 3465,
+      "results": [
+        {
+          "mode": "safe",
+          "applied_mode": "safe",
+          "original": 836,
+          "optimized": 836,
+          "percent": 0.0,
+          "time_us": 57.3,
+          "must_keep_total": 3,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "balanced",
+          "applied_mode": "balanced",
+          "original": 836,
+          "optimized": 410,
+          "percent": 51.0,
+          "time_us": 52.2,
+          "must_keep_total": 3,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "aggressive",
+          "applied_mode": "aggressive",
+          "original": 836,
+          "optimized": 410,
+          "percent": 51.0,
+          "time_us": 54.7,
+          "must_keep_total": 3,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "extreme",
+          "applied_mode": "extreme",
+          "original": 836,
+          "optimized": 410,
+          "percent": 51.0,
+          "time_us": 54.2,
+          "must_keep_total": 3,
+          "must_keep_missing": []
+        }
+      ]
+    },
+    {
+      "name": "ruff",
+      "command": ".venv/bin/ruff check --select ALL --output-format concise billing tests/test_invoice.py",
+      "origin": "captured",
+      "category": "lint",
+      "kind": "lint",
+      "bytes": 4545,
+      "results": [
+        {
+          "mode": "safe",
+          "applied_mode": "safe",
+          "original": 1223,
+          "optimized": 1223,
+          "percent": 0.0,
+          "time_us": 70.5,
+          "must_keep_total": 8,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "balanced",
+          "applied_mode": "balanced",
+          "original": 1223,
+          "optimized": 1223,
+          "percent": 0.0,
+          "time_us": 87.3,
+          "must_keep_total": 8,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "aggressive",
+          "applied_mode": "aggressive",
+          "original": 1223,
+          "optimized": 1223,
+          "percent": 0.0,
+          "time_us": 92.0,
+          "must_keep_total": 8,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "extreme",
+          "applied_mode": "extreme",
+          "original": 1223,
+          "optimized": 1223,
+          "percent": 0.0,
+          "time_us": 86.2,
+          "must_keep_total": 8,
+          "must_keep_missing": []
+        }
+      ]
+    },
+    {
+      "name": "ruff-full",
+      "command": ".venv/bin/ruff check billing",
+      "origin": "captured",
+      "category": "lint",
+      "kind": "lint",
+      "bytes": 2563,
+      "results": [
+        {
+          "mode": "safe",
+          "applied_mode": "safe",
+          "original": 784,
+          "optimized": 784,
+          "percent": 0.0,
+          "time_us": 61.6,
+          "must_keep_total": 8,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "balanced",
+          "applied_mode": "balanced",
+          "original": 784,
+          "optimized": 784,
+          "percent": 0.0,
+          "time_us": 84.8,
+          "must_keep_total": 8,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "aggressive",
+          "applied_mode": "aggressive",
+          "original": 784,
+          "optimized": 784,
+          "percent": 0.0,
+          "time_us": 93.4,
+          "must_keep_total": 8,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "extreme",
+          "applied_mode": "extreme",
+          "original": 784,
+          "optimized": 700,
+          "percent": 10.7,
+          "time_us": 92.6,
+          "must_keep_total": 8,
+          "must_keep_missing": []
+        }
+      ]
+    },
+    {
+      "name": "mypy",
+      "command": ".venv/bin/mypy --strict billing tests/test_invoice.py",
+      "origin": "captured",
+      "category": "lint",
+      "kind": "lint",
+      "bytes": 1471,
+      "results": [
+        {
+          "mode": "safe",
+          "applied_mode": "safe",
+          "original": 384,
+          "optimized": 384,
+          "percent": 0.0,
+          "time_us": 20.0,
+          "must_keep_total": 8,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "balanced",
+          "applied_mode": "balanced",
+          "original": 384,
+          "optimized": 384,
+          "percent": 0.0,
+          "time_us": 27.2,
+          "must_keep_total": 8,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "aggressive",
+          "applied_mode": "aggressive",
+          "original": 384,
+          "optimized": 384,
+          "percent": 0.0,
+          "time_us": 27.3,
+          "must_keep_total": 8,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "extreme",
+          "applied_mode": "extreme",
+          "original": 384,
+          "optimized": 384,
+          "percent": 0.0,
+          "time_us": 25.5,
+          "must_keep_total": 8,
+          "must_keep_missing": []
+        }
+      ]
+    },
+    {
+      "name": "jest-fail",
+      "command": "npx jest --verbose test",
+      "origin": "captured",
+      "category": "test",
+      "kind": "test",
+      "bytes": 11825,
+      "results": [
+        {
+          "mode": "safe",
+          "applied_mode": "safe",
+          "original": 3791,
+          "optimized": 3463,
+          "percent": 8.7,
+          "time_us": 293.4,
+          "must_keep_total": 5,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "balanced",
+          "applied_mode": "balanced",
+          "original": 3791,
+          "optimized": 1057,
+          "percent": 72.1,
+          "time_us": 522.9,
+          "must_keep_total": 5,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "aggressive",
+          "applied_mode": "aggressive",
+          "original": 3791,
+          "optimized": 861,
+          "percent": 77.3,
+          "time_us": 451.4,
+          "must_keep_total": 5,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "extreme",
+          "applied_mode": "extreme",
+          "original": 3791,
+          "optimized": 861,
+          "percent": 77.3,
+          "time_us": 494.0,
+          "must_keep_total": 5,
+          "must_keep_missing": []
+        }
+      ]
+    },
+    {
+      "name": "vitest-pass",
+      "command": "npx vitest run --reporter=verbose vt",
+      "origin": "captured",
+      "category": "test",
+      "kind": "test",
+      "bytes": 6859,
+      "results": [
+        {
+          "mode": "safe",
+          "applied_mode": "safe",
+          "original": 2243,
+          "optimized": 2242,
+          "percent": 0.0,
+          "time_us": 123.8,
+          "must_keep_total": 2,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "balanced",
+          "applied_mode": "balanced",
+          "original": 2243,
+          "optimized": 61,
+          "percent": 97.3,
+          "time_us": 131.9,
+          "must_keep_total": 2,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "aggressive",
+          "applied_mode": "aggressive",
+          "original": 2243,
+          "optimized": 61,
+          "percent": 97.3,
+          "time_us": 131.2,
+          "must_keep_total": 2,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "extreme",
+          "applied_mode": "extreme",
+          "original": 2243,
+          "optimized": 61,
+          "percent": 97.3,
+          "time_us": 131.4,
+          "must_keep_total": 2,
+          "must_keep_missing": []
+        }
+      ]
+    },
+    {
+      "name": "node-test-spec",
+      "command": "node --test --test-reporter=spec nt/*.test.js",
+      "origin": "captured",
+      "category": "test",
+      "kind": "test",
+      "bytes": 3933,
+      "results": [
+        {
+          "mode": "safe",
+          "applied_mode": "safe",
+          "original": 1500,
+          "optimized": 1499,
+          "percent": 0.1,
+          "time_us": 101.0,
+          "must_keep_total": 5,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "balanced",
+          "applied_mode": "balanced",
+          "original": 1500,
+          "optimized": 255,
+          "percent": 83.0,
+          "time_us": 132.9,
+          "must_keep_total": 5,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "aggressive",
+          "applied_mode": "aggressive",
+          "original": 1500,
+          "optimized": 255,
+          "percent": 83.0,
+          "time_us": 134.1,
+          "must_keep_total": 5,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "extreme",
+          "applied_mode": "extreme",
+          "original": 1500,
+          "optimized": 255,
+          "percent": 83.0,
+          "time_us": 167.7,
+          "must_keep_total": 5,
+          "must_keep_missing": []
+        }
+      ]
+    },
+    {
+      "name": "node-test-tap",
+      "command": "node --test --test-reporter=tap nt/*.test.js",
+      "origin": "captured",
+      "category": "test",
+      "kind": "test",
+      "bytes": 12208,
+      "results": [
+        {
+          "mode": "safe",
+          "applied_mode": "safe",
+          "original": 4101,
+          "optimized": 4100,
+          "percent": 0.0,
+          "time_us": 347.5,
+          "must_keep_total": 5,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "balanced",
+          "applied_mode": "balanced",
+          "original": 4101,
+          "optimized": 323,
+          "percent": 92.1,
+          "time_us": 475.0,
+          "must_keep_total": 5,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "aggressive",
+          "applied_mode": "aggressive",
+          "original": 4101,
+          "optimized": 323,
+          "percent": 92.1,
+          "time_us": 521.6,
+          "must_keep_total": 5,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "extreme",
+          "applied_mode": "extreme",
+          "original": 4101,
+          "optimized": 323,
+          "percent": 92.1,
+          "time_us": 492.3,
+          "must_keep_total": 5,
+          "must_keep_missing": []
+        }
+      ]
+    },
+    {
+      "name": "tsc",
+      "command": "npx tsc -p . --pretty false",
+      "origin": "captured",
+      "category": "build",
+      "kind": "build",
+      "bytes": 2538,
+      "results": [
+        {
+          "mode": "safe",
+          "applied_mode": "safe",
+          "original": 788,
+          "optimized": 788,
+          "percent": 0.0,
+          "time_us": 32.0,
+          "must_keep_total": 8,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "balanced",
+          "applied_mode": "balanced",
+          "original": 788,
+          "optimized": 788,
+          "percent": 0.0,
+          "time_us": 42.5,
+          "must_keep_total": 8,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "aggressive",
+          "applied_mode": "aggressive",
+          "original": 788,
+          "optimized": 788,
+          "percent": 0.0,
+          "time_us": 43.0,
+          "must_keep_total": 8,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "extreme",
+          "applied_mode": "extreme",
+          "original": 788,
+          "optimized": 788,
+          "percent": 0.0,
+          "time_us": 43.3,
+          "must_keep_total": 8,
+          "must_keep_missing": []
+        }
+      ]
+    },
+    {
+      "name": "tsc-pretty",
+      "command": "npx tsc -p . --pretty true",
+      "origin": "captured",
+      "category": "build",
+      "kind": "build",
+      "bytes": 9498,
+      "results": [
+        {
+          "mode": "safe",
+          "applied_mode": "safe",
+          "original": 4424,
+          "optimized": 1773,
+          "percent": 59.9,
+          "time_us": 142.1,
+          "must_keep_total": 9,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "balanced",
+          "applied_mode": "balanced",
+          "original": 4424,
+          "optimized": 1773,
+          "percent": 59.9,
+          "time_us": 223.6,
+          "must_keep_total": 9,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "aggressive",
+          "applied_mode": "aggressive",
+          "original": 4424,
+          "optimized": 1400,
+          "percent": 68.4,
+          "time_us": 188.9,
+          "must_keep_total": 9,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "extreme",
+          "applied_mode": "extreme",
+          "original": 4424,
+          "optimized": 1400,
+          "percent": 68.4,
+          "time_us": 185.5,
+          "must_keep_total": 9,
+          "must_keep_missing": []
+        }
+      ]
+    },
+    {
+      "name": "eslint",
+      "command": "npx eslint lint",
+      "origin": "captured",
+      "category": "lint",
+      "kind": "lint",
+      "bytes": 5076,
+      "results": [
+        {
+          "mode": "safe",
+          "applied_mode": "safe",
+          "original": 1412,
+          "optimized": 1411,
+          "percent": 0.1,
+          "time_us": 69.5,
+          "must_keep_total": 9,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "balanced",
+          "applied_mode": "balanced",
+          "original": 1412,
+          "optimized": 1411,
+          "percent": 0.1,
+          "time_us": 101.7,
+          "must_keep_total": 9,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "aggressive",
+          "applied_mode": "aggressive",
+          "original": 1412,
+          "optimized": 1411,
+          "percent": 0.1,
+          "time_us": 97.9,
+          "must_keep_total": 9,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "extreme",
+          "applied_mode": "extreme",
+          "original": 1412,
+          "optimized": 1411,
+          "percent": 0.1,
+          "time_us": 97.8,
+          "must_keep_total": 9,
+          "must_keep_missing": []
+        }
+      ]
+    },
+    {
+      "name": "eslint-json",
+      "command": "npx eslint lint -f json",
+      "origin": "captured",
+      "category": "json",
+      "kind": "json",
+      "bytes": 19348,
+      "results": [
+        {
+          "mode": "safe",
+          "applied_mode": "safe",
+          "original": 5533,
+          "optimized": 5533,
+          "percent": 0.0,
+          "time_us": 210.5,
+          "must_keep_total": 1,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "balanced",
+          "applied_mode": "balanced",
+          "original": 5533,
+          "optimized": 5533,
+          "percent": 0.0,
+          "time_us": 205.4,
+          "must_keep_total": 1,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "aggressive",
+          "applied_mode": "aggressive",
+          "original": 5533,
+          "optimized": 5533,
+          "percent": 0.0,
+          "time_us": 305.3,
+          "must_keep_total": 1,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "extreme",
+          "applied_mode": "extreme",
+          "original": 5533,
+          "optimized": 5377,
+          "percent": 2.8,
+          "time_us": 298.8,
+          "must_keep_total": 1,
+          "must_keep_missing": []
+        }
+      ]
+    },
+    {
+      "name": "node-stack-trace",
+      "command": "node server.js",
+      "origin": "captured",
+      "category": "trace",
+      "kind": "stack-trace",
+      "bytes": 813,
+      "results": [
+        {
+          "mode": "safe",
+          "applied_mode": "safe",
+          "original": 221,
+          "optimized": 221,
+          "percent": 0.0,
+          "time_us": 12.8,
+          "must_keep_total": 2,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "balanced",
+          "applied_mode": "balanced",
+          "original": 221,
+          "optimized": 114,
+          "percent": 48.4,
+          "time_us": 12.5,
+          "must_keep_total": 2,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "aggressive",
+          "applied_mode": "aggressive",
+          "original": 221,
+          "optimized": 114,
+          "percent": 48.4,
+          "time_us": 11.9,
+          "must_keep_total": 2,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "extreme",
+          "applied_mode": "extreme",
+          "original": 221,
+          "optimized": 106,
+          "percent": 52.0,
+          "time_us": 11.8,
+          "must_keep_total": 2,
+          "must_keep_missing": []
+        }
+      ]
+    },
+    {
+      "name": "go-test-fail",
+      "command": "go test -v ./...",
+      "origin": "captured",
+      "category": "test",
+      "kind": "test",
+      "bytes": 2904,
+      "results": [
+        {
+          "mode": "safe",
+          "applied_mode": "safe",
+          "original": 1085,
+          "optimized": 1085,
+          "percent": 0.0,
+          "time_us": 69.5,
+          "must_keep_total": 7,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "balanced",
+          "applied_mode": "balanced",
+          "original": 1085,
+          "optimized": 303,
+          "percent": 72.1,
+          "time_us": 93.9,
+          "must_keep_total": 7,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "aggressive",
+          "applied_mode": "aggressive",
+          "original": 1085,
+          "optimized": 303,
+          "percent": 72.1,
+          "time_us": 94.3,
+          "must_keep_total": 7,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "extreme",
+          "applied_mode": "extreme",
+          "original": 1085,
+          "optimized": 303,
+          "percent": 72.1,
+          "time_us": 94.4,
+          "must_keep_total": 7,
+          "must_keep_missing": []
+        }
+      ]
+    },
+    {
+      "name": "go-build-error",
+      "command": "go build ./...",
+      "origin": "captured",
+      "category": "build",
+      "kind": "build",
+      "bytes": 298,
+      "results": [
+        {
+          "mode": "safe",
+          "applied_mode": "safe",
+          "original": 96,
+          "optimized": 96,
+          "percent": 0.0,
+          "time_us": 6.8,
+          "must_keep_total": 5,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "balanced",
+          "applied_mode": "balanced",
+          "original": 96,
+          "optimized": 96,
+          "percent": 0.0,
+          "time_us": 9.3,
+          "must_keep_total": 5,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "aggressive",
+          "applied_mode": "aggressive",
+          "original": 96,
+          "optimized": 96,
+          "percent": 0.0,
+          "time_us": 9.6,
+          "must_keep_total": 5,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "extreme",
+          "applied_mode": "extreme",
+          "original": 96,
+          "optimized": 96,
+          "percent": 0.0,
+          "time_us": 9.6,
+          "must_keep_total": 5,
+          "must_keep_missing": []
+        }
+      ]
+    },
+    {
+      "name": "make-fail",
+      "command": "make",
+      "origin": "captured",
+      "category": "build",
+      "kind": "build",
+      "bytes": 2928,
+      "results": [
+        {
+          "mode": "safe",
+          "applied_mode": "safe",
+          "original": 866,
+          "optimized": 866,
+          "percent": 0.0,
+          "time_us": 57.8,
+          "must_keep_total": 11,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "balanced",
+          "applied_mode": "balanced",
+          "original": 866,
+          "optimized": 866,
+          "percent": 0.0,
+          "time_us": 78.6,
+          "must_keep_total": 11,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "aggressive",
+          "applied_mode": "aggressive",
+          "original": 866,
+          "optimized": 755,
+          "percent": 12.8,
+          "time_us": 79.5,
+          "must_keep_total": 11,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "extreme",
+          "applied_mode": "extreme",
+          "original": 866,
+          "optimized": 755,
+          "percent": 12.8,
+          "time_us": 79.3,
+          "must_keep_total": 11,
+          "must_keep_missing": []
+        }
+      ]
+    },
+    {
+      "name": "cmake-build",
+      "command": "cmake -S . -B out && cmake --build out",
+      "origin": "captured",
+      "category": "build",
+      "kind": "build",
+      "bytes": 2399,
+      "results": [
+        {
+          "mode": "safe",
+          "applied_mode": "safe",
+          "original": 680,
+          "optimized": 680,
+          "percent": 0.0,
+          "time_us": 49.1,
+          "must_keep_total": 6,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "balanced",
+          "applied_mode": "balanced",
+          "original": 680,
+          "optimized": 478,
+          "percent": 29.7,
+          "time_us": 61.3,
+          "must_keep_total": 6,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "aggressive",
+          "applied_mode": "aggressive",
+          "original": 680,
+          "optimized": 361,
+          "percent": 46.9,
+          "time_us": 62.4,
+          "must_keep_total": 6,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "extreme",
+          "applied_mode": "extreme",
+          "original": 680,
+          "optimized": 361,
+          "percent": 46.9,
+          "time_us": 63.3,
+          "must_keep_total": 6,
+          "must_keep_missing": []
+        }
+      ]
+    },
+    {
+      "name": "ls-long",
+      "command": "ls -la node_modules",
+      "origin": "captured",
+      "category": "listing",
+      "kind": "listing",
+      "bytes": 21570,
+      "results": [
+        {
+          "mode": "safe",
+          "applied_mode": "safe",
+          "original": 9829,
+          "optimized": 9829,
+          "percent": 0.0,
+          "time_us": 181.3,
+          "must_keep_total": 1,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "balanced",
+          "applied_mode": "balanced",
+          "original": 9829,
+          "optimized": 1389,
+          "percent": 85.9,
+          "time_us": 239.6,
+          "must_keep_total": 1,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "aggressive",
+          "applied_mode": "aggressive",
+          "original": 9829,
+          "optimized": 634,
+          "percent": 93.5,
+          "time_us": 240.3,
+          "must_keep_total": 1,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "extreme",
+          "applied_mode": "extreme",
+          "original": 9829,
+          "optimized": 215,
+          "percent": 97.8,
+          "time_us": 250.5,
+          "must_keep_total": 1,
+          "must_keep_missing": []
+        }
+      ]
+    },
+    {
+      "name": "ls-recursive",
+      "command": "ls -R src test ts lint nt vt node_modules/express",
+      "origin": "captured",
+      "category": "listing",
+      "kind": "listing",
+      "bytes": 911,
+      "results": [
+        {
+          "mode": "safe",
+          "applied_mode": "safe",
+          "original": 268,
+          "optimized": 268,
+          "percent": 0.0,
+          "time_us": 8.0,
+          "must_keep_total": 2,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "balanced",
+          "applied_mode": "balanced",
+          "original": 268,
+          "optimized": 253,
+          "percent": 5.6,
+          "time_us": 12.5,
+          "must_keep_total": 2,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "aggressive",
+          "applied_mode": "aggressive",
+          "original": 268,
+          "optimized": 253,
+          "percent": 5.6,
+          "time_us": 13.1,
+          "must_keep_total": 2,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "extreme",
+          "applied_mode": "extreme",
+          "original": 268,
+          "optimized": 221,
+          "percent": 17.5,
+          "time_us": 12.5,
+          "must_keep_total": 2,
+          "must_keep_missing": []
+        }
+      ]
+    },
+    {
+      "name": "find-files",
+      "command": "find . -name '*.js' -not -path './node_modules/[a-df-z@.]*'",
+      "origin": "captured",
+      "category": "listing",
+      "kind": "listing",
+      "bytes": 27572,
+      "results": [
+        {
+          "mode": "safe",
+          "applied_mode": "safe",
+          "original": 7291,
+          "optimized": 7291,
+          "percent": 0.0,
+          "time_us": 150.3,
+          "must_keep_total": 1,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "balanced",
+          "applied_mode": "balanced",
+          "original": 7291,
+          "optimized": 2905,
+          "percent": 60.2,
+          "time_us": 332.3,
+          "must_keep_total": 1,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "aggressive",
+          "applied_mode": "aggressive",
+          "original": 7291,
+          "optimized": 1684,
+          "percent": 76.9,
+          "time_us": 242.0,
+          "must_keep_total": 1,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "extreme",
+          "applied_mode": "extreme",
+          "original": 7291,
+          "optimized": 977,
+          "percent": 86.6,
+          "time_us": 188.9,
+          "must_keep_total": 1,
+          "must_keep_missing": []
+        }
+      ]
+    },
+    {
+      "name": "grep-code",
+      "command": "grep -rn 'Total' src test ts",
+      "origin": "captured",
+      "category": "search",
+      "kind": "search",
+      "bytes": 14706,
+      "results": [
+        {
+          "mode": "safe",
+          "applied_mode": "safe",
+          "original": 5139,
+          "optimized": 5139,
+          "percent": 0.0,
+          "time_us": 90.5,
+          "must_keep_total": 2,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "balanced",
+          "applied_mode": "balanced",
+          "original": 5139,
+          "optimized": 4553,
+          "percent": 11.4,
+          "time_us": 107.4,
+          "must_keep_total": 2,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "aggressive",
+          "applied_mode": "aggressive",
+          "original": 5139,
+          "optimized": 4310,
+          "percent": 16.1,
+          "time_us": 110.8,
+          "must_keep_total": 2,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "extreme",
+          "applied_mode": "extreme",
+          "original": 5139,
+          "optimized": 1742,
+          "percent": 66.1,
+          "time_us": 74.9,
+          "must_keep_total": 2,
+          "must_keep_missing": []
+        }
+      ]
+    },
+    {
+      "name": "grep-list",
+      "command": "grep -rl 'Total' src test ts nt vt lint",
+      "origin": "captured",
+      "category": "search",
+      "kind": "search",
+      "bytes": 642,
+      "results": [
+        {
+          "mode": "safe",
+          "applied_mode": "safe",
+          "original": 207,
+          "optimized": 207,
+          "percent": 0.0,
+          "time_us": 5.1,
+          "must_keep_total": 1,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "balanced",
+          "applied_mode": "balanced",
+          "original": 207,
+          "optimized": 127,
+          "percent": 38.6,
+          "time_us": 15.4,
+          "must_keep_total": 1,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "aggressive",
+          "applied_mode": "aggressive",
+          "original": 207,
+          "optimized": 127,
+          "percent": 38.6,
+          "time_us": 14.9,
+          "must_keep_total": 1,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "extreme",
+          "applied_mode": "extreme",
+          "original": 207,
+          "optimized": 150,
+          "percent": 27.5,
+          "time_us": 15.3,
+          "must_keep_total": 1,
+          "must_keep_missing": []
+        }
+      ]
+    },
+    {
+      "name": "source-file",
+      "command": "cat server.js src/cart.js src/order.js",
+      "origin": "captured",
+      "category": "source",
+      "kind": "source",
+      "bytes": 1035,
+      "results": [
+        {
+          "mode": "safe",
+          "applied_mode": "safe",
+          "original": 287,
+          "optimized": 287,
+          "percent": 0.0,
+          "time_us": 7.3,
+          "must_keep_total": 1,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "balanced",
+          "applied_mode": "balanced",
+          "original": 287,
+          "optimized": 287,
+          "percent": 0.0,
+          "time_us": 6.9,
+          "must_keep_total": 1,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "aggressive",
+          "applied_mode": "aggressive",
+          "original": 287,
+          "optimized": 287,
+          "percent": 0.0,
+          "time_us": 6.8,
+          "must_keep_total": 1,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "extreme",
+          "applied_mode": "extreme",
+          "original": 287,
+          "optimized": 287,
+          "percent": 0.0,
+          "time_us": 6.8,
+          "must_keep_total": 1,
+          "must_keep_missing": []
+        }
+      ]
+    },
+    {
+      "name": "du-text",
+      "command": "du -a src test | sort",
+      "origin": "captured",
+      "category": "text",
+      "kind": "text",
+      "bytes": 307,
+      "results": [
+        {
+          "mode": "safe",
+          "applied_mode": "safe",
+          "original": 100,
+          "optimized": 100,
+          "percent": 0.0,
+          "time_us": 11.8,
+          "must_keep_total": 1,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "balanced",
+          "applied_mode": "balanced",
+          "original": 100,
+          "optimized": 100,
+          "percent": 0.0,
+          "time_us": 12.2,
+          "must_keep_total": 1,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "aggressive",
+          "applied_mode": "aggressive",
+          "original": 100,
+          "optimized": 100,
+          "percent": 0.0,
+          "time_us": 13.8,
+          "must_keep_total": 1,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "extreme",
+          "applied_mode": "extreme",
+          "original": 100,
+          "optimized": 100,
+          "percent": 0.0,
+          "time_us": 13.8,
+          "must_keep_total": 1,
+          "must_keep_missing": []
+        }
+      ]
+    },
+    {
+      "name": "minified",
+      "command": "cat bundle.min.js",
+      "origin": "captured",
+      "category": "minified",
+      "kind": "source",
+      "bytes": 50769,
+      "results": [
+        {
+          "mode": "safe",
+          "applied_mode": "safe",
+          "original": 16921,
+          "optimized": 16921,
+          "percent": 0.0,
+          "time_us": 272.8,
+          "must_keep_total": 1,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "balanced",
+          "applied_mode": "balanced",
+          "original": 16921,
+          "optimized": 714,
+          "percent": 95.8,
+          "time_us": 112.2,
+          "must_keep_total": 1,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "aggressive",
+          "applied_mode": "aggressive",
+          "original": 16921,
+          "optimized": 239,
+          "percent": 98.6,
+          "time_us": 107.3,
+          "must_keep_total": 1,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "extreme",
+          "applied_mode": "extreme",
+          "original": 16921,
+          "optimized": 136,
+          "percent": 99.2,
+          "time_us": 106.5,
+          "must_keep_total": 1,
+          "must_keep_missing": []
+        }
+      ]
+    },
+    {
+      "name": "docker-build",
+      "command": "docker build --progress=plain -t shop-web:1.4.0 .",
+      "origin": "reproduced",
+      "category": "docker",
+      "kind": "docker",
+      "bytes": 4126,
+      "results": [
+        {
+          "mode": "safe",
+          "applied_mode": "safe",
+          "original": 1986,
+          "optimized": 1986,
+          "percent": 0.0,
+          "time_us": 72.5,
+          "must_keep_total": 3,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "balanced",
+          "applied_mode": "balanced",
+          "original": 1986,
+          "optimized": 438,
+          "percent": 77.9,
+          "time_us": 112.6,
+          "must_keep_total": 3,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "aggressive",
+          "applied_mode": "aggressive",
+          "original": 1986,
+          "optimized": 438,
+          "percent": 77.9,
+          "time_us": 92.6,
+          "must_keep_total": 3,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "extreme",
+          "applied_mode": "extreme",
+          "original": 1986,
+          "optimized": 438,
+          "percent": 77.9,
+          "time_us": 87.7,
+          "must_keep_total": 3,
+          "must_keep_missing": []
+        }
+      ]
+    },
+    {
+      "name": "docker-build-fail",
+      "command": "docker build --progress=plain -t shop-web:1.4.0 .",
+      "origin": "reproduced",
+      "category": "docker",
+      "kind": "docker",
+      "bytes": 4372,
+      "results": [
+        {
+          "mode": "safe",
+          "applied_mode": "safe",
+          "original": 2030,
+          "optimized": 2029,
+          "percent": 0.0,
+          "time_us": 74.7,
+          "must_keep_total": 7,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "balanced",
+          "applied_mode": "balanced",
+          "original": 2030,
+          "optimized": 544,
+          "percent": 73.2,
+          "time_us": 88.5,
+          "must_keep_total": 7,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "aggressive",
+          "applied_mode": "aggressive",
+          "original": 2030,
+          "optimized": 544,
+          "percent": 73.2,
+          "time_us": 90.8,
+          "must_keep_total": 7,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "extreme",
+          "applied_mode": "extreme",
+          "original": 2030,
+          "optimized": 544,
+          "percent": 73.2,
+          "time_us": 90.6,
+          "must_keep_total": 7,
+          "must_keep_missing": []
+        }
+      ]
+    },
+    {
+      "name": "docker-pull",
+      "command": "docker pull postgres",
+      "origin": "reproduced",
+      "category": "docker",
+      "kind": "docker",
+      "bytes": 1455,
+      "results": [
+        {
+          "mode": "safe",
+          "applied_mode": "safe",
+          "original": 568,
+          "optimized": 568,
+          "percent": 0.0,
+          "time_us": 30.8,
+          "must_keep_total": 2,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "balanced",
+          "applied_mode": "balanced",
+          "original": 568,
+          "optimized": 109,
+          "percent": 80.8,
+          "time_us": 36.9,
+          "must_keep_total": 2,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "aggressive",
+          "applied_mode": "aggressive",
+          "original": 568,
+          "optimized": 109,
+          "percent": 80.8,
+          "time_us": 37.5,
+          "must_keep_total": 2,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "extreme",
+          "applied_mode": "extreme",
+          "original": 568,
+          "optimized": 109,
+          "percent": 80.8,
+          "time_us": 37.5,
+          "must_keep_total": 2,
+          "must_keep_missing": []
+        }
+      ]
+    },
+    {
+      "name": "docker-ps",
+      "command": "docker ps -a",
+      "origin": "reproduced",
+      "category": "docker",
+      "kind": "table",
+      "bytes": 8438,
+      "results": [
+        {
+          "mode": "safe",
+          "applied_mode": "safe",
+          "original": 3234,
+          "optimized": 3234,
+          "percent": 0.0,
+          "time_us": 118.7,
+          "must_keep_total": 3,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "balanced",
+          "applied_mode": "balanced",
+          "original": 3234,
+          "optimized": 2417,
+          "percent": 25.3,
+          "time_us": 123.2,
+          "must_keep_total": 3,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "aggressive",
+          "applied_mode": "aggressive",
+          "original": 3234,
+          "optimized": 1040,
+          "percent": 67.8,
+          "time_us": 117.1,
+          "must_keep_total": 3,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "extreme",
+          "applied_mode": "extreme",
+          "original": 3234,
+          "optimized": 527,
+          "percent": 83.7,
+          "time_us": 106.3,
+          "must_keep_total": 3,
+          "must_keep_missing": []
+        }
+      ]
+    },
+    {
+      "name": "kubectl-pods",
+      "command": "kubectl get pods -A",
+      "origin": "reproduced",
+      "category": "table",
+      "kind": "table",
+      "bytes": 8988,
+      "results": [
+        {
+          "mode": "safe",
+          "applied_mode": "safe",
+          "original": 2557,
+          "optimized": 2557,
+          "percent": 0.0,
+          "time_us": 130.5,
+          "must_keep_total": 4,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "balanced",
+          "applied_mode": "balanced",
+          "original": 2557,
+          "optimized": 1273,
+          "percent": 50.2,
+          "time_us": 132.1,
+          "must_keep_total": 4,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "aggressive",
+          "applied_mode": "aggressive",
+          "original": 2557,
+          "optimized": 604,
+          "percent": 76.4,
+          "time_us": 127.6,
+          "must_keep_total": 4,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "extreme",
+          "applied_mode": "extreme",
+          "original": 2557,
+          "optimized": 348,
+          "percent": 86.4,
+          "time_us": 122.8,
+          "must_keep_total": 4,
+          "must_keep_missing": []
+        }
+      ]
+    },
+    {
+      "name": "app-log",
+      "command": "cat logs/app.log",
+      "origin": "reproduced",
+      "category": "log",
+      "kind": "log",
+      "bytes": 94236,
+      "results": [
+        {
+          "mode": "safe",
+          "applied_mode": "safe",
+          "original": 39681,
+          "optimized": 39681,
+          "percent": 0.0,
+          "time_us": 1464.7,
+          "must_keep_total": 5,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "balanced",
+          "applied_mode": "balanced",
+          "original": 39681,
+          "optimized": 561,
+          "percent": 98.6,
+          "time_us": 1179.5,
+          "must_keep_total": 5,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "aggressive",
+          "applied_mode": "aggressive",
+          "original": 39681,
+          "optimized": 507,
+          "percent": 98.7,
+          "time_us": 1182.2,
+          "must_keep_total": 5,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "extreme",
+          "applied_mode": "extreme",
+          "original": 39681,
+          "optimized": 507,
+          "percent": 98.7,
+          "time_us": 1188.8,
+          "must_keep_total": 5,
+          "must_keep_missing": []
+        }
+      ]
+    },
+    {
+      "name": "java-stack-trace",
+      "command": "java -jar build/libs/shop.jar",
+      "origin": "reproduced",
+      "category": "trace",
+      "kind": "stack-trace",
+      "bytes": 1110,
+      "results": [
+        {
+          "mode": "safe",
+          "applied_mode": "safe",
+          "original": 238,
+          "optimized": 238,
+          "percent": 0.0,
+          "time_us": 15.8,
+          "must_keep_total": 3,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "balanced",
+          "applied_mode": "balanced",
+          "original": 238,
+          "optimized": 170,
+          "percent": 28.6,
+          "time_us": 15.9,
+          "must_keep_total": 3,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "aggressive",
+          "applied_mode": "aggressive",
+          "original": 238,
+          "optimized": 170,
+          "percent": 28.6,
+          "time_us": 18.6,
+          "must_keep_total": 3,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "extreme",
+          "applied_mode": "extreme",
+          "original": 238,
+          "optimized": 170,
+          "percent": 28.6,
+          "time_us": 16.2,
+          "must_keep_total": 3,
+          "must_keep_missing": []
+        }
+      ]
+    },
+    {
+      "name": "nginx-access-log",
+      "command": "tail -700 access.log",
+      "origin": "reproduced",
+      "category": "log",
+      "kind": "log",
+      "bytes": 116564,
+      "results": [
+        {
+          "mode": "safe",
+          "applied_mode": "safe",
+          "original": 54996,
+          "optimized": 54996,
+          "percent": 0.0,
+          "time_us": 1695.8,
+          "must_keep_total": 2,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "balanced",
+          "applied_mode": "balanced",
+          "original": 54996,
+          "optimized": 1406,
+          "percent": 97.4,
+          "time_us": 1292.4,
+          "must_keep_total": 2,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "aggressive",
+          "applied_mode": "aggressive",
+          "original": 54996,
+          "optimized": 1406,
+          "percent": 97.4,
+          "time_us": 1300.5,
+          "must_keep_total": 2,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "extreme",
+          "applied_mode": "extreme",
+          "original": 54996,
+          "optimized": 1406,
+          "percent": 97.4,
+          "time_us": 1328.6,
+          "must_keep_total": 2,
+          "must_keep_missing": []
+        }
+      ]
+    },
+    {
+      "name": "api-list-json",
+      "command": "curl -s https://api.example.com/v1/customers?limit=160",
+      "origin": "reproduced",
+      "category": "json",
+      "kind": "json",
+      "bytes": 55837,
+      "results": [
+        {
+          "mode": "safe",
+          "applied_mode": "safe",
+          "original": 19723,
+          "optimized": 13793,
+          "percent": 30.1,
+          "time_us": 452.0,
+          "must_keep_total": 3,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "balanced",
+          "applied_mode": "balanced",
+          "original": 19723,
+          "optimized": 803,
+          "percent": 95.9,
+          "time_us": 498.1,
+          "must_keep_total": 3,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "aggressive",
+          "applied_mode": "aggressive",
+          "original": 19723,
+          "optimized": 629,
+          "percent": 96.8,
+          "time_us": 496.1,
+          "must_keep_total": 3,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "extreme",
+          "applied_mode": "extreme",
+          "original": 19723,
+          "optimized": 461,
+          "percent": 97.7,
+          "time_us": 500.5,
+          "must_keep_total": 3,
+          "must_keep_missing": []
+        }
+      ]
+    },
+    {
+      "name": "compose-logs",
+      "command": "docker compose logs --tail 300",
+      "origin": "reproduced",
+      "category": "log",
+      "kind": "log",
+      "bytes": 11915,
+      "results": [
+        {
+          "mode": "safe",
+          "applied_mode": "safe",
+          "original": 4638,
+          "optimized": 4638,
+          "percent": 0.0,
+          "time_us": 242.3,
+          "must_keep_total": 1,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "balanced",
+          "applied_mode": "balanced",
+          "original": 4638,
+          "optimized": 258,
+          "percent": 94.4,
+          "time_us": 211.0,
+          "must_keep_total": 1,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "aggressive",
+          "applied_mode": "aggressive",
+          "original": 4638,
+          "optimized": 258,
+          "percent": 94.4,
+          "time_us": 220.0,
+          "must_keep_total": 1,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "extreme",
+          "applied_mode": "extreme",
+          "original": 4638,
+          "optimized": 258,
+          "percent": 94.4,
+          "time_us": 228.8,
+          "must_keep_total": 1,
+          "must_keep_missing": []
+        }
+      ]
+    },
+    {
+      "name": "gradle-test-fail",
+      "command": "./gradlew test",
+      "origin": "reproduced",
+      "category": "test",
+      "kind": "test",
+      "bytes": 2052,
+      "results": [
+        {
+          "mode": "safe",
+          "applied_mode": "safe",
+          "original": 559,
+          "optimized": 559,
+          "percent": 0.0,
+          "time_us": 39.7,
+          "must_keep_total": 5,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "balanced",
+          "applied_mode": "balanced",
+          "original": 559,
+          "optimized": 248,
+          "percent": 55.6,
+          "time_us": 54.7,
+          "must_keep_total": 5,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "aggressive",
+          "applied_mode": "aggressive",
+          "original": 559,
+          "optimized": 248,
+          "percent": 55.6,
+          "time_us": 55.5,
+          "must_keep_total": 5,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "extreme",
+          "applied_mode": "extreme",
+          "original": 559,
+          "optimized": 248,
+          "percent": 55.6,
+          "time_us": 55.5,
+          "must_keep_total": 5,
+          "must_keep_missing": []
+        }
+      ]
+    },
+    {
+      "name": "maven-compile-fail",
+      "command": "mvn -B package",
+      "origin": "reproduced",
+      "category": "build",
+      "kind": "build",
+      "bytes": 6211,
+      "results": [
+        {
+          "mode": "safe",
+          "applied_mode": "safe",
+          "original": 1991,
+          "optimized": 1986,
+          "percent": 0.3,
+          "time_us": 86.6,
+          "must_keep_total": 6,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "balanced",
+          "applied_mode": "balanced",
+          "original": 1991,
+          "optimized": 282,
+          "percent": 85.8,
+          "time_us": 90.4,
+          "must_keep_total": 6,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "aggressive",
+          "applied_mode": "aggressive",
+          "original": 1991,
+          "optimized": 282,
+          "percent": 85.8,
+          "time_us": 92.1,
+          "must_keep_total": 6,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "extreme",
+          "applied_mode": "extreme",
+          "original": 1991,
+          "optimized": 282,
+          "percent": 85.8,
+          "time_us": 91.6,
+          "must_keep_total": 6,
+          "must_keep_missing": []
+        }
+      ]
+    },
+    {
+      "name": "ansi-progress",
+      "command": "./install.sh",
+      "origin": "reproduced",
+      "category": "install",
+      "kind": "text",
+      "bytes": 11870,
+      "results": [
+        {
+          "mode": "safe",
+          "applied_mode": "safe",
+          "original": 5138,
+          "optimized": 106,
+          "percent": 97.9,
+          "time_us": 60.4,
+          "must_keep_total": 2,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "balanced",
+          "applied_mode": "balanced",
+          "original": 5138,
+          "optimized": 106,
+          "percent": 97.9,
+          "time_us": 60.4,
+          "must_keep_total": 2,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "aggressive",
+          "applied_mode": "aggressive",
+          "original": 5138,
+          "optimized": 106,
+          "percent": 97.9,
+          "time_us": 61.1,
+          "must_keep_total": 2,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "extreme",
+          "applied_mode": "extreme",
+          "original": 5138,
+          "optimized": 106,
+          "percent": 97.9,
+          "time_us": 61.2,
+          "must_keep_total": 2,
+          "must_keep_missing": []
+        }
+      ]
+    },
+    {
+      "name": "tree",
+      "command": "tree",
+      "origin": "reproduced",
+      "category": "listing",
+      "kind": "listing",
+      "bytes": 5949,
+      "results": [
+        {
+          "mode": "safe",
+          "applied_mode": "safe",
+          "original": 1957,
+          "optimized": 1957,
+          "percent": 0.0,
+          "time_us": 62.5,
+          "must_keep_total": 2,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "balanced",
+          "applied_mode": "balanced",
+          "original": 1957,
+          "optimized": 254,
+          "percent": 87.0,
+          "time_us": 47.8,
+          "must_keep_total": 2,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "aggressive",
+          "applied_mode": "aggressive",
+          "original": 1957,
+          "optimized": 254,
+          "percent": 87.0,
+          "time_us": 45.8,
+          "must_keep_total": 2,
+          "must_keep_missing": []
+        },
+        {
+          "mode": "extreme",
+          "applied_mode": "extreme",
+          "original": 1957,
+          "optimized": 254,
+          "percent": 87.0,
+          "time_us": 45.4,
+          "must_keep_total": 2,
+          "must_keep_missing": []
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "mode": "safe",
+      "fixtures": 65,
+      "original": 271291,
+      "optimized": 253591,
+      "percent_total": 6.5,
+      "percent_median": 0.0,
+      "time_us_median": 69.5,
+      "must_keep_missing": 0
+    },
+    {
+      "mode": "balanced",
+      "fixtures": 65,
+      "original": 271291,
+      "optimized": 80638,
+      "percent_total": 70.3,
+      "percent_median": 46.5,
+      "time_us_median": 87.3,
+      "must_keep_missing": 0
+    },
+    {
+      "mode": "aggressive",
+      "fixtures": 65,
+      "original": 271291,
+      "optimized": 49099,
+      "percent_total": 81.9,
+      "percent_median": 56.5,
+      "time_us_median": 92.0,
+      "must_keep_missing": 0
+    },
+    {
+      "mode": "extreme",
+      "fixtures": 65,
+      "original": 271291,
+      "optimized": 41143,
+      "percent_total": 84.8,
+      "percent_median": 64.8,
+      "time_us_median": 86.2,
+      "must_keep_missing": 0
+    }
+  ]
+}

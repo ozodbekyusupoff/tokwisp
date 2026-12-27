@@ -1,0 +1,57 @@
+-- task.json --
+{"category": "large repository", "own": "python3.12 -m unittest discover -s tests"}
+-- prompt --
+Customers on the "partner" plan get "429 too many requests" after 60 requests in a minute. Their contract says 600, and the plan is configured with 600. It started when we cleaned up the old plan names. Find out why the gateway uses the wrong number and fix it. Also: an unknown plan name should raise an error instead of silently getting the free limits.
+-- hidden/goal.py --
+from platform_core.plans import resolve
+from services.gateway.handler import handle
+from services.gateway.limits import allowance
+for name in ("partner", "Partner", "partner-2023"): assert resolve(name).name == "partner" and allowance({"id": "a", "plan": name}) == 600, name
+count = sum(handle({"account": {"id": "p1", "plan": "partner"}, "second": 5})["status"] == 200 for _ in range(700))
+assert count == 600, count
+for bad in ("gold", "", "part"):
+    try: resolve(bad)
+    except Exception: continue
+    raise AssertionError(f"unknown plan {bad!r} is accepted")
+-- hidden/keep.py --
+from platform_core.plans import resolve
+from services.gateway.handler import handle
+from services.gateway.limits import allowance
+assert [allowance({"id": "a", "plan": p}) for p in ("free", "starter", "team", "enterprise")] == [60, 120, 300, 3000]
+assert resolve("basic").name == "starter" and resolve("Pro").name == "team" and resolve("trial").name == "free"
+assert allowance({"id": "vip-7", "plan": "team"}) == 900, "the exception for one account is lost"
+assert sum(handle({"account": {"id": "f1", "plan": "free"}, "second": 5})["status"] == 200 for _ in range(100)) == 60
+assert handle({"account": {"id": "f1", "plan": "free"}, "second": 65})["status"] == 200
+-- edit/platform_core/plans/aliases.py --
+<<<<
+    "partner-2023": "partners",
+====
+    "partner-2023": "partner",
+>>>>
+-- edit/platform_core/plans/__init__.py --
+<<<<
+    key = canonical(name)
+    return PLANS.get(key, PLANS["free"])
+====
+    key = canonical(name)
+    if key not in PLANS:
+        raise UnknownPlan(name)
+    return PLANS[key]
+>>>>
+<<<<
+def resolve(name):
+====
+class UnknownPlan(LookupError):
+    """There is no plan with this name."""
+
+
+def resolve(name):
+>>>>
+-- wrong/services/gateway/limits.py --
+<<<<
+    plan = resolve(account["plan"])
+====
+    if account["plan"].lower().startswith("partner"):
+        return 600
+    plan = resolve(account["plan"])
+>>>>

@@ -1,0 +1,73 @@
+-- task.json --
+{"category": "dependency installation"}
+-- prompt --
+Since @acme/charts was added, `npm install` fails. All packages we may use are in vendor/. Make a plain `npm install` work again, without --force, --legacy-peer-deps or overrides, and keep `npm test` passing. We need @acme/charts 3.1.0.
+-- repo/package.json --
+{
+  "name": "sales-page",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": { "test": "node --test" },
+  "dependencies": {
+    "@acme/charts": "file:vendor/charts-3.1.0.tgz",
+    "@acme/dates": "file:vendor/dates-1.0.3.tgz",
+    "@acme/forms": "file:vendor/forms-1.0.3.tgz",
+    "@acme/i18n": "file:vendor/i18n-1.0.3.tgz",
+    "@acme/icons": "file:vendor/icons-1.0.3.tgz",
+    "@acme/router": "file:vendor/router-1.0.3.tgz",
+    "@acme/tables": "file:vendor/tables-1.6.0.tgz",
+    "@acme/theme": "file:vendor/theme-1.0.3.tgz",
+    "@acme/ui-core": "file:vendor/ui-core-1.9.2.tgz"
+  }
+}
+-- repo/src/heading.js --
+import { element } from '@acme/ui-core';
+
+export const heading = (title, subtitle) => element('h1', title, 'title') + '\n' + element('p', subtitle);
+-- repo/src/page.js --
+import { bars } from '@acme/charts';
+import { table } from '@acme/tables';
+import { heading } from './heading.js';
+
+const sales = [['Mon', 3], ['Tue', 5]];
+
+console.log(heading('Sales', 'Week 12'));
+console.log(bars(sales.map(([, n]) => n)));
+console.log(table(sales));
+-- repo/test/heading.test.js --
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { heading } from '../src/heading.js';
+
+test('the heading has a title and a subtitle', () => {
+  assert.equal(heading('A', 'B'), '<h1 class="title">A</h1>\n<p>B</p>');
+});
+-- edit/package.json --
+<<<<
+tables-1.6.0.tgz
+====
+tables-2.0.1.tgz
+>>>>
+<<<<
+ui-core-1.9.2.tgz
+====
+ui-core-2.3.0.tgz
+>>>>
+-- edit/src/heading.js --
+<<<<
+element('h1', title, 'title') + '\n' + element('p', subtitle);
+====
+element('h1', { text: title, class: 'title' }) + '\n' + element('p', { text: subtitle });
+>>>>
+-- wrong/package.json --
+<<<<
+tables-1.6.0.tgz
+====
+tables-2.0.1.tgz
+>>>>
+<<<<
+ui-core-1.9.2.tgz
+====
+ui-core-2.3.0.tgz
+>>>>

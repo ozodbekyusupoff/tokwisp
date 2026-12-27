@@ -1,0 +1,62 @@
+cc -Wall -Wextra -O2 -Iinclude -DNDEBUG -c src/cache.c -o build/cache.o
+src/cache.c:7:18: warning: format specifies type 'int' but the argument has type 'const char *' [-Wformat]
+    7 |   printf("%d\n", s);
+      |           ~~     ^
+      |           %s
+src/cache.c:4:7: warning: unused variable 'unused_cache' [-Wunused-variable]
+    4 |   int unused_cache = 1;
+      |       ^~~~~~~~~~~~
+2 warnings generated.
+cc -Wall -Wextra -O2 -Iinclude -DNDEBUG -c src/eval.c -o build/eval.o
+src/eval.c:7:18: warning: format specifies type 'int' but the argument has type 'const char *' [-Wformat]
+    7 |   printf("%d\n", s);
+      |           ~~     ^
+      |           %s
+src/eval.c:4:7: warning: unused variable 'unused_eval' [-Wunused-variable]
+    4 |   int unused_eval = 1;
+      |       ^~~~~~~~~~~
+2 warnings generated.
+cc -Wall -Wextra -O2 -Iinclude -DNDEBUG -c src/lexer.c -o build/lexer.o
+src/lexer.c:7:18: warning: format specifies type 'int' but the argument has type 'const char *' [-Wformat]
+    7 |   printf("%d\n", s);
+      |           ~~     ^
+      |           %s
+src/lexer.c:4:7: warning: unused variable 'unused_lexer' [-Wunused-variable]
+    4 |   int unused_lexer = 1;
+      |       ^~~~~~~~~~~~
+2 warnings generated.
+cc -Wall -Wextra -O2 -Iinclude -DNDEBUG -c src/main.c -o build/main.o
+cc -Wall -Wextra -O2 -Iinclude -DNDEBUG -c src/output.c -o build/output.o
+src/output.c:7:18: warning: format specifies type 'int' but the argument has type 'const char *' [-Wformat]
+    7 |   printf("%d\n", s);
+      |           ~~     ^
+      |           %s
+src/output.c:4:7: warning: unused variable 'unused_output' [-Wunused-variable]
+    4 |   int unused_output = 1;
+      |       ^~~~~~~~~~~~~
+2 warnings generated.
+cc -Wall -Wextra -O2 -Iinclude -DNDEBUG -c src/parser.c -o build/parser.o
+src/parser.c:7:18: warning: format specifies type 'int' but the argument has type 'const char *' [-Wformat]
+    7 |   printf("%d\n", s);
+      |           ~~     ^
+      |           %s
+src/parser.c:4:7: warning: unused variable 'unused_parser' [-Wunused-variable]
+    4 |   int unused_parser = 1;
+      |       ^~~~~~~~~~~~~
+2 warnings generated.
+cc -Wall -Wextra -O2 -Iinclude -DNDEBUG -c src/table.c -o build/table.o
+src/table.c:7:18: warning: format specifies type 'int' but the argument has type 'const char *' [-Wformat]
+    7 |   printf("%d\n", s);
+      |           ~~     ^
+      |           %s
+src/table.c:4:7: warning: unused variable 'unused_table' [-Wunused-variable]
+    4 |   int unused_table = 1;
+      |       ^~~~~~~~~~~~
+2 warnings generated.
+cc build/cache.o build/eval.o build/lexer.o build/main.o build/output.o build/parser.o build/table.o -o engine
+Undefined symbols for architecture arm64:
+  "_missing_symbol", referenced from:
+      _main in main.o
+ld: symbol(s) not found for architecture arm64
+clang: error: linker command failed with exit code 1 (use -v to see invocation)
+make: *** [engine] Error 1

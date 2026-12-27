@@ -1,0 +1,123 @@
+-- task.json --
+{"category": "documentation"}
+-- prompt --
+The README of this tool is out of date: options were renamed, added and removed, and some defaults changed. src/options.js is right. Update the options table (same three columns, one row per option) and the examples in README.md. Leave the other sections and the code alone.
+-- repo/package.json --
+{
+  "name": "squeeze",
+  "version": "4.0.0",
+  "type": "module",
+  "bin": { "squeeze": "src/cli.js" }
+}
+-- repo/src/options.js --
+/** Every option of the command line. `type: 'boolean'` options are off unless given. */
+export const options = {
+  out: { type: 'string', default: 'dist', help: 'Folder for the finished images. It is created when missing.' },
+  format: { type: 'string', default: 'webp', values: ['webp', 'avif', 'jpeg'], help: 'Format of the finished images.' },
+  quality: { type: 'string', default: '82', help: 'From 1 (small) to 100 (best).' },
+  'max-width': { type: 'string', default: '1920', help: 'Wider images are scaled down to this many pixels.' },
+  jobs: { type: 'string', default: '4', help: 'How many images are handled at the same time.' },
+  'dry-run': { type: 'boolean', help: 'Say what would be done and write nothing.' },
+  'keep-metadata': { type: 'boolean', help: 'Keep camera data and location. Without it they are removed.' },
+};
+-- repo/src/cli.js --
+#!/usr/bin/env node
+import { parseArgs } from 'node:util';
+import { options } from './options.js';
+
+let input;
+try {
+  input = parseArgs({ allowPositionals: true, options: { ...strip(options), check: { type: 'boolean' } } });
+  const { format } = input.values;
+  if (!options.format.values.includes(format)) throw new Error(`unknown format: ${format}`);
+  if (!input.positionals.length) throw new Error('name at least one image or folder');
+} catch (error) {
+  console.error(`squeeze: ${error.message}`);
+  process.exit(2);
+}
+console.log(input.values.check ? 'ok' : `${input.positionals.length} inputs → ${input.values.out}`);
+
+function strip(all) {
+  return Object.fromEntries(Object.entries(all).map(([name, { type, default: d }]) => [name, d === undefined ? { type } : { type, default: d }]));
+}
+-- repo/README.md --
+# squeeze
+
+Makes images small enough for the web.
+
+## Install
+
+```sh
+npm install --global squeeze
+```
+
+## Options
+
+| Option | Default | Meaning |
+|---|---|---|
+| `--output` | `build` | Folder for the finished images. |
+| `--format` | `jpeg` | `jpeg` or `webp`. |
+| `--quality` | `75` | From 1 (small) to 100 (best). |
+| `--width` | `1600` | Wider images are scaled down to this many pixels. |
+| `--parallel` | `2` | How many images are handled at the same time. |
+| `--strip` | `on` | Remove camera data and location. |
+
+An option without a value is off unless you give it; the table says `off` for those.
+
+## Examples
+
+```sh
+squeeze photos --output public/img
+squeeze hero.png --format webp --quality 60
+squeeze photos --width 800 --parallel 8 --strip
+```
+
+## Exit codes
+
+| Code | Meaning |
+|---|---|
+| 0 | Everything was written |
+| 2 | Wrong options |
+| 3 | A file could not be read |
+
+## License
+
+MIT
+-- edit/README.md --
+<<<<
+| `--output` | `build` | Folder for the finished images. |
+| `--format` | `jpeg` | `jpeg` or `webp`. |
+| `--quality` | `75` | From 1 (small) to 100 (best). |
+| `--width` | `1600` | Wider images are scaled down to this many pixels. |
+| `--parallel` | `2` | How many images are handled at the same time. |
+| `--strip` | `on` | Remove camera data and location. |
+====
+| `--out` | `dist` | Folder for the finished images. It is created when missing. |
+| `--format` | `webp` | `webp`, `avif` or `jpeg`. |
+| `--quality` | `82` | From 1 (small) to 100 (best). |
+| `--max-width` | `1920` | Wider images are scaled down to this many pixels. |
+| `--jobs` | `4` | How many images are handled at the same time. |
+| `--dry-run` | `off` | Say what would be done and write nothing. |
+| `--keep-metadata` | `off` | Keep camera data and location. Without it they are removed. |
+>>>>
+<<<<
+squeeze photos --output public/img
+====
+squeeze photos --out public/img
+>>>>
+<<<<
+squeeze photos --width 800 --parallel 8 --strip
+====
+squeeze photos --max-width 800 --jobs 8
+>>>>
+-- wrong/README.md --
+<<<<
+| `--output` | `build` | Folder for the finished images. |
+====
+| `--out` | `dist` | Folder for the finished images. |
+>>>>
+<<<<
+squeeze photos --output public/img
+====
+squeeze photos --out public/img
+>>>>

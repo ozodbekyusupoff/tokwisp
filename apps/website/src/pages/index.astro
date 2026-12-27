@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Demo from '../components/Demo.astro';
+import How from '../components/How.astro';
+import Features from '../components/Features.astro';
+import Benchmarks from '../components/Benchmarks.astro';
+import Calculator from '../components/Calculator.astro';
+import Analytics from '../components/Analytics.astro';
+import Integrations from '../components/Integrations.astro';
+import Install from '../components/Install.astro';
+import Privacy from '../components/Privacy.astro';
+import Faq from '../components/Faq.astro';
+import { AUTHOR, DESCRIPTION, REPO, SITE } from '../lib/site.ts';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'TokWisp',
+  description: DESCRIPTION,
+  url: SITE,
+  image: `${SITE}/og.png`,
+  applicationCategory: 'DeveloperApplication',
+  operatingSystem: 'macOS, Linux, Windows',
+  license: 'https://opensource.org/license/mit',
+  isAccessibleForFree: true,
+  downloadUrl: `${REPO}/releases`,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  author: { '@type': 'Person', name: AUTHOR.name, url: AUTHOR.url },
+};
+---
+<Base title="TokWisp: fewer tokens for AI coding agents, same intelligence" jsonLd={jsonLd} path="/">
+  <Hero /><Demo /><How /><Features /><Benchmarks /><Calculator /><Analytics /><Integrations /><Install /><Privacy /><Faq />
+</Base>

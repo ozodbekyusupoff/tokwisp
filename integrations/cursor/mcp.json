@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "tokwisp": {
+      "type": "stdio",
+      "command": "tokwisp",
+      "args": [
+        "mcp"
+      ],
+      "env": {}
+    }
+  }
+}

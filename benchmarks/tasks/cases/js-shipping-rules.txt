@@ -1,0 +1,45 @@
+-- task.json --
+{"category": "repeated file access", "own": "npm test"}
+-- prompt --
+Please work through these review notes. They are all about src/rules.js.
+
+1. Switzerland is not in the EU, but its parcels have no customs fee. It is 850.
+2. The islands fee for Italy hits Rome as well. Only postal codes starting with 07 to 09 and 90 to 98 are islands.
+3. For Portugal the days of express and normal delivery are swapped.
+4. The United Kingdom refuses a parcel that weighs exactly the limit. The limit itself is allowed, as everywhere else.
+5. Insurance for Germany costs 390 now.
+6. quote() accepts a parcel without a weight, or with zero or a negative one. That must be a RangeError.
+7. Add Iceland (IS). Same rule as Norway, but every base price is 500 higher and normal delivery takes 6 days.
+
+Nothing else may change.
+-- repo/package.json --
+{
+  "name": "shipping-rules",
+  "version": "7.3.0",
+  "type": "module",
+  "private": true,
+  "scripts": { "test": "node --test" }
+}
+-- repo/test/rules.test.js --
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { quote } from '../src/rules.js';
+
+const parcel = { zip: '10115', grams: 800, value: 2000, express: false };
+
+test('the total is the sum of the fees', () => {
+  for (const country of ['DE', 'NO', 'JP']) {
+    const q = quote({ ...parcel, country, express: true });
+    assert.equal(q.total, q.fees.reduce((sum, f) => sum + f.cents, 0));
+  }
+});
+
+test('a parcel that is too heavy is refused', () => {
+  const q = quote({ ...parcel, country: 'FR', grams: 90000 });
+  assert.equal(q.ok, false);
+  assert.equal(q.reason, 'too heavy');
+});
+
+test('unknown countries are an error', () => {
+  assert.throws(() => quote({ ...parcel, country: 'XX' }));
+});

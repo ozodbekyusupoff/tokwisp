@@ -1,0 +1,145 @@
+# Push a tag such as v0.1.0: builds, tries every program on its own system, then publishes the GitHub release.
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: read
+concurrency:
+  group: release-${{ github.ref }}
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: The tag and every version must agree
+        run: |
+          node scripts/sync-version.mjs --check "$GITHUB_REF_NAME"
+          node scripts/sync-copies.mjs --check
+      - run: npm ci --no-audit --no-fund && npm run build
+        working-directory: apps/dashboard
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dashboard
+          path: apps/dashboard/dist
+          if-no-files-found: error
+      - name: VS Code extension
+        run: |
+          npm ci --no-audit --no-fund
+          npm run package
+          npm test
+          cp "tokwisp-${GITHUB_REF_NAME#v}.vsix" tokwisp.vsix
+        working-directory: integrations/vscode
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release-vsix
+          path: integrations/vscode/*.vsix
+          if-no-files-found: error
+
+  build:
+    needs: web
+    strategy:
+      matrix:
+        include:
+          - os: macos-latest
+            targets: aarch64-apple-darwin x86_64-apple-darwin
+          - os: ubuntu-latest
+            targets: x86_64-unknown-linux-musl aarch64-unknown-linux-musl x86_64-pc-windows-gnu
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    env:
+      TARGETS: ${{ matrix.targets }}
+      SKIP_DASHBOARD: "1"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v8
+        with:
+          name: dashboard
+          path: apps/dashboard/dist
+      - if: runner.os == 'Linux'
+        uses: mlugg/setup-zig@v2
+        with:
+          version: 0.16.0
+      - if: runner.os == 'Linux'
+        uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-zigbuild@0.25.1
+      - run: |
+          rustup toolchain install stable --no-self-update --profile minimal && rustup default stable
+          rustup target add $TARGETS
+          scripts/build-release.sh $TARGETS
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release-${{ matrix.os }}
+          path: release/tokwisp-*
+          if-no-files-found: error
+
+  try:
+    needs: build
+    strategy:
+      matrix:
+        include:
+          - { os: macos-latest, target: aarch64-apple-darwin }
+          - { os: macos-15-intel, target: x86_64-apple-darwin }
+          - { os: ubuntu-latest, target: x86_64-unknown-linux-musl }
+          - { os: ubuntu-24.04-arm, target: aarch64-unknown-linux-musl }
+          - { os: windows-latest, target: x86_64-pc-windows-gnu }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+    env:
+      TARGET: ${{ matrix.target }}
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: release-*
+          merge-multiple: true
+      - run: |
+          case $TARGET in *windows*) unzip -q "tokwisp-$TARGET.zip" ;; *) tar -xzf "tokwisp-$TARGET.tar.gz" ;; esac
+          ./tokwisp --version | grep -F "${GITHUB_REF_NAME#v}"
+          printf 'PASS a\nFAIL b: expected 1, got 2\n' | ./tokwisp compress --command "npm test" --exit-code 1 | grep "expected 1, got 2"
+
+  publish:
+    needs: [web, try]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # create the release
+      id-token: write # sign the attestations
+      attestations: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: release-*
+          merge-multiple: true
+          path: release
+      - name: Checksums of the whole release
+        run: |
+          cp scripts/install.sh scripts/install.ps1 release/
+          cd release
+          test "$(ls tokwisp-*.tar.gz tokwisp-*.zip | wc -l)" -eq 10
+          sha256sum -- * >SHA256SUMS
+          cat SHA256SUMS
+      - uses: actions/attest@v4
+        with:
+          subject-path: release/*
+      - run: gh release create "$GITHUB_REF_NAME" release/* --verify-tag --title "TokWisp $GITHUB_REF_NAME" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}

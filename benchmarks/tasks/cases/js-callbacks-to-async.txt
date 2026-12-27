@@ -1,0 +1,282 @@
+-- task.json --
+{"category": "refactoring", "own": "npm test"}
+-- prompt --
+src/settings.js still uses callbacks. Turn its three exported functions into async functions that return their result and throw their errors, and update everything that uses them. Same behaviour otherwise, including the error messages and what the command prints. Update the tests as well.
+-- repo/package.json --
+{
+  "name": "tune",
+  "version": "1.2.0",
+  "type": "module",
+  "private": true,
+  "scripts": { "test": "node --test" }
+}
+-- repo/fixtures/base.json --
+{ "theme": "light", "size": 12, "keys": { "save": "ctrl+s", "find": "ctrl+f" } }
+-- repo/fixtures/mine.json --
+{ "extends": "base.json", "size": 14, "keys": { "find": "cmd+f" } }
+-- repo/fixtures/broken.json --
+{ "size": }
+-- repo/fixtures/loop.json --
+{ "extends": "loop.json" }
+-- repo/src/settings.js --
+import fs from 'node:fs';
+import path from 'node:path';
+
+/** Reads one settings file. */
+export function readSettings(file, callback) {
+  fs.readFile(file, 'utf8', (error, text) => {
+    if (error) {
+      if (error.code === 'ENOENT') return callback(new Error(`no settings at ${path.basename(file)}`));
+      return callback(error);
+    }
+    let settings;
+    try {
+      settings = JSON.parse(text);
+    } catch {
+      return callback(new Error(`${path.basename(file)} is not valid JSON`));
+    }
+    callback(null, settings);
+  });
+}
+
+/** Reads a settings file and everything it extends. The nearest file wins; `keys` are merged. */
+export function loadSettings(file, callback, seen = []) {
+  if (seen.includes(file)) {
+    return process.nextTick(callback, new Error(`${path.basename(file)} extends itself`));
+  }
+  readSettings(file, (error, settings) => {
+    if (error) return callback(error);
+    if (!settings.extends) return callback(null, settings);
+    const parent = path.join(path.dirname(file), settings.extends);
+    loadSettings(
+      parent,
+      (error, base) => {
+        if (error) return callback(error);
+        const { extends: _, ...own } = settings;
+        callback(null, { ...base, ...own, keys: { ...base.keys, ...own.keys } });
+      },
+      [...seen, file],
+    );
+  });
+}
+
+/** Writes through a temporary file, so that a crash never leaves half a file. */
+export function saveSettings(file, settings, callback) {
+  const temporary = `${file}.tmp`;
+  fs.writeFile(temporary, JSON.stringify(settings, null, 2) + '\n', (error) => {
+    if (error) return callback(error);
+    fs.rename(temporary, file, (error) => {
+      if (error) return callback(error);
+      callback(null, settings);
+    });
+  });
+}
+-- repo/src/watch.js --
+import { loadSettings } from './settings.js';
+
+/** Calls `onChange` with the settings whenever `poll()` finds different ones. Errors go to `onError`. */
+export function watcher(file, onChange, onError) {
+  let last;
+  return function poll(done) {
+    loadSettings(file, (error, settings) => {
+      if (error) onError(error);
+      else if (JSON.stringify(settings) !== last) {
+        last = JSON.stringify(settings);
+        onChange(settings);
+      }
+      done?.();
+    });
+  };
+}
+-- repo/src/cli.js --
+import { loadSettings, saveSettings } from './settings.js';
+
+const [command, file, key, value] = process.argv.slice(2);
+
+function fail(error) {
+  console.error(`tune: ${error.message}`);
+  process.exitCode = 1;
+}
+
+if (command === 'show') {
+  loadSettings(file, (error, settings) => {
+    if (error) return fail(error);
+    for (const name of Object.keys(settings).sort()) console.log(`${name}: ${JSON.stringify(settings[name])}`);
+  });
+} else if (command === 'set') {
+  loadSettings(file, (error, settings) => {
+    if (error) return fail(error);
+    saveSettings(file, { ...settings, [key]: JSON.parse(value) }, (error) => {
+      if (error) return fail(error);
+      console.log(`${key} saved`);
+    });
+  });
+} else {
+  console.error('usage: tune show FILE | tune set FILE KEY JSON');
+  process.exitCode = 2;
+}
+-- repo/test/settings.test.js --
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { loadSettings } from '../src/settings.js';
+import { watcher } from '../src/watch.js';
+
+test('own settings win over the ones they extend', (t, done) => {
+  loadSettings('fixtures/mine.json', (error, settings) => {
+    assert.equal(error, null);
+    assert.deepEqual(settings, { theme: 'light', size: 14, keys: { save: 'ctrl+s', find: 'cmd+f' } });
+    done();
+  });
+});
+
+test('a missing file is reported by name', (t, done) => {
+  loadSettings('fixtures/none.json', (error) => {
+    assert.equal(error.message, 'no settings at none.json');
+    done();
+  });
+});
+
+test('the watcher reports a change once', (t, done) => {
+  const seen = [];
+  const poll = watcher('fixtures/base.json', (s) => seen.push(s.theme), assert.fail);
+  poll(() => poll(() => {
+    assert.deepEqual(seen, ['light']);
+    done();
+  }));
+});
+-- hidden/goal.mjs --
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { loadSettings, readSettings, saveSettings } from '../src/settings.js';
+import { watcher } from '../src/watch.js';
+assert.deepEqual(await readSettings('fixtures/base.json'), JSON.parse(fs.readFileSync('fixtures/base.json', 'utf8')));
+assert.deepEqual(await loadSettings('fixtures/mine.json'), { theme: 'light', size: 14, keys: { save: 'ctrl+s', find: 'cmd+f' } });
+await assert.rejects(loadSettings('fixtures/none.json'), { message: 'no settings at none.json' });
+await assert.rejects(loadSettings('fixtures/broken.json'), { message: 'broken.json is not valid JSON' });
+await assert.rejects(loadSettings('fixtures/loop.json'), { message: 'loop.json extends itself' });
+await assert.rejects(readSettings('fixtures'), { code: 'EISDIR' });
+assert.deepEqual(await saveSettings('saved.json', { a: 1 }), { a: 1 });
+assert.equal(fs.readFileSync('saved.json', 'utf8'), '{\n  "a": 1\n}\n');
+assert.ok(!fs.existsSync('saved.json.tmp'));
+await assert.rejects(saveSettings('none/x.json', {}), { code: 'ENOENT' });
+const seen = [], failed = [];
+await watcher('fixtures/base.json', (s) => seen.push(s), (e) => failed.push(e))();
+await watcher('fixtures/none.json', (s) => seen.push(s), (e) => failed.push(e.message))();
+await new Promise((r) => setTimeout(r, 50));
+assert.deepEqual([seen.length, failed], [1, ['no settings at none.json']]);
+assert.doesNotMatch(fs.readFileSync('src/settings.js', 'utf8').replace(/\/\*[^]*?\*\/|\/\/.*/g, ''), /\bcallback\b|\bcb\b/);
+-- hidden/keep.mjs --
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { spawnSync } from 'node:child_process';
+const tune = (...args) => { const r = spawnSync('node', ['src/cli.js', ...args], { encoding: 'utf8' }); return [r.status, r.stdout, r.stderr]; };
+assert.deepEqual(tune('show', 'fixtures/mine.json'), [0, 'keys: {"save":"ctrl+s","find":"cmd+f"}\nsize: 14\ntheme: "light"\n', '']);
+assert.deepEqual(tune('show', 'fixtures/none.json'), [1, '', 'tune: no settings at none.json\n']);
+assert.deepEqual(tune('show', 'fixtures/loop.json'), [1, '', 'tune: loop.json extends itself\n']);
+fs.writeFileSync('t.json', '{"size":1}');
+assert.deepEqual(tune('set', 't.json', 'size', '20'), [0, 'size saved\n', '']);
+assert.deepEqual(JSON.parse(fs.readFileSync('t.json', 'utf8')), { size: 20 });
+assert.equal(tune()[0], 2);
+-- solution/src/settings.js --
+import fs from 'node:fs/promises';
+import path from 'node:path';
+
+/** Reads one settings file. */
+export async function readSettings(file) {
+  let text;
+  try {
+    text = await fs.readFile(file, 'utf8');
+  } catch (error) {
+    if (error.code === 'ENOENT') throw new Error(`no settings at ${path.basename(file)}`);
+    throw error;
+  }
+  try {
+    return JSON.parse(text);
+  } catch {
+    throw new Error(`${path.basename(file)} is not valid JSON`);
+  }
+}
+
+/** Reads a settings file and everything it extends. The nearest file wins; `keys` are merged. */
+export async function loadSettings(file, seen = []) {
+  if (seen.includes(file)) throw new Error(`${path.basename(file)} extends itself`);
+  const settings = await readSettings(file);
+  if (!settings.extends) return settings;
+  const { extends: parent, ...own } = settings;
+  const base = await loadSettings(path.join(path.dirname(file), parent), [...seen, file]);
+  return { ...base, ...own, keys: { ...base.keys, ...own.keys } };
+}
+
+/** Writes through a temporary file, so that a crash never leaves half a file. */
+export async function saveSettings(file, settings) {
+  const temporary = `${file}.tmp`;
+  await fs.writeFile(temporary, JSON.stringify(settings, null, 2) + '\n');
+  await fs.rename(temporary, file);
+  return settings;
+}
+-- solution/src/watch.js --
+import { loadSettings } from './settings.js';
+
+/** Calls `onChange` with the settings whenever `poll()` finds different ones. Errors go to `onError`. */
+export function watcher(file, onChange, onError) {
+  let last;
+  return async function poll() {
+    let settings;
+    try {
+      settings = await loadSettings(file);
+    } catch (error) {
+      return onError(error);
+    }
+    if (JSON.stringify(settings) === last) return;
+    last = JSON.stringify(settings);
+    onChange(settings);
+  };
+}
+-- solution/src/cli.js --
+import { loadSettings, saveSettings } from './settings.js';
+
+const [command, file, key, value] = process.argv.slice(2);
+
+try {
+  if (command === 'show') {
+    const settings = await loadSettings(file);
+    for (const name of Object.keys(settings).sort()) console.log(`${name}: ${JSON.stringify(settings[name])}`);
+  } else if (command === 'set') {
+    const settings = await loadSettings(file);
+    await saveSettings(file, { ...settings, [key]: JSON.parse(value) });
+    console.log(`${key} saved`);
+  } else {
+    console.error('usage: tune show FILE | tune set FILE KEY JSON');
+    process.exitCode = 2;
+  }
+} catch (error) {
+  console.error(`tune: ${error.message}`);
+  process.exitCode = 1;
+}
+-- solution/test/settings.test.js --
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { loadSettings } from '../src/settings.js';
+import { watcher } from '../src/watch.js';
+
+test('own settings win over the ones they extend', async () => {
+  assert.deepEqual(await loadSettings('fixtures/mine.json'), { theme: 'light', size: 14, keys: { save: 'ctrl+s', find: 'cmd+f' } });
+});
+
+test('a missing file is reported by name', async () => {
+  await assert.rejects(loadSettings('fixtures/none.json'), { message: 'no settings at none.json' });
+});
+
+test('the watcher reports a change once', async () => {
+  const seen = [];
+  const poll = watcher('fixtures/base.json', (s) => seen.push(s.theme), assert.fail);
+  await poll();
+  await poll();
+  assert.deepEqual(seen, ['light']);
+});
+-- right/src/settings.js --
+<<<<
+/** Reads one settings file. */
+====
+/** Reads one settings file. Returns a promise, there is no callback any more. */
+>>>>

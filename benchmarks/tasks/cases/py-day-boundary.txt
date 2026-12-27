@@ -1,0 +1,114 @@
+-- task.json --
+{"category": "Python debugging", "own": "python3.12 -m unittest discover -s tests"}
+-- prompt --
+The daily sales report puts evening sales of the New York shop on the next day, and Tokyo's morning sales on the day before. Each shop's day must follow the clock on its own wall, also around daylight saving changes. `day_range` has the same mistake. Please fix it and add tests.
+-- repo/sales/__init__.py --
+-- repo/sales/shops.py --
+SHOPS = {
+    "new-york": "America/New_York",
+    "berlin": "Europe/Berlin",
+    "tokyo": "Asia/Tokyo",
+}
+-- repo/sales/daily.py --
+from collections import defaultdict
+from datetime import date, datetime, timedelta, timezone
+
+from .shops import SHOPS
+
+
+def parse(text):
+    """An ISO time with an offset, as it is stored: 2026-03-08T04:30:00+00:00."""
+    moment = datetime.fromisoformat(text)
+    if moment.tzinfo is None:
+        raise ValueError(f"no offset: {text}")
+    return moment
+
+
+def daily(sales):
+    """sales: [(shop, time, cents)] -> {(shop, day): cents}, day is an ISO date."""
+    totals = defaultdict(int)
+    for shop, time, cents in sales:
+        if shop not in SHOPS:
+            raise KeyError(shop)
+        totals[shop, parse(time).date().isoformat()] += cents
+    return dict(totals)
+
+
+def day_range(shop, day):
+    """First moment of the day in the shop and first moment of the next one, both in UTC."""
+    start = datetime.combine(date.fromisoformat(day), datetime.min.time(), timezone.utc)
+    return start, start + timedelta(days=1)
+-- repo/tests/test_daily.py --
+import unittest
+
+from sales.daily import daily
+
+
+class DailyTest(unittest.TestCase):
+    def test_noon_is_the_same_day_everywhere(self):
+        sales = [("berlin", "2026-05-04T12:00:00+00:00", 500), ("berlin", "2026-05-04T13:00:00+00:00", 250)]
+        self.assertEqual(daily(sales), {("berlin", "2026-05-04"): 750})
+
+    def test_a_time_without_offset_is_refused(self):
+        with self.assertRaises(ValueError):
+            daily([("berlin", "2026-05-04T12:00:00", 500)])
+-- hidden/goal.py --
+from datetime import datetime, timedelta, timezone
+from sales.daily import daily, day_range
+assert daily([("new-york", "2026-05-05T01:30:00+00:00", 100), ("tokyo", "2026-05-04T23:00:00+00:00", 7), ("berlin", "2026-05-04T22:30:00+00:00", 9), ("berlin", "2026-01-04T22:30:00+00:00", 3)]) == {
+    ("new-york", "2026-05-04"): 100, ("tokyo", "2026-05-05"): 7, ("berlin", "2026-05-05"): 9, ("berlin", "2026-01-04"): 3}
+assert daily([("tokyo", "2026-05-04T20:00:00-05:00", 1)]) == {("tokyo", "2026-05-05"): 1}
+utc = lambda *a: datetime(*a, tzinfo=timezone.utc)
+for shop, day, start, end in [("new-york", "2026-03-08", utc(2026, 3, 8, 5), utc(2026, 3, 9, 4)), ("new-york", "2026-11-01", utc(2026, 11, 1, 4), utc(2026, 11, 2, 5)),
+                              ("berlin", "2026-07-01", utc(2026, 6, 30, 22), utc(2026, 7, 1, 22)), ("tokyo", "2026-07-01", utc(2026, 6, 30, 15), utc(2026, 7, 1, 15))]:
+    got = day_range(shop, day)
+    assert got == (start, end), (shop, day, got)
+    assert all(t.utcoffset() == timedelta(0) for t in got), "both must be in UTC"
+-- hidden/keep.py --
+from sales.daily import daily
+assert daily([]) == {}
+assert daily([("berlin", "2026-05-04T12:00:00+02:00", 5), ("tokyo", "2026-05-04T12:00:00+09:00", 6)]) == {("berlin", "2026-05-04"): 5, ("tokyo", "2026-05-04"): 6}
+for bad, error in [(("paris", "2026-05-04T12:00:00+00:00", 1), KeyError), (("berlin", "2026-05-04T12:00:00", 1), ValueError)]:
+    try: daily([bad])
+    except error: continue
+    raise AssertionError(bad)
+-- edit/sales/daily.py --
+<<<<
+from datetime import date, datetime, timedelta, timezone
+====
+from datetime import date, datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
+>>>>
+<<<<
+        totals[shop, parse(time).date().isoformat()] += cents
+====
+        totals[shop, parse(time).astimezone(ZoneInfo(SHOPS[shop])).date().isoformat()] += cents
+>>>>
+<<<<
+    start = datetime.combine(date.fromisoformat(day), datetime.min.time(), timezone.utc)
+    return start, start + timedelta(days=1)
+====
+    first = date.fromisoformat(day)
+    midnights = (datetime.combine(d, datetime.min.time(), ZoneInfo(SHOPS[shop])) for d in (first, first + timedelta(days=1)))
+    start, end = (m.astimezone(timezone.utc) for m in midnights)
+    return start, end
+>>>>
+-- wrong/sales/daily.py --
+<<<<
+from datetime import date, datetime, timedelta, timezone
+====
+from datetime import date, datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
+>>>>
+<<<<
+        totals[shop, parse(time).date().isoformat()] += cents
+====
+        totals[shop, parse(time).astimezone(ZoneInfo(SHOPS[shop])).date().isoformat()] += cents
+>>>>
+<<<<
+    start = datetime.combine(date.fromisoformat(day), datetime.min.time(), timezone.utc)
+    return start, start + timedelta(days=1)
+====
+    start = datetime.combine(date.fromisoformat(day), datetime.min.time(), ZoneInfo(SHOPS[shop])).astimezone(timezone.utc)
+    return start, start + timedelta(days=1)
+>>>>

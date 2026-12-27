@@ -1,0 +1,919 @@
+[
+ {
+  "id": "npm-install",
+  "file": "fixtures/npm-install.txt",
+  "command": "npm install request@2.88.2 rimraf@3.0.2 glob@7.2.3 express@4.17.1 lodash@4.17.15 mkdirp@0.5.1 uuid@3.4.0 left-pad@1.3.0 core-js@2.6.12 inflight@1.0.6 har-validator@5.1.5",
+  "exit_code": 0,
+  "origin": "captured",
+  "category": "install",
+  "must_keep": [
+   "14 vulnerabilities (3 low, 2 moderate, 5 high, 4 critical)",
+   "added 110 packages, and audited 111 packages in 8s"
+  ]
+ },
+ {
+  "id": "npm-install-dev",
+  "file": "fixtures/npm-install-dev.txt",
+  "command": "npm install -D typescript@5 eslint@9 @eslint/js@9 typescript-eslint@8 jest@29 vitest@3 esbuild pnpm@9 @types/node@22",
+  "exit_code": 0,
+  "origin": "captured",
+  "category": "install",
+  "must_keep": [
+   "added 406 packages, and audited 517 packages in 1m"
+  ]
+ },
+ {
+  "id": "npm-eresolve",
+  "file": "fixtures/npm-eresolve.txt",
+  "command": "npm install",
+  "exit_code": 1,
+  "origin": "captured",
+  "category": "install",
+  "must_keep": [
+   "npm error code ERESOLVE",
+   "npm error ERESOLVE unable to resolve dependency tree",
+   "npm error Could not resolve dependency:",
+   "npm error peer react@\"^18.2.0\" from react-dom@18.2.0"
+  ]
+ },
+ {
+  "id": "npm-audit",
+  "file": "fixtures/npm-audit.txt",
+  "command": "npm audit",
+  "exit_code": 1,
+  "origin": "captured",
+  "category": "install",
+  "must_keep": [
+   "Severity: critical",
+   "14 vulnerabilities (3 low, 2 moderate, 5 high, 4 critical)"
+  ]
+ },
+ {
+  "id": "npm-audit-json",
+  "file": "fixtures/npm-audit-json.txt",
+  "command": "npm audit --json",
+  "exit_code": 1,
+  "origin": "captured",
+  "category": "json",
+  "must_keep": [
+   "critical",
+   "GHSA-"
+  ]
+ },
+ {
+  "id": "npm-ls-json",
+  "file": "fixtures/npm-ls-json.txt",
+  "command": "npm ls --all --json",
+  "exit_code": 0,
+  "origin": "captured",
+  "category": "json",
+  "must_keep": [
+   "shop-web",
+   "express"
+  ]
+ },
+ {
+  "id": "pnpm-install",
+  "file": "fixtures/pnpm-install.txt",
+  "command": "/home/dev/app/web/node_modules/.bin/pnpm install --store-dir /home/dev/pnpmstore",
+  "exit_code": 0,
+  "origin": "captured",
+  "category": "install",
+  "must_keep": [
+   "+ react-dom 18.2.0 (19.3.1 is available)",
+   "Done in 5.6s using pnpm v9.15.9"
+  ]
+ },
+ {
+  "id": "pnpm-install-fail",
+  "file": "fixtures/pnpm-install-fail.txt",
+  "command": "/home/dev/app/web/node_modules/.bin/pnpm install --store-dir /home/dev/pnpmstore",
+  "exit_code": 1,
+  "origin": "captured",
+  "category": "install",
+  "must_keep": [
+   "ERR_PNPM_NO_MATCHING_VERSION  No matching version found for typescript@5.4.0"
+  ]
+ },
+ {
+  "id": "pip-install",
+  "file": "fixtures/pip-install.txt",
+  "command": ".venv/bin/python -m pip install --disable-pip-version-check flask requests pytest mypy ruff sqlalchemy pydantic cmake ninja",
+  "exit_code": 0,
+  "origin": "captured",
+  "category": "install",
+  "must_keep": [
+   "Successfully installed",
+   "flask-"
+  ]
+ },
+ {
+  "id": "uv-pip-install",
+  "file": "fixtures/uv-pip-install.txt",
+  "command": "uv venv .uv && VIRTUAL_ENV=.uv uv pip install fastapi httpx rich pandas",
+  "exit_code": 0,
+  "origin": "captured",
+  "category": "install",
+  "must_keep": [
+   "Installed 23 packages in 101ms"
+  ]
+ },
+ {
+  "id": "cargo-build",
+  "file": "fixtures/cargo-build.txt",
+  "command": "cargo build",
+  "exit_code": 0,
+  "origin": "captured",
+  "category": "build",
+  "must_keep": [
+   "Finished `dev` profile [unoptimized + debuginfo] target(s) in 7.66s"
+  ]
+ },
+ {
+  "id": "cargo-build-error",
+  "file": "fixtures/cargo-build-error.txt",
+  "command": "cargo build",
+  "exit_code": 101,
+  "origin": "captured",
+  "category": "build",
+  "must_keep": [
+   "error[E0609]: no field `name` on type `&Journal`",
+   "error[E0425]: cannot find function `missing_function` in this scope",
+   "error[E0308]: mismatched types",
+   "error: could not compile `ledger` (lib) due to 4 previous errors; 2 warnings emitted",
+   "--> src/journal.rs:37:22",
+   "--> src/journal.rs:38:22",
+   "--> src/journal.rs:42:5",
+   "--> src/journal.rs:43:8",
+   "--> src/journal.rs:43:5",
+   "--> /home/dev/.rustup/toolchains/stable-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/result.rs:562:5",
+   "--> src/report.rs:37:9"
+  ]
+ },
+ {
+  "id": "cargo-test-pass",
+  "file": "fixtures/cargo-test-pass.txt",
+  "command": "cargo test",
+  "exit_code": 0,
+  "origin": "captured",
+  "category": "test",
+  "must_keep": [
+   "test result: ok. 50 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+  ]
+ },
+ {
+  "id": "cargo-test-fail",
+  "file": "fixtures/cargo-test-fail.txt",
+  "command": "cd /home/dev/app/ledger && RUST_BACKTRACE=0 cargo test",
+  "exit_code": 101,
+  "origin": "captured",
+  "category": "test",
+  "must_keep": [
+   "test amount::tests::adds_negative ... FAILED",
+   "test amount::tests::handles_overflow_edge ... FAILED",
+   "thread 'amount::tests::adds_negative' (1547886) panicked at src/amount.rs:19:54:",
+   "thread 'amount::tests::handles_overflow_edge' (1547890) panicked at src/amount.rs:7:44:",
+   "left: 38",
+   "right: 42",
+   "assertion `left == right` failed: refund must not change the balance"
+  ]
+ },
+ {
+  "id": "rust-backtrace",
+  "file": "fixtures/rust-backtrace.txt",
+  "command": "RUST_BACKTRACE=1 cargo test --lib amount::tests::handles_overflow_edge",
+  "exit_code": 101,
+  "origin": "captured",
+  "category": "trace",
+  "must_keep": [
+   "thread 'amount::tests::handles_overflow_edge' (1547950) panicked at src/amount.rs:7:44:",
+   "attempt to add with overflow",
+   "at ./src/amount.rs:7:44",
+   "at ./src/amount.rs:31:81",
+   "at ./src/amount.rs:31:31"
+  ]
+ },
+ {
+  "id": "cargo-clippy",
+  "file": "fixtures/cargo-clippy.txt",
+  "command": "cargo clippy",
+  "exit_code": 0,
+  "origin": "captured",
+  "category": "lint",
+  "must_keep": [
+   "warning: variable does not need to be mutable",
+   "warning: unused variable: `unused`",
+   "warning: unneeded `return` statement",
+   "warning: writing `&Vec` instead of `&[_]` involves a new object where a slice will do",
+   "warning: useless use of `format!`",
+   "warning: unused dependency `anyhow`",
+   "warning: unused dependency `serde_json`",
+   "warning: unused dependency `thiserror`",
+   "--> src/report.rs:37:9",
+   "--> src/report.rs:42:5",
+   "--> src/report.rs:36:21",
+   "--> src/report.rs:39:14",
+   "--> src/report.rs:48:5",
+   "--> src/report.rs:48:21",
+   "--> Cargo.toml:7:1",
+   "--> Cargo.toml:11:1"
+  ]
+ },
+ {
+  "id": "git-log",
+  "file": "fixtures/git-log.txt",
+  "command": "git log",
+  "exit_code": 0,
+  "origin": "captured",
+  "category": "git",
+  "must_keep": [
+   "Cover coupon edge cases",
+   "Bump express to 4.19"
+  ]
+ },
+ {
+  "id": "git-log-oneline",
+  "file": "fixtures/git-log-oneline.txt",
+  "command": "git log --oneline",
+  "exit_code": 0,
+  "origin": "captured",
+  "category": "git",
+  "must_keep": [
+   "a816260 Cover coupon edge cases",
+   "a02d38b Cover coupon edge cases",
+   "1ba167d Cover coupon edge cases",
+   "04047c1 Cover coupon edge cases"
+  ]
+ },
+ {
+  "id": "git-diff",
+  "file": "fixtures/git-diff.txt",
+  "command": "git diff",
+  "exit_code": 0,
+  "origin": "captured",
+  "category": "git",
+  "must_keep": [
+   "diff --git a/src/cart.js b/src/cart.js",
+   "diff --git a/src/queue.js b/src/queue.js",
+   "diff --git a/src/tax.js b/src/tax.js",
+   "+++ b/src/cart.js",
+   "+  const value = input + 0; // checked",
+   "+export function cartStep10(input) { // checked",
+   "+++ b/src/queue.js",
+   "+++ b/src/tax.js",
+   "+  const value = input + 2; // checked",
+   "+ // checked",
+   "+  if (Number.isNaN(value)) throw new Error('not a number');"
+  ]
+ },
+ {
+  "id": "git-diff-lockfile",
+  "file": "fixtures/git-diff-lockfile.txt",
+  "command": "git diff",
+  "exit_code": 0,
+  "origin": "captured",
+  "category": "git",
+  "must_keep": [
+   "+export function cartStepThree(input) {",
+   "+{\"name\":\"shop\",\"version\":\"1.1.0\"}"
+  ]
+ },
+ {
+  "id": "git-show",
+  "file": "fixtures/git-show.txt",
+  "command": "git show --stat -p HEAD~1 -- src",
+  "exit_code": 0,
+  "origin": "captured",
+  "category": "git",
+  "must_keep": [
+   "+  const value = input + 0; // checked",
+   "+  const value = input + 6; // checked",
+   "+  const value = input + 2; // checked",
+   "+ // checked",
+   "+  if (Number.isNaN(value)) throw new Error('not a number');",
+   "Add lockfile"
+  ]
+ },
+ {
+  "id": "git-status",
+  "file": "fixtures/git-status.txt",
+  "command": "git status -uall",
+  "exit_code": 0,
+  "origin": "captured",
+  "category": "git",
+  "must_keep": [
+   "On branch main",
+   "modified:   src/tax.js",
+   ".env.local"
+  ]
+ },
+ {
+  "id": "git-status-short",
+  "file": "fixtures/git-status-short.txt",
+  "command": "git status --short -uall",
+  "exit_code": 0,
+  "origin": "captured",
+  "category": "git",
+  "must_keep": [
+   "M src/tax.js",
+   "D  src/config.js",
+   "?? src/config.js"
+  ]
+ },
+ {
+  "id": "pytest-pass",
+  "file": "fixtures/pytest-pass.txt",
+  "command": ".venv/bin/python -m pytest -v tests/test_total.py",
+  "exit_code": 0,
+  "origin": "captured",
+  "category": "test",
+  "must_keep": [
+   "============================= 180 passed in 2.56s =============================="
+  ]
+ },
+ {
+  "id": "pytest-fail",
+  "file": "fixtures/pytest-fail.txt",
+  "command": ".venv/bin/python -m pytest",
+  "exit_code": 1,
+  "origin": "captured",
+  "category": "test",
+  "must_keep": [
+   "E           billing.invoice.InvoiceError: discount 120% is over 100%",
+   "E       AssertionError: assert 155.96 == 155.97",
+   "E        +  where 155.96 = total([{'qty': 3, 'price': 9.99}, {'qty': 1, 'price': 100}])",
+   "E       sqlite3.OperationalError: no such table: invoices",
+   "E       sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: invoices",
+   "E       [SQL: select number from invoices where id = ?]",
+   "E       [parameters: (7,)]",
+   "E       (Background on this error at: https://sqlalche.me/e/21/e3q8)",
+   "FAILED tests/test_invoice.py::test_discount_over_limit - billing.invoice.Invo...",
+   "FAILED tests/test_invoice.py::test_total_with_tax - AssertionError: assert 15...",
+   "FAILED tests/test_invoice.py::test_load_missing_table - sqlalchemy.exc.Operat...",
+   "======================== 3 failed, 182 passed in 0.36s ========================="
+  ]
+ },
+ {
+  "id": "unittest-fail",
+  "file": "fixtures/unittest-fail.txt",
+  "command": ".venv/bin/python -m unittest -v tests.test_unit",
+  "exit_code": 1,
+  "origin": "captured",
+  "category": "test",
+  "must_keep": [
+   "AssertionError: 87.0 != 88",
+   "FAIL: test_percent_13 (tests.test_unit.DiscountTest.test_percent_13)",
+   "FAILED (failures=1)"
+  ]
+ },
+ {
+  "id": "python-traceback",
+  "file": "fixtures/python-traceback.txt",
+  "command": ".venv/bin/python -c \"from billing.invoice import load; load('sqlite://', 7)\"",
+  "exit_code": 1,
+  "origin": "captured",
+  "category": "trace",
+  "must_keep": [
+   "sqlite3.OperationalError: no such table: invoices",
+   "sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: invoices",
+   "File \"/home/dev/app/api/billing/invoice.py\", line 33, in load"
+  ]
+ },
+ {
+  "id": "ruff",
+  "file": "fixtures/ruff.txt",
+  "command": ".venv/bin/ruff check --select ALL --output-format concise billing tests/test_invoice.py",
+  "exit_code": 1,
+  "origin": "captured",
+  "category": "lint",
+  "must_keep": [
+   "billing/__init__.py:1:1: CPY001 Missing copyright notice at top of file",
+   "billing/__init__.py:1:1: D104 Missing docstring in public package",
+   "billing/invoice.py:1:1: CPY001 Missing copyright notice at top of file",
+   "billing/invoice.py:1:1: D100 Missing docstring in public module",
+   "tests/test_invoice.py:1:8: F401 [*] `pytest` imported but unused",
+   "tests/test_invoice.py:2:59: F401 [*] `billing.invoice.InvoiceError` imported but unused",
+   "tests/test_invoice.py:18:17: Q000 [*] Single quotes found but double quotes preferred",
+   "tests/test_invoice.py:18:36: Q000 [*] Single quotes found but double quotes preferred"
+  ]
+ },
+ {
+  "id": "ruff-full",
+  "file": "fixtures/ruff-full.txt",
+  "command": ".venv/bin/ruff check billing",
+  "exit_code": 1,
+  "origin": "captured",
+  "category": "lint",
+  "must_keep": [
+   "--> billing/invoice.py:1:1",
+   "--> billing/invoice.py:1:8",
+   "--> billing/invoice.py:3:1",
+   "--> billing/invoice.py:11:18",
+   "--> billing/invoice.py:12:5",
+   "--> billing/invoice.py:23:24",
+   "--> billing/invoice.py:26:5",
+   "Found 7 errors."
+  ]
+ },
+ {
+  "id": "mypy",
+  "file": "fixtures/mypy.txt",
+  "command": ".venv/bin/mypy --strict billing tests/test_invoice.py",
+  "exit_code": 1,
+  "origin": "captured",
+  "category": "lint",
+  "must_keep": [
+   "billing/invoice.py:11: error: Missing type arguments for generic type \"dict\"  [type-arg]",
+   "billing/invoice.py:23: error: Missing type arguments for generic type \"dict\"  [type-arg]",
+   "billing/invoice.py:25: error: Returning Any from function declared to return \"dict[Any, Any] | None\"  [no-any-return]",
+   "billing/invoice.py:34: error: Returning Any from function declared to return \"str\"  [no-any-return]",
+   "tests/test_invoice.py:7: error: Function is missing a return type annotation  [no-untyped-def]",
+   "tests/test_invoice.py:10: error: Function is missing a return type annotation  [no-untyped-def]",
+   "tests/test_invoice.py:14: error: Function is missing a return type annotation  [no-untyped-def]",
+   "tests/test_invoice.py:17: error: Function is missing a return type annotation  [no-untyped-def]"
+  ]
+ },
+ {
+  "id": "jest-fail",
+  "file": "fixtures/jest-fail.txt",
+  "command": "npx jest --verbose test",
+  "exit_code": 1,
+  "origin": "captured",
+  "category": "test",
+  "must_keep": [
+   "● coupon › tax › adds tax",
+   "● Test suite failed to run",
+   "Expected: 13",
+   "Received: 12",
+   "Tests:       1 failed, 111 passed, 112 total"
+  ]
+ },
+ {
+  "id": "vitest-pass",
+  "file": "fixtures/vitest-pass.txt",
+  "command": "npx vitest run --reporter=verbose vt",
+  "exit_code": 0,
+  "origin": "captured",
+  "category": "test",
+  "must_keep": [
+   "Tests  112 passed (112)",
+   "Test Files  8 passed (8)"
+  ]
+ },
+ {
+  "id": "node-test-spec",
+  "file": "fixtures/node-test-spec.txt",
+  "command": "node --test --test-reporter=spec nt/*.test.js",
+  "exit_code": 1,
+  "origin": "captured",
+  "category": "test",
+  "must_keep": [
+   "✖ order (6.939875ms)",
+   "✖ failing tests:",
+   "✖ adds tax (1.233041ms)",
+   "ℹ fail 1",
+   "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:"
+  ]
+ },
+ {
+  "id": "node-test-tap",
+  "file": "fixtures/node-test-tap.txt",
+  "command": "node --test --test-reporter=tap nt/*.test.js",
+  "exit_code": 1,
+  "origin": "captured",
+  "category": "test",
+  "must_keep": [
+   "not ok 11 - adds tax",
+   "not ok 4 - order",
+   "# fail 1",
+   "expected: 11.5",
+   "actual: 12"
+  ]
+ },
+ {
+  "id": "tsc",
+  "file": "fixtures/tsc.txt",
+  "command": "npx tsc -p . --pretty false",
+  "exit_code": 2,
+  "origin": "captured",
+  "category": "build",
+  "must_keep": [
+   "ts/address.ts(4,43): error TS2339: Property 'quantity' does not exist on type 'Item'.",
+   "ts/address.ts(5,3): error TS2322: Type 'number' is not assignable to type 'string'.",
+   "ts/address.ts(7,39): error TS2322: Type 'string' is not assignable to type 'number'.",
+   "ts/address.ts(10,10): error TS2304: Cannot find name 'missingAddress'.",
+   "ts/price.ts(4,43): error TS2339: Property 'quantity' does not exist on type 'Item'.",
+   "ts/price.ts(5,3): error TS2322: Type 'number' is not assignable to type 'string'.",
+   "ts/user.ts(7,36): error TS2322: Type 'string' is not assignable to type 'number'.",
+   "ts/user.ts(10,10): error TS2304: Cannot find name 'missingUser'."
+  ]
+ },
+ {
+  "id": "tsc-pretty",
+  "file": "fixtures/tsc-pretty.txt",
+  "command": "npx tsc -p . --pretty true",
+  "exit_code": 2,
+  "origin": "captured",
+  "category": "build",
+  "must_keep": [
+   "ts/address.ts:4:43 - error TS2339: Property 'quantity' does not exist on type 'Item'.",
+   "ts/address.ts:5:3 - error TS2322: Type 'number' is not assignable to type 'string'.",
+   "ts/address.ts:7:39 - error TS2322: Type 'string' is not assignable to type 'number'.",
+   "ts/address.ts:10:10 - error TS2304: Cannot find name 'missingAddress'.",
+   "ts/price.ts:4:43 - error TS2339: Property 'quantity' does not exist on type 'Item'.",
+   "ts/price.ts:5:3 - error TS2322: Type 'number' is not assignable to type 'string'.",
+   "ts/user.ts:10:10 - error TS2304: Cannot find name 'missingUser'.",
+   "Found 32 errors in 8 files.",
+   "ts/user.ts:7:36 - error TS2322: Type 'string' is not assignable to type 'number'."
+  ]
+ },
+ {
+  "id": "eslint",
+  "file": "fixtures/eslint.txt",
+  "command": "npx eslint lint",
+  "exit_code": 1,
+  "origin": "captured",
+  "category": "lint",
+  "must_keep": [
+   "4:9   error    Expected '===' and instead saw '=='           eqeqeq",
+   "4:15  error    Expected { after 'if' condition               curly",
+   "5:3   error    'console' is not defined                      no-undef",
+   "5:15  error    'undefinedName' is not defined                no-undef",
+   "6:26  error    Empty block statement                         no-empty",
+   "2:7   warning  'x' is never reassigned. Use 'const' instead  prefer-const",
+   "3:7   warning  'unused' is assigned a value but never used   no-unused-vars",
+   "6:23  warning  'e' is defined but never used                 no-unused-vars",
+   "✖ 64 problems (40 errors, 24 warnings)"
+  ]
+ },
+ {
+  "id": "eslint-json",
+  "file": "fixtures/eslint-json.txt",
+  "command": "npx eslint lint -f json",
+  "exit_code": 1,
+  "origin": "captured",
+  "category": "json",
+  "must_keep": [
+   "undefinedName' is not defined"
+  ]
+ },
+ {
+  "id": "node-stack-trace",
+  "file": "fixtures/node-stack-trace.txt",
+  "command": "node server.js",
+  "exit_code": 0,
+  "origin": "captured",
+  "category": "trace",
+  "must_keep": [
+   "TypeError: Cannot read properties of null (reading 'reduce')",
+   "at cartTotal (/home/dev/app/web/src/cart.js:3:16)"
+  ]
+ },
+ {
+  "id": "go-test-fail",
+  "file": "fixtures/go-test-fail.txt",
+  "command": "go test -v ./...",
+  "exit_code": 1,
+  "origin": "captured",
+  "category": "test",
+  "must_keep": [
+   "store_test.go:188: Get(nope) = 0, want -1",
+   "--- FAIL: TestMissingKey (0.00s)",
+   "--- FAIL: TestTable (0.00s)",
+   "--- FAIL: TestTable/b (0.00s)",
+   "--- FAIL: TestRun (0.00s)",
+   "panic: runtime error: index out of range [2] with length 2 [recovered, repanicked]",
+   "/home/dev/app/queue/internal/worker/worker.go:3"
+  ]
+ },
+ {
+  "id": "go-build-error",
+  "file": "fixtures/go-build-error.txt",
+  "command": "go build ./...",
+  "exit_code": 1,
+  "origin": "captured",
+  "category": "build",
+  "must_keep": [
+   "./main.go:3:8: \"os\" imported and not used",
+   "./main.go:6:6: declared and not used: n",
+   "./main.go:6:14: cannot use \"x\" (untyped string constant) as int value in variable declaration",
+   "./main.go:7:2: undefined: undefinedCall",
+   "./main.go:8:9: too many return values"
+  ]
+ },
+ {
+  "id": "make-fail",
+  "file": "fixtures/make-fail.txt",
+  "command": "make",
+  "exit_code": 2,
+  "origin": "captured",
+  "category": "build",
+  "must_keep": [
+   "src/cache.c:7:18: warning: format specifies type 'int' but the argument has type 'const char *' [-Wformat]",
+   "src/cache.c:4:7: warning: unused variable 'unused_cache' [-Wunused-variable]",
+   "src/eval.c:7:18: warning: format specifies type 'int' but the argument has type 'const char *' [-Wformat]",
+   "src/eval.c:4:7: warning: unused variable 'unused_eval' [-Wunused-variable]",
+   "src/output.c:7:18: warning: format specifies type 'int' but the argument has type 'const char *' [-Wformat]",
+   "src/output.c:4:7: warning: unused variable 'unused_output' [-Wunused-variable]",
+   "src/table.c:7:18: warning: format specifies type 'int' but the argument has type 'const char *' [-Wformat]",
+   "src/table.c:4:7: warning: unused variable 'unused_table' [-Wunused-variable]",
+   "Undefined symbols for architecture arm64:",
+   "\"_missing_symbol\", referenced from:",
+   "make: *** [engine] Error 1"
+  ]
+ },
+ {
+  "id": "cmake-build",
+  "file": "fixtures/cmake-build.txt",
+  "command": "cmake -S . -B out && cmake --build out",
+  "exit_code": 0,
+  "origin": "captured",
+  "category": "build",
+  "must_keep": [
+   "/home/dev/app/engine/src/parser.c:7:18: warning: format specifies type 'int' but the argument has type 'const char *' [-Wformat]",
+   "/home/dev/app/engine/src/lexer.c:7:18: warning: format specifies type 'int' but the argument has type 'const char *' [-Wformat]",
+   "/home/dev/app/engine/src/eval.c:7:18: warning: format specifies type 'int' but the argument has type 'const char *' [-Wformat]",
+   "/home/dev/app/engine/src/cache.c:7:18: warning: format specifies type 'int' but the argument has type 'const char *' [-Wformat]",
+   "/home/dev/app/engine/src/output.c:7:18: warning: format specifies type 'int' but the argument has type 'const char *' [-Wformat]",
+   "/home/dev/app/engine/src/table.c:7:18: warning: format specifies type 'int' but the argument has type 'const char *' [-Wformat]"
+  ]
+ },
+ {
+  "id": "ls-long",
+  "file": "fixtures/ls-long.txt",
+  "command": "ls -la node_modules",
+  "exit_code": 0,
+  "origin": "captured",
+  "category": "listing",
+  "must_keep": [
+   "acorn"
+  ]
+ },
+ {
+  "id": "ls-recursive",
+  "file": "fixtures/ls-recursive.txt",
+  "command": "ls -R src test ts lint nt vt node_modules/express",
+  "exit_code": 0,
+  "origin": "captured",
+  "category": "listing",
+  "must_keep": [
+   "order.js",
+   "coupon.js"
+  ]
+ },
+ {
+  "id": "find-files",
+  "file": "fixtures/find-files.txt",
+  "command": "find . -name '*.js' -not -path './node_modules/[a-df-z@.]*'",
+  "exit_code": 0,
+  "origin": "captured",
+  "category": "listing",
+  "must_keep": [
+   "server.js"
+  ]
+ },
+ {
+  "id": "grep-code",
+  "file": "fixtures/grep-code.txt",
+  "command": "grep -rn 'Total' src test ts",
+  "exit_code": 0,
+  "origin": "captured",
+  "category": "search",
+  "must_keep": [
+   "src/cart.js",
+   "ts/user.ts"
+  ]
+ },
+ {
+  "id": "grep-list",
+  "file": "fixtures/grep-list.txt",
+  "command": "grep -rl 'Total' src test ts nt vt lint",
+  "exit_code": 0,
+  "origin": "captured",
+  "category": "search",
+  "must_keep": [
+   "cart.js"
+  ]
+ },
+ {
+  "id": "source-file",
+  "file": "fixtures/source-file.txt",
+  "command": "cat server.js src/cart.js src/order.js",
+  "exit_code": 0,
+  "origin": "captured",
+  "category": "source",
+  "must_keep": [
+   "function checkout(req) { return cartWithTax(readCart(req)); }"
+  ]
+ },
+ {
+  "id": "du-text",
+  "file": "fixtures/du-text.txt",
+  "command": "du -a src test | sort",
+  "exit_code": 0,
+  "origin": "captured",
+  "category": "text",
+  "must_keep": [
+   "8\tsrc/cart.js"
+  ]
+ },
+ {
+  "id": "minified",
+  "file": "fixtures/minified.txt",
+  "command": "cat bundle.min.js",
+  "exit_code": 0,
+  "origin": "captured",
+  "category": "minified",
+  "must_keep": [
+   "\"use strict\";const RATE_1=.2;function ca"
+  ]
+ },
+ {
+  "id": "docker-build",
+  "file": "fixtures/docker-build.txt",
+  "command": "docker build --progress=plain -t shop-web:1.4.0 .",
+  "exit_code": 0,
+  "origin": "reproduced",
+  "category": "docker",
+  "must_keep": [
+   "#10 [build 6/6] RUN npm run build",
+   "#12 naming to docker.io/library/shop-web:1.4.0 done",
+   "#8 14.03 found 0 vulnerabilities"
+  ]
+ },
+ {
+  "id": "docker-build-fail",
+  "file": "fixtures/docker-build-fail.txt",
+  "command": "docker build --progress=plain -t shop-web:1.4.0 .",
+  "exit_code": 1,
+  "origin": "reproduced",
+  "category": "docker",
+  "must_keep": [
+   "#10 6.813 src/checkout/total.ts(41,18): error TS2551: Property 'quantity' does not exist on type 'CartItem'. Did you mean 'quantities'?",
+   "#10 6.813 src/checkout/total.ts(58,3): error TS2322: Type 'string' is not assignable to type 'number'.",
+   "6.813 src/checkout/total.ts(41,18): error TS2551: Property 'quantity' does not exist on type 'CartItem'. Did you mean 'quantities'?",
+   "6.813 src/checkout/total.ts(58,3): error TS2322: Type 'string' is not assignable to type 'number'.",
+   "#10 ERROR: process \"/bin/sh -c npm run build\" did not complete successfully: exit code: 2",
+   "ERROR: failed to solve: process \"/bin/sh -c npm run build\" did not complete successfully: exit code: 2",
+   "Dockerfile:12"
+  ]
+ },
+ {
+  "id": "docker-pull",
+  "file": "fixtures/docker-pull.txt",
+  "command": "docker pull postgres",
+  "exit_code": 0,
+  "origin": "reproduced",
+  "category": "docker",
+  "must_keep": [
+   "Digest: sha256:8e3e47285a4309b7b552e1c549c056de14c3c5a487a114cf3fbdd9fedd33add0",
+   "Status: Downloaded newer image for postgres:latest"
+  ]
+ },
+ {
+  "id": "docker-ps",
+  "file": "fixtures/docker-ps.txt",
+  "command": "docker ps -a",
+  "exit_code": 0,
+  "origin": "reproduced",
+  "category": "docker",
+  "must_keep": [
+   "Restarting (1) 12 seconds ago",
+   "Exited (137) 2 hours ago",
+   "CONTAINER ID"
+  ]
+ },
+ {
+  "id": "kubectl-pods",
+  "file": "fixtures/kubectl-pods.txt",
+  "command": "kubectl get pods -A",
+  "exit_code": 0,
+  "origin": "reproduced",
+  "category": "table",
+  "must_keep": [
+   "shop          cron-23b33c936-3da43                  0/1     CrashLoopBackOff   48 (2m ago)     5d",
+   "shop          search-471fc0c2c-e367f                0/1     ImagePullBackOff   0               19d",
+   "shop          worker-970b7b079-9800b                0/1     Pending            0               10d",
+   "shop          api-3586751b1-4605f                   0/1     Running            0               21d"
+  ]
+ },
+ {
+  "id": "app-log",
+  "file": "fixtures/app-log.txt",
+  "command": "cat logs/app.log",
+  "exit_code": 0,
+  "origin": "reproduced",
+  "category": "log",
+  "must_keep": [
+   "2026-12-27T09:11:08.948Z ERROR [http-7] c.s.order.OrderController - Order 55120 failed",
+   "Caused by: org.postgresql.util.PSQLException: ERROR: new row for relation \"stock\" violates check constraint \"stock_quantity_check\"",
+   "2026-12-27T09:03:02.857Z ERROR [mail-1] c.s.mail.Mailer - SMTP connection refused by mail.internal:587",
+   "2026-12-27T09:17:49.297Z WARN  [db-1] c.s.db.Pool - Pool almost exhausted: 48 of 50 connections in use",
+   "at com.shop.stock.StockService.reserve(StockService.java:88)"
+  ]
+ },
+ {
+  "id": "java-stack-trace",
+  "file": "fixtures/java-stack-trace.txt",
+  "command": "java -jar build/libs/shop.jar",
+  "exit_code": 1,
+  "origin": "reproduced",
+  "category": "trace",
+  "must_keep": [
+   "Exception in thread \"main\" java.lang.IllegalStateException: Stock for SKU-8812 went negative: -3",
+   "Caused by: org.postgresql.util.PSQLException: ERROR: new row for relation \"stock\" violates check constraint \"stock_quantity_check\"",
+   "at com.shop.stock.StockService.reserve(StockService.java:88)"
+  ]
+ },
+ {
+  "id": "nginx-access-log",
+  "file": "fixtures/nginx-access-log.txt",
+  "command": "tail -700 access.log",
+  "exit_code": 0,
+  "origin": "reproduced",
+  "category": "log",
+  "must_keep": [
+   "10.0.3.132 - - [27/Dec/2026:10:05:33 +0000] \"GET /api/checkout HTTP/1.1\" 502 6165 \"-\" \"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36\"",
+   "\"GET /old-page HTTP/1.1\" 404"
+  ]
+ },
+ {
+  "id": "api-list-json",
+  "file": "fixtures/api-list-json.txt",
+  "command": "curl -s https://api.example.com/v1/customers?limit=160",
+  "exit_code": 0,
+  "origin": "reproduced",
+  "category": "json",
+  "must_keep": [
+   "card_declined: insufficient funds",
+   "suspended",
+   "customer121@example.com"
+  ]
+ },
+ {
+  "id": "compose-logs",
+  "file": "fixtures/compose-logs.txt",
+  "command": "docker compose logs --tail 300",
+  "exit_code": 0,
+  "origin": "reproduced",
+  "category": "log",
+  "must_keep": [
+   "api-1     | Error: connect ECONNREFUSED 172.18.0.4:5432"
+  ]
+ },
+ {
+  "id": "gradle-test-fail",
+  "file": "fixtures/gradle-test-fail.txt",
+  "command": "./gradlew test",
+  "exit_code": 1,
+  "origin": "reproduced",
+  "category": "test",
+  "must_keep": [
+   "> Task :order:test FAILED",
+   "OrderServiceTest > refusesEmptyOrder() FAILED",
+   "BUILD FAILED in 14s",
+   "org.opentest4j.AssertionFailedError: expected: <REJECTED> but was: <PLACED>",
+   "at app//com.shop.order.OrderServiceTest.refusesEmptyOrder(OrderServiceTest.java:64)"
+  ]
+ },
+ {
+  "id": "maven-compile-fail",
+  "file": "fixtures/maven-compile-fail.txt",
+  "command": "mvn -B package",
+  "exit_code": 1,
+  "origin": "reproduced",
+  "category": "build",
+  "must_keep": [
+   "[ERROR] COMPILATION ERROR :",
+   "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.13.0:compile (default-compile) on project shop-core: Compilation failure",
+   "[ERROR] /home/dev/app/src/main/java/com/shop/stock/StockService.java:[88,24] cannot find symbol",
+   "[ERROR] -> [Help 1]",
+   "[WARNING] /home/dev/app/src/main/java/com/shop/Legacy.java:[31,17] [deprecation] getYear() in Date has been deprecated",
+   "symbol:   method reserveAll(java.util.List<java.lang.String>)"
+  ]
+ },
+ {
+  "id": "ansi-progress",
+  "file": "fixtures/ansi-progress.txt",
+  "command": "./install.sh",
+  "exit_code": 1,
+  "origin": "reproduced",
+  "category": "install",
+  "must_keep": [
+   "error: could not write /opt/toolchain/lib/libstd.rlib: No space left on device (os error 28)",
+   "warning: checksum file is older than the archive"
+  ]
+ },
+ {
+  "id": "tree",
+  "file": "fixtures/tree.txt",
+  "command": "tree",
+  "exit_code": 0,
+  "origin": "reproduced",
+  "category": "listing",
+  "must_keep": [
+   "scripts-3.ts",
+   "package.json"
+  ]
+ }
+]

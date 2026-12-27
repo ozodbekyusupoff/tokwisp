@@ -1,0 +1,35 @@
+-- task.json --
+{"category": "dependency installation"}
+-- prompt --
+Setting up this project fails: `pip install -r requirements.txt` stops with a conflict. There is no network, all packages are in wheels/ and requirements.txt already points there. Create a virtual environment in .venv with python3.12, change the pins so that everything installs, and make `.venv/bin/python -m app` work. Keep `reportkit` at 2.x, we need its new API, and change as few pins as possible.
+-- repo/app/__init__.py --
+-- repo/app/__main__.py --
+import dateparts
+import reportkit
+import tablefmt
+
+rows = [["apples", 3], ["pears", 12]]
+print(reportkit.Report(title="Stock", day=dateparts.iso(2026, 5, 4)).render(tablefmt.table(rows)))
+-- repo/README.md --
+# stock
+
+    python3.12 -m venv .venv
+    .venv/bin/pip install -r requirements.txt
+    .venv/bin/python -m app
+-- edit/requirements.txt --
+<<<<
+colorkit==1.4.0
+====
+colorkit==2.1.0
+>>>>
+<<<<
+tablefmt==0.8.1
+====
+tablefmt==0.9.3
+>>>>
+-- wrong/requirements.txt --
+<<<<
+reportkit==2.2.0
+====
+reportkit==1.9.0
+>>>>

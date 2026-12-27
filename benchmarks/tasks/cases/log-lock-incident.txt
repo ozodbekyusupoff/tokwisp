@@ -1,0 +1,14 @@
+-- task.json --
+{"category": "log analysis"}
+-- prompt --
+Yesterday afternoon many checkouts failed for a few minutes. logs/platform.log has the log lines of all services for that time. Find the root cause, not just the service where customers saw the errors, and write it to incident.json:
+
+{
+  "service": "the service that caused it",
+  "job": "the id of the job that caused it",
+  "started": "the time of the log line where the cause begins, as written in the log",
+  "ended": "the time of the log line where the cause ends",
+  "failed_requests": the number of requests that api-gateway answered with status 500 or higher because of it
+}
+
+Then explain in a few sentences how one thing led to the other.

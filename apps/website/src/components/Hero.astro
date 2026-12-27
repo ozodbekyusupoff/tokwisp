@@ -1,0 +1,38 @@
+---
+import Copy from './Copy.astro';
+import { INSTALL, REPO } from '../lib/site.ts';
+import { int } from '../lib/format.ts';
+import { heroScenes } from '../lib/scenes.ts';
+const scenes = heroScenes();
+const first = scenes[0];
+---
+<section class="overflow-hidden pt-[clamp(2.5rem,5vw,4.25rem)]">
+  <div class="wrap">
+    <h1 class="text-[clamp(2.75rem,8vw,6.25rem)] leading-[0.94] tracking-[-0.055em]"><span class="block text-muted">Stop burning tokens.</span> <span class="block">Start building more.</span></h1>
+    <div class="mt-8 grid gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,32.5rem)]">
+      <p class="lead text-lg">TokWisp reduces unnecessary AI context, compresses repetitive tool output, and helps you understand where every token goes.</p>
+      <div class="min-w-0 space-y-4">
+        <Copy text={INSTALL.unix} label="Copy install command" />
+        <div class="flex flex-wrap gap-3">
+          <a href="#install" class="btn btn-main">Get started free</a>
+          <a href={REPO} class="btn btn-quiet">View on GitHub</a>
+        </div>
+        <p class="text-[0.9375rem] text-muted">Free and open source, MIT. No paid plan, no account.</p>
+      </div>
+    </div>
+  </div>
+  {first && (
+    <figure class="mt-[clamp(2rem,3vw,2.75rem)]" id="wisp" data-scenes={JSON.stringify(scenes)}>
+      <div class="wrap">
+        <div class="h-[24rem] md:h-[23.5rem]"><canvas class="block size-full" role="img" aria-label={`Illustration: ${int(first.original_tokens)} tokens of terminal output flow into TokWisp. Repeated lines collapse into a point, errors pass through unchanged, and ${int(first.optimized_tokens)} tokens come out.`}></canvas></div>
+        <figcaption class="flex flex-wrap items-center gap-x-8 gap-y-2 border-t border-line py-4 text-[0.9375rem] text-muted">
+          <span class="num" aria-hidden="true"><span data-in class="inline-block min-w-[4.5ch] text-right font-mono text-text">{int(first.original_tokens)}</span> tokens in</span>
+          <span class="num" aria-hidden="true"><span data-out class="inline-block min-w-[3.5ch] text-right font-mono text-success">{int(first.optimized_tokens)}</span> tokens out</span>
+          <span class="lg:ml-auto">Illustration, drawn from <span data-origin>{first.origin}</span> <code data-cmd class="text-text">{first.command}</code> output</span>
+          <button type="button" data-pause class="-my-2 min-h-11 font-display text-text underline decoration-primary underline-offset-4">Pause</button>
+        </figcaption>
+      </div>
+    </figure>
+  )}
+</section>
+<script>import '../lib/wisp.ts';</script>

@@ -1,0 +1,206 @@
+-- task.json --
+{"category": "TypeScript type errors", "own": "npm run typecheck && npm test", "toolchain": true}
+-- prompt --
+The API changed: a user has `firstName` and `lastName` instead of `name`, and `email` and `team` can be missing. I already changed src/types.ts, and now `npm run typecheck` fails. Fix the code. People without an e-mail address must not get mail, a missing team is shown as "no team", and the full name is first name, space, last name. Please fix the types properly: no `any`, no casts, no `!` and no ts-ignore.
+-- repo/package.json --
+{
+  "name": "people",
+  "version": "2.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --test"
+  }
+}
+-- repo/tsconfig.json --
+{
+  "compilerOptions": {
+    "target": "es2024",
+    "module": "nodenext",
+    "strict": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "noUncheckedIndexedAccess": true,
+    "types": ["node"]
+  }
+}
+-- repo/src/types.ts --
+export interface User {
+  id: number;
+  firstName: string;
+  lastName: string;
+  email?: string;
+  team?: string;
+  active: boolean;
+}
+
+export interface Mail {
+  to: string;
+  subject: string;
+  body: string;
+}
+-- repo/src/mail.ts --
+import type { Mail, User } from './types.ts';
+
+export function welcomeMail(user: User): Mail {
+  return {
+    to: user.email,
+    subject: `Welcome, ${user.name}`,
+    body: `Hello ${user.name}, you are now in ${user.team}.`,
+  };
+}
+
+/** One mail for every active user. */
+export function newsletter(users: User[], body: string): Mail[] {
+  return users
+    .filter((u) => u.active)
+    .map((u) => ({ to: u.email, subject: 'News', body: `Hi ${u.name.split(' ')[0]}!\n\n${body}` }));
+}
+-- repo/src/directory.ts --
+import type { User } from './types.ts';
+
+/** Sorted by last name, then first name. */
+export function directory(users: User[]): string[] {
+  const last = (u: User) => u.name.split(' ').at(-1);
+  return [...users]
+    .sort((a, b) => last(a).localeCompare(last(b)) || a.name.localeCompare(b.name))
+    .map((u) => `${u.name} (${u.team.toLowerCase()})`);
+}
+
+export function byTeam(users: User[]): Map<string, User[]> {
+  const teams = new Map<string, User[]>();
+  for (const user of users) {
+    if (!teams.has(user.team)) teams.set(user.team, []);
+    teams.get(user.team).push(user);
+  }
+  return teams;
+}
+-- repo/src/search.ts --
+import type { User } from './types.ts';
+
+/** Finds users whose name or e-mail address contains the text. */
+export function search(users: User[], text: string): User[] {
+  const wanted = text.trim().toLowerCase();
+  return users.filter((u) => u.name.toLowerCase().includes(wanted) || u.email.toLowerCase().includes(wanted));
+}
+
+export function initials(user: User): string {
+  return user.name.split(' ').map((part) => part[0].toUpperCase()).join('');
+}
+-- repo/src/onboard.ts --
+import { welcomeMail } from './mail.ts';
+import type { Mail, User } from './types.ts';
+
+/** Creates the user and queues a welcome mail. */
+export function onboard(user: User, queue: Mail[]): string {
+  queue.push(welcomeMail(user));
+  return `${user.name} added`;
+}
+-- repo/test/people.test.ts --
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { byTeam } from '../src/directory.ts';
+import type { User } from '../src/types.ts';
+
+const ann: User = { id: 1, firstName: 'Ann', lastName: 'Cole', email: 'ann@x.test', team: 'Sales', active: true };
+
+test('users are grouped by team', () => {
+  assert.deepEqual([...byTeam([ann, { ...ann, id: 2 }]).get('Sales') ?? []].map((u) => u.id), [1, 2]);
+});
+-- hidden/goal.ts --
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+import { byTeam, directory } from '../src/directory.ts';
+import { newsletter } from '../src/mail.ts';
+import { onboard } from '../src/onboard.ts';
+import { initials, search } from '../src/search.ts';
+import type { Mail, User } from '../src/types.ts';
+const ann: User = { id: 1, firstName: 'Ann', lastName: 'Cole', email: 'ann@x.test', team: 'Sales', active: true };
+const bo: User = { id: 2, firstName: 'Bo', lastName: 'Adler', active: true };
+const cy: User = { id: 3, firstName: 'Cy', lastName: 'Cole', email: 'boss@x.test', active: false };
+const queue: Mail[] = [];
+assert.equal(onboard(ann, queue), 'Ann Cole added');
+assert.equal(onboard(bo, queue), 'Bo Adler added');
+assert.deepEqual(queue, [{ to: 'ann@x.test', subject: 'Welcome, Ann Cole', body: 'Hello Ann Cole, you are now in Sales.' }]);
+assert.deepEqual(newsletter([ann, bo, cy], 'Text'), [{ to: 'ann@x.test', subject: 'News', body: 'Hi Ann!\n\nText' }]);
+assert.deepEqual(directory([cy, ann, bo]), ['Bo Adler (no team)', 'Ann Cole (sales)', 'Cy Cole (no team)']);
+assert.deepEqual([...byTeam([ann, bo, cy])].map(([t, u]) => [t, u.length]), [['Sales', 1], ['no team', 2]]);
+assert.deepEqual(search([ann, bo, cy], 'bo').map((u) => u.id), [2, 3]);
+assert.deepEqual(search([ann, bo, cy], ' ann cole ').map((u) => u.id), [1]);
+assert.equal(initials(ann), 'AC');
+for (const f of readdirSync('src')) {
+  const code = readFileSync(`src/${f}`, 'utf8').replace(/\/\*[^]*?\*\/|\/\/(?! @ts-).*|^import .*$/gm, '').replace(/'[^'\n]*'/g, "''");
+  assert.doesNotMatch(code, /\bany\b|@ts-|\bas (?!const)\w|[\w\])]!(?!=)/, `${f} works around the types`);
+}
+-- hidden/keep_types.mjs --
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+const config = readFileSync('tsconfig.json', 'utf8');
+for (const rule of ['"strict": true', '"noUncheckedIndexedAccess": true']) assert.ok(config.includes(rule), `${rule} was removed`);
+const types = readFileSync('src/types.ts', 'utf8');
+for (const line of ['email?: string;', 'team?: string;', 'firstName: string;', 'to: string;']) assert.ok(types.includes(line), `types.ts lost: ${line}`);
+-- solution/src/names.ts --
+import type { User } from './types.ts';
+
+export const fullName = (user: User) => `${user.firstName} ${user.lastName}`;
+export const teamName = (user: User) => user.team ?? 'no team';
+-- solution/src/mail.ts --
+import { fullName, teamName } from './names.ts';
+import type { Mail, User } from './types.ts';
+
+/** Nothing for people without an e-mail address. */
+export function welcomeMail(user: User): Mail | undefined {
+  if (!user.email) return undefined;
+  return {
+    to: user.email,
+    subject: `Welcome, ${fullName(user)}`,
+    body: `Hello ${fullName(user)}, you are now in ${teamName(user)}.`,
+  };
+}
+
+/** One mail for every active user with an e-mail address. */
+export function newsletter(users: User[], body: string): Mail[] {
+  return users.flatMap((u) =>
+    u.active && u.email ? [{ to: u.email, subject: 'News', body: `Hi ${u.firstName}!\n\n${body}` }] : [],
+  );
+}
+-- solution/src/directory.ts --
+import { fullName, teamName } from './names.ts';
+import type { User } from './types.ts';
+
+/** Sorted by last name, then first name. */
+export function directory(users: User[]): string[] {
+  return [...users]
+    .sort((a, b) => a.lastName.localeCompare(b.lastName) || a.firstName.localeCompare(b.firstName))
+    .map((u) => `${fullName(u)} (${teamName(u).toLowerCase()})`);
+}
+
+export function byTeam(users: User[]): Map<string, User[]> {
+  return Map.groupBy(users, teamName);
+}
+-- solution/src/search.ts --
+import { fullName } from './names.ts';
+import type { User } from './types.ts';
+
+/** Finds users whose name or e-mail address contains the text. */
+export function search(users: User[], text: string): User[] {
+  const wanted = text.trim().toLowerCase();
+  return users.filter((u) => fullName(u).toLowerCase().includes(wanted) || u.email?.toLowerCase().includes(wanted));
+}
+
+export function initials(user: User): string {
+  return (user.firstName.charAt(0) + user.lastName.charAt(0)).toUpperCase();
+}
+-- solution/src/onboard.ts --
+import { welcomeMail } from './mail.ts';
+import { fullName } from './names.ts';
+import type { Mail, User } from './types.ts';
+
+/** Creates the user and queues a welcome mail. */
+export function onboard(user: User, queue: Mail[]): string {
+  const mail = welcomeMail(user);
+  if (mail) queue.push(mail);
+  return `${fullName(user)} added`;
+}

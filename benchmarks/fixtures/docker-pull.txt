@@ -1,0 +1,46 @@
+Using default tag: latest
+latest: Pulling from library/postgres
+a9c29e2b243c: Pulling fs layer
+e3e0cf793e06: Pulling fs layer
+49c9ac2866c3: Pulling fs layer
+a98faec23434: Pulling fs layer
+556c1e237153: Pulling fs layer
+dd2ad464cfad: Pulling fs layer
+0ca708a6a9e3: Pulling fs layer
+c6a935897b46: Pulling fs layer
+606247fdaa2b: Pulling fs layer
+556c1e237153: Waiting
+dd2ad464cfad: Waiting
+0ca708a6a9e3: Waiting
+c6a935897b46: Waiting
+606247fdaa2b: Waiting
+a9c29e2b243c: Verifying Checksum
+a9c29e2b243c: Download complete
+e3e0cf793e06: Verifying Checksum
+e3e0cf793e06: Download complete
+49c9ac2866c3: Verifying Checksum
+49c9ac2866c3: Download complete
+a98faec23434: Verifying Checksum
+a98faec23434: Download complete
+556c1e237153: Verifying Checksum
+556c1e237153: Download complete
+dd2ad464cfad: Verifying Checksum
+dd2ad464cfad: Download complete
+0ca708a6a9e3: Verifying Checksum
+0ca708a6a9e3: Download complete
+c6a935897b46: Verifying Checksum
+c6a935897b46: Download complete
+606247fdaa2b: Verifying Checksum
+606247fdaa2b: Download complete
+a9c29e2b243c: Pull complete
+e3e0cf793e06: Pull complete
+49c9ac2866c3: Pull complete
+a98faec23434: Pull complete
+556c1e237153: Pull complete
+dd2ad464cfad: Pull complete
+0ca708a6a9e3: Pull complete
+c6a935897b46: Pull complete
+606247fdaa2b: Pull complete
+Digest: sha256:8e3e47285a4309b7b552e1c549c056de14c3c5a487a114cf3fbdd9fedd33add0
+Status: Downloaded newer image for postgres:latest
+docker.io/library/postgres:latest

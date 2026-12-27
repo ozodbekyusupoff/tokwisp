@@ -1,0 +1,139 @@
+-- task.json --
+{"category": "Python debugging, noisy tests", "own": "python3.12 -m unittest discover -s tests"}
+-- prompt --
+Since the last clean-up, the weather summary reports a count of 0 for most stations and the averages are wrong. Run `python3.12 -m unittest discover -s tests -v`: a few of the tests fail. Find the cause and fix it. `read` must stay lazy, the real files do not fit in memory.
+-- repo/weather/__init__.py --
+-- repo/weather/units.py --
+"""Every reading is stored in SI units."""
+
+FACTORS = {
+    "C": (1.0, 0.0), "F": (5 / 9, -32 * 5 / 9), "K": (1.0, -273.15),
+    "m/s": (1.0, 0.0), "km/h": (1 / 3.6, 0.0), "kt": (0.514444, 0.0), "mph": (0.44704, 0.0),
+    "mm": (1.0, 0.0), "in": (25.4, 0.0), "hPa": (1.0, 0.0), "inHg": (33.8639, 0.0),
+}
+
+
+def convert(value, unit):
+    factor, offset = FACTORS[unit]
+    return value * factor + offset
+-- repo/weather/readings.py --
+from .units import convert
+
+
+def read(lines):
+    """Yields (station, value) for each good line `station;value;unit`. Lines are read one at a time."""
+    for line in lines:
+        parts = line.strip().split(";")
+        if len(parts) != 3 or parts[1] in ("", "-"):
+            continue
+        yield parts[0], convert(float(parts[1]), parts[2])
+
+
+def by_station(readings):
+    """Groups readings that are sorted by station: yields (station, values)."""
+    current, values = None, []
+    for station, value in readings:
+        if station != current:
+            if current is not None:
+                yield current, (v for v in values)
+            current, values = station, []
+        values.append(value)
+    if current is not None:
+        yield current, (v for v in values)
+-- repo/weather/summary.py --
+from .readings import by_station, read
+
+
+def describe(values):
+    low, high = None, None
+    for v in values:
+        low = v if low is None else min(low, v)
+        high = v if high is None else max(high, v)
+    count = sum(1 for _ in values)
+    mean = sum(values) / count if count else 0.0
+    return {"low": low, "high": high, "count": count, "mean": round(mean, 2)}
+
+
+def summary(lines):
+    """{station: {"low", "high", "count", "mean"}} for lines sorted by station."""
+    return {station: describe(values) for station, values in by_station(read(lines))}
+-- repo/tests/__init__.py --
+-- repo/tests/test_units.py --
+import unittest
+
+from weather.units import FACTORS, convert
+
+
+class UnitTest(unittest.TestCase):
+    pass
+
+
+def add(unit, value):
+    factor, offset = FACTORS[unit]
+
+    def test(self):
+        self.assertAlmostEqual((convert(value, unit) - offset) / factor, value)
+
+    name = unit.replace("/", "_per_")
+    setattr(UnitTest, f"test_{name}_{value:+04d}_survives_the_way_back", test)
+
+
+for unit in FACTORS:
+    for value in range(-40, 45, 5):
+        add(unit, value)
+-- repo/tests/test_summary.py --
+import unittest
+
+from weather.summary import describe, summary
+
+LINES = ["ams;10;C\n", "ams;14;C\n", "ams;-;C\n", "ber;50;F\n", "oslo;1;C\n", "oslo;2;C\n", "oslo;6;C\n"]
+
+
+class SummaryTest(unittest.TestCase):
+    def test_describe_a_list(self):
+        self.assertEqual(describe([1.0, 3.0]), {"low": 1.0, "high": 3.0, "count": 2, "mean": 2.0})
+
+    def test_nothing(self):
+        self.assertEqual(describe([]), {"low": None, "high": None, "count": 0, "mean": 0.0})
+
+    def test_counts(self):
+        self.assertEqual({s: d["count"] for s, d in summary(LINES).items()}, {"ams": 2, "ber": 1, "oslo": 3})
+
+    def test_means(self):
+        self.assertEqual({s: d["mean"] for s, d in summary(LINES).items()}, {"ams": 12.0, "ber": 10.0, "oslo": 3.0})
+-- hidden/goal.py --
+from weather.summary import describe, summary
+lines = ["ams;10;C\n", "ams;14;C\n", "bad line\n", "ber;50;F\n", "oslo;1;C\n", "oslo;2;C\n", "oslo;6;C\n"]
+assert summary(iter(lines)) == {"ams": {"low": 10.0, "high": 14.0, "count": 2, "mean": 12.0}, "ber": {"low": 10.0, "high": 10.0, "count": 1, "mean": 10.0}, "oslo": {"low": 1.0, "high": 6.0, "count": 3, "mean": 3.0}}
+assert list(summary(["a;1;C", "b;2;C"])) == ["a", "b"]
+-- hidden/keep.py --
+from itertools import islice
+from weather.readings import by_station, read
+from weather.summary import describe, summary
+def endless():
+    n = 0
+    while True:
+        yield f"s{n // 2:09d};{n % 7};C\n"
+        n += 1
+assert list(islice(read(endless()), 3)) == [("s000000000", 0.0), ("s000000000", 1.0), ("s000000001", 2.0)], "read is no longer lazy"
+assert [s for s, _ in islice(by_station(read(endless())), 2)] == ["s000000000", "s000000001"], "by_station is no longer lazy"
+assert describe([4.0, 2.0]) == {"low": 2.0, "high": 4.0, "count": 2, "mean": 3.0}
+assert describe([]) == {"low": None, "high": None, "count": 0, "mean": 0.0}
+assert summary([]) == {}
+-- edit/weather/summary.py --
+<<<<
+    low, high = None, None
+    for v in values:
+        low = v if low is None else min(low, v)
+        high = v if high is None else max(high, v)
+    count = sum(1 for _ in values)
+    mean = sum(values) / count if count else 0.0
+====
+    low, high, count, total = None, None, 0, 0.0
+    for v in values:
+        low = v if low is None else min(low, v)
+        high = v if high is None else max(high, v)
+        count += 1
+        total += v
+    mean = total / count if count else 0.0
+>>>>

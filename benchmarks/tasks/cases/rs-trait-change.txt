@@ -1,0 +1,118 @@
+-- task.json --
+{"category": "Rust compile errors, noisy build", "own": "cargo test", "broken": true}
+-- prompt --
+I changed the `Rule` trait in src/lib.rs: instead of `holds` returning a bool, `check` returns the first problem with its line. The rules in src/rules/ still have the old form, so nothing compiles. Update all of them. `line` counts from 1 and is the first line that breaks the rule; `message` is the text the rule had before. The file-wide rule in final_newline.rs reports the last line. `cargo test` must pass.
+-- repo/Cargo.toml --
+[package]
+name = "proselint"
+version = "0.6.0"
+edition = "2024"
+-- repo/src/doc.rs --
+/// A text split into lines, without their line ends.
+pub struct Doc {
+    pub lines: Vec<String>,
+    pub ends_with_newline: bool,
+}
+
+impl Doc {
+    pub fn new(text: &str) -> Self {
+        Doc { lines: text.lines().map(String::from).collect(), ends_with_newline: text.ends_with('\n') }
+    }
+
+    #[deprecated(since = "0.5.0", note = "use the `lines` field")]
+    pub fn all_lines(&self) -> &[String] {
+        &self.lines
+    }
+}
+-- repo/src/lib.rs --
+//! Checks texts against a list of rules.
+mod doc;
+mod rules;
+
+pub use doc::Doc;
+
+/// `line` counts from 1.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Problem {
+    pub line: usize,
+    pub message: String,
+}
+
+pub trait Rule {
+    fn name(&self) -> &'static str;
+
+    /// The first problem in the text, if there is one.
+    fn check(&self, doc: &Doc) -> Option<Problem>;
+}
+
+/// The problems of all rules, by line. Rules with a problem on the same line keep the order of the rule list.
+pub fn lint(text: &str) -> Vec<(&'static str, Problem)> {
+    let doc = Doc::new(text);
+    let mut found: Vec<_> = rules::all().iter().filter_map(|r| r.check(&doc).map(|p| (r.name(), p))).collect();
+    found.sort_by_key(|(_, p)| p.line);
+    found
+}
+-- repo/tests/lint.rs --
+use proselint::{Problem, lint};
+
+#[test]
+fn a_clean_text_has_no_problems() {
+    assert_eq!(lint("# Title\n\nSome text.\n"), []);
+}
+
+#[test]
+fn problems_have_a_line() {
+    let found = lint("# Title\n\nSome\ttext.\n");
+    assert_eq!(found, [("tabs", Problem { line: 3, message: "use spaces instead of tabs".into() })]);
+}
+
+#[test]
+fn an_empty_text_is_fine() {
+    assert_eq!(lint(""), []);
+}
+-- hidden/goal.rs --
+use proselint::{Problem, lint};
+
+fn only(text: &str, rule: &str) -> Option<(usize, String)> {
+    let mut found = lint(text).into_iter().filter(|(name, _)| *name == rule);
+    let first = found.next().map(|(_, Problem { line, message })| (line, message));
+    assert!(found.next().is_none());
+    first
+}
+
+#[test]
+fn each_rule_reports_its_first_line() {
+    for (rule, bad, message) in CASES {
+        let text = format!("# Title\n\nGood text.\n{bad}\nGood text.\n{bad}\n");
+        assert_eq!(only(&text, rule), Some((4, message.to_string())), "{rule}");
+        assert_eq!(only("# Title\n\nGood text.\n", rule), None, "{rule}");
+    }
+}
+
+#[test]
+fn rules_about_more_than_one_line() {
+    assert_eq!(only("a\n\n\nb\n\n\n", "double_blank"), Some((3, "one blank line is enough".into())));
+    assert_eq!(only("a\n\nb\n\nc\n", "double_blank"), None);
+    assert_eq!(only("a\nb", "final_newline"), Some((2, "the file must end with a newline".into())));
+    assert_eq!(only("a\nb\n", "final_newline"), None);
+}
+
+#[test]
+fn problems_are_sorted_by_line() {
+    let lines: Vec<usize> = lint("a\tb\n#x\nwow!!\nhttp://x.test \nlast").iter().map(|(_, p)| p.line).collect();
+    assert_eq!(lines, [1, 2, 3, 4, 4, 5]);
+}
+
+const CASES: &[(&str, &str, &str)] = &[
+    ("tabs", "a\tb", "use spaces instead of tabs"),
+    ("trailing_space", "a ", "spaces at the end of the line"),
+    ("plain_http", "see http://x.test", "use https"),
+    ("shouting", "wow!!", "one exclamation mark is enough"),
+    ("heading_space", "##Title", "a space is missing after the #"),
+    ("curly_quotes", "it’s", "use straight quotes"),
+    ("list_marker", "* item", "use - for lists"),
+    ("todo", "TODO later", "unfinished text"),
+    ("ellipsis", "well...", "use the character …"),
+    ("numbers", "10 000,5", "use a dot for decimals"),
+    ("click_here", "Click here for more", "describe where the link goes"),
+];

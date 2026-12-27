@@ -1,0 +1,60 @@
+---
+import data from '../data/samples.json';
+import type { Samples } from '../lib/types.ts';
+import { int, pct, percent } from '../lib/format.ts';
+import { note, summary } from '../lib/summary.ts';
+const { samples, mode } = data as unknown as Samples;
+const TABS = [['build', 'Build logs'], ['tests', 'Test results'], ['diff', 'Git diff'], ['source', 'Source code'], ['errors', 'Repeated errors'], ['json', 'JSON']] as const;
+const first = samples.find((s) => s.id === 'build') ?? samples[0];
+const head = (t: string) => t.split('\n').slice(0, 60).join('\n');
+---
+<section class="section" id="demo">
+  <div class="wrap">
+    <div class="mb-12 grid items-end gap-6 lg:grid-cols-[1fr_24rem]">
+      <h2 class="h2">See what gets cut, and what never does.</h2>
+      <p class="lead">Every result here came out of the TokWisp engine, not out of an editor. Dimmed lines on the left are the ones it left out or folded into another line. In Claude Code, runs that failed are not shortened unless you let TokWisp start the command.</p>
+    </div>
+    <div class="overflow-hidden rounded-xl border border-line bg-surface" data-demo data-mode={mode}>
+      <div class="tabs border-b border-line px-2" role="tablist" aria-label="Kind of output">
+        {TABS.map(([id, label]) => <button type="button" class="tab" role="tab" id={`demo-${id}`} data-id={id} aria-controls="demo-shown" aria-selected={id === (first?.id ?? 'build') ? 'true' : 'false'} tabindex={id === (first?.id ?? 'build') ? 0 : -1}>{label}</button>)}
+        <button type="button" class="tab text-secondary" role="tab" id="demo-own" data-id="own" aria-controls="demo-paste" aria-selected="false" tabindex="-1">Paste your own</button>
+      </div>
+      <div id="demo-paste" role="tabpanel" aria-labelledby="demo-own" hidden class="border-b border-line p-4 sm:p-6">
+        <form class="grid gap-4 sm:grid-cols-[1fr_8rem_11rem]">
+          <label class="sm:col-span-3"><span class="mb-1.5 block text-sm text-muted">Output to compress. It stays in this tab, nothing is uploaded.</span>
+            <textarea name="text" rows="6" spellcheck="false" autocomplete="off" class="field py-2.5 font-mono text-[0.8125rem] leading-relaxed"></textarea></label>
+          <label><span class="mb-1.5 block text-sm text-muted">Command that printed it (optional)</span><input name="command" class="field font-mono text-[0.875rem]" autocomplete="off" spellcheck="false" placeholder="npm test" /></label>
+          <label><span class="mb-1.5 block text-sm text-muted">Exit code</span><input name="exit" type="number" class="field font-mono" value="0" min="0" max="255" /></label>
+          <label><span class="mb-1.5 block text-sm text-muted">Mode</span><select name="mode" class="field"><option>safe</option><option selected>balanced</option><option>aggressive</option><option>extreme</option></select></label>
+          <div class="flex flex-wrap items-center gap-4 sm:col-span-3"><button class="btn btn-main" type="submit">Compress</button><p data-status role="status" class="text-sm text-muted"></p></div>
+        </form>
+      </div>
+      <div id="demo-shown" role="tabpanel" aria-labelledby={`demo-${first?.id ?? 'build'}`}>
+        <div data-none hidden={!!first} class="grid min-h-60 place-items-center p-8 text-center text-muted"><p>There is no recorded result for this kind of output in this build.</p></div>
+        <div data-view hidden={!first}>
+          <div class="flex flex-wrap items-center gap-x-6 gap-y-1 border-b border-line px-4 py-3 text-sm text-muted sm:px-6">
+            <code data-cmd class="mr-auto min-w-0 truncate text-text">{first?.command}</code>
+            <span data-note>{first && note(first)}</span>
+          </div>
+          <div class="grid md:grid-cols-[minmax(0,1fr)_9rem_minmax(0,1fr)]">
+            <div class="min-w-0 border-b border-line md:border-b-0">
+              <p class="flex items-baseline justify-between px-4 pt-4 text-sm text-muted sm:px-6"><span>Original</span><span class="num"><span data-before class="font-mono text-text">{first && int(first.original_tokens)}</span> tokens</span></p>
+              <pre class="pane h-64 px-4 py-3 text-text sm:px-6 md:h-[26rem]" tabindex="0" aria-label="Original output" data-original>{first && head(first.original)}</pre>
+            </div>
+            <canvas data-strip class="hidden h-full w-full md:block" aria-hidden="true"></canvas>
+            <div class="min-w-0">
+              <p class="flex items-baseline justify-between px-4 pt-4 text-sm text-muted sm:px-6"><span>What the agent reads</span><span class="num"><span data-after class="font-mono text-success">{first && int(first.optimized_tokens)}</span> tokens</span></p>
+              <pre class="pane h-64 px-4 py-3 text-text sm:px-6 md:h-[26rem]" tabindex="0" aria-label="Optimized output" data-optimized>{first && head(first.optimized)}</pre>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-end gap-x-10 gap-y-4 border-t border-line px-4 py-5 sm:px-6">
+            <p class="font-display text-4xl font-semibold tracking-tight num"><span data-saved>{first && percent(pct(first.original_tokens, first.optimized_tokens))}</span> <span class="text-base font-normal tracking-normal text-muted">fewer tokens</span></p>
+            <p data-steps class="min-h-10 flex-1 basis-64 text-sm text-muted">{first && summary(first, first.original, first.optimized)}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="mt-4 text-sm text-muted">Token counts are TokWisp's own estimate, not a provider bill. Inside an agent, one more line tells the model how to get the full text back.</p>
+  </div>
+</section>
+<script>import '../lib/demo.ts';</script>

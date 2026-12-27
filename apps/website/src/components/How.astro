@@ -1,0 +1,45 @@
+---
+import data from '../data/samples.json';
+import type { Samples } from '../lib/types.ts';
+import { int, pct, percent } from '../lib/format.ts';
+import { keptLines } from '../lib/lines.ts';
+const { samples } = data as unknown as Samples;
+const s = samples.find((x) => x.id === 'tests');
+const from = s?.original.replace(/\n$/, '').split('\n') ?? [];
+const to = s?.optimized.replace(/\n$/, '').split('\n') ?? [];
+const kept = s ? keptLines(from.join('\n'), to.join('\n')) : [];
+const top = s?.steps.filter((x) => x.tokens_saved > 0).sort((a, b) => b.tokens_saved - a.tokens_saved)[0];
+const stages = [
+  ['Analyze', 'It works out what the text is: a test run, a build, a diff, JSON or a plain log. The command and the exit code help.', s && `Read as "${s.kind}", exit code ${s.exit_code}, ${int(from.length)} lines`],
+  ['Select', 'It marks what has to survive. Errors, warnings, file paths, line numbers and failed assertions are kept in every mode.', s && `${int(kept.filter(Boolean).length)} of ${int(from.length)} lines passed on as printed`],
+  ['Compress', 'It folds the rest: passed tests, progress bars, the same line two hundred times. If the result is not shorter, the original goes through.', top && `Largest step: ${top.technique}, ${int(top.tokens_saved)} tokens`],
+  ['Cache', 'Before a line is left out, the full original is written to your disk. If that write fails, the agent gets the original.', 'Stored locally, never uploaded'],
+  ['Recover', 'The short text ends with a reference. The agent, or you, can open the full text, a line range or a search in it.', 'tw expand <reference> --grep "expected"'],
+  ['Measure', 'It counts what was saved and subtracts its own marker lines. When the net result is a loss, you see the loss.', s && `${int(s.original_tokens)} tokens in, ${int(s.optimized_tokens)} out: ${percent(pct(s.original_tokens, s.optimized_tokens))} fewer`],
+] as const;
+const bars = { from: from.map((l, i) => [Math.min(100, l.trimEnd().length), kept[i] ? 1 : 0]), to: to.map((l) => Math.min(100, l.trimEnd().length)) };
+---
+<section class="section border-t border-line" id="how">
+  <div class="wrap">
+    <h2 class="h2 mb-14">Six steps between the tool and the model.</h2>
+    <div class="grid gap-x-16 gap-y-4 lg:grid-cols-[1fr_minmax(0,30rem)]">
+      <div role="tablist" aria-label="Steps" aria-orientation="vertical" id="stages" class="border-t border-line max-lg:order-2">
+        {stages.map(([name, text, fact], i) => (
+          <button type="button" role="tab" aria-controls="stage-view" aria-selected={i === 0 ? 'true' : 'false'} tabindex={i ? -1 : 0} class="group grid w-full gap-x-8 border-b border-line py-5 text-left sm:grid-cols-[10rem_1fr]">
+            <span class="font-display text-2xl font-medium tracking-tight text-muted transition-colors group-hover:text-text group-aria-selected:text-text">{name}</span>
+            <span class="mt-1 block text-muted sm:mt-0.5 group-aria-selected:text-[#c3c7d1]">{text}{fact && <span class="mt-2 block font-mono text-[0.8125rem] group-aria-selected:text-secondary">{fact}</span>}</span>
+          </button>
+        ))}
+      </div>
+      <div id="stage-view" role="tabpanel" aria-label="The same test run at the selected step" class="sticky top-16 z-10 bg-bg pt-4 pb-3 lg:top-24 lg:self-start lg:pt-0">
+        {s ? (
+          <Fragment>
+            <canvas class="block h-40 w-full lg:h-[34rem]" data-bars={JSON.stringify(bars)} role="img" aria-label={`A picture of ${int(from.length)} lines of test output as bars. At the Compress step they shrink to ${int(to.length)} lines.`}></canvas>
+            <p class="mt-3 text-sm text-muted max-lg:hidden">Each bar is one line of a real <code>{s.command}</code> run. Its length is the length of the line. Lines passed on as printed are violet and all shown, the others are thinned out to fit. The run failed: in Claude Code it would be shortened only if TokWisp had started it.</p>
+          </Fragment>
+        ) : <p class="text-muted">The picture needs a recorded run, and this build has none.</p>}
+      </div>
+    </div>
+  </div>
+</section>
+<script>import '../lib/stages.ts';</script>

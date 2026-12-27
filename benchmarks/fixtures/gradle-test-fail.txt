@@ -1,0 +1,72 @@
+Starting a Gradle Daemon (subsequent builds will be faster)
+> Task :core:compileJava FROM-CACHE
+> Task :core:processResources
+> Task :core:classes FROM-CACHE
+> Task :core:jar NO-SOURCE
+> Task :core:compileTestJava NO-SOURCE
+> Task :core:processTestResources UP-TO-DATE
+> Task :core:testClasses
+> Task :stock:compileJava
+> Task :stock:processResources
+> Task :stock:classes FROM-CACHE
+> Task :stock:jar FROM-CACHE
+> Task :stock:compileTestJava FROM-CACHE
+> Task :stock:processTestResources UP-TO-DATE
+> Task :stock:testClasses
+> Task :order:compileJava
+> Task :order:processResources UP-TO-DATE
+> Task :order:classes NO-SOURCE
+> Task :order:jar FROM-CACHE
+> Task :order:compileTestJava NO-SOURCE
+> Task :order:processTestResources FROM-CACHE
+> Task :order:testClasses
+
+> Task :order:test FAILED
+
+OrderServiceTest > case0() PASSED
+
+OrderServiceTest > case1() PASSED
+
+OrderServiceTest > case2() PASSED
+
+OrderServiceTest > case3() PASSED
+
+OrderServiceTest > case4() PASSED
+
+OrderServiceTest > case5() PASSED
+
+OrderServiceTest > case6() PASSED
+
+OrderServiceTest > case7() PASSED
+
+OrderServiceTest > case8() PASSED
+
+OrderServiceTest > case9() PASSED
+
+OrderServiceTest > case10() PASSED
+
+OrderServiceTest > case11() PASSED
+
+OrderServiceTest > case12() PASSED
+
+OrderServiceTest > case13() PASSED
+
+OrderServiceTest > refusesEmptyOrder() FAILED
+    org.opentest4j.AssertionFailedError: expected: <REJECTED> but was: <PLACED>
+        at app//org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+        at app//org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1156)
+        at app//com.shop.order.OrderServiceTest.refusesEmptyOrder(OrderServiceTest.java:64)
+
+15 tests completed, 1 failed
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':order:test'.
+> There were failing tests. See the report at: file:///home/dev/app/order/build/reports/tests/test/index.html
+
+* Try:
+> Run with --scan to get full insights.
+
+BUILD FAILED in 14s
+19 actionable tasks: 11 executed, 8 up-to-date

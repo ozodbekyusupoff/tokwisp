@@ -1,0 +1,204 @@
+-- task.json --
+{"category": "feature, multi-file", "own": "python3.12 -m unittest discover -s tests"}
+-- prompt --
+Tasks need a priority: 1 (high), 2 (normal, the default) or 3 (low). Store it, let `add` and `edit` in todo/tasks.py take `priority`, return it from `get` and `listing`, and sort `listing` by priority first and then as today. Any other value is a ValueError. People already have databases, so existing files must be upgraded when they are opened, without losing anything; follow the migrations in todo/db.py. Add tests.
+-- repo/todo/__init__.py --
+-- repo/todo/db.py --
+"""Opens the database and brings it up to date. PRAGMA user_version is the number of migrations that were applied."""
+import sqlite3
+
+MIGRATIONS = [
+    "CREATE TABLE tasks (id INTEGER PRIMARY KEY, title TEXT NOT NULL, done INTEGER NOT NULL DEFAULT 0)",
+    "ALTER TABLE tasks ADD COLUMN due TEXT",
+]
+
+
+def connect(path):
+    db = sqlite3.connect(path, isolation_level=None)
+    db.row_factory = sqlite3.Row
+    version = db.execute("PRAGMA user_version").fetchone()[0]
+    if version > len(MIGRATIONS):
+        raise RuntimeError("this database was made by a newer version")
+    for number, sql in enumerate(MIGRATIONS[version:], version + 1):
+        db.execute("BEGIN IMMEDIATE")
+        db.execute(sql)
+        db.execute(f"PRAGMA user_version = {number}")
+        db.execute("COMMIT")
+    return db
+-- repo/todo/tasks.py --
+FIELDS = ("title", "done", "due")
+
+
+def _task(row):
+    return {"id": row["id"], "title": row["title"], "done": bool(row["done"]), "due": row["due"]}
+
+
+def _check(title):
+    if not title.strip():
+        raise ValueError("a task needs a title")
+
+
+def add(db, title, due=None):
+    """Returns the id."""
+    _check(title)
+    return db.execute("INSERT INTO tasks (title, due) VALUES (?, ?)", (title, due)).lastrowid
+
+
+def edit(db, task_id, **changes):
+    """Changes the given fields. Returns False when there is no such task."""
+    unknown = set(changes) - set(FIELDS)
+    if unknown or not changes:
+        raise ValueError(f"cannot change: {', '.join(sorted(unknown)) or 'nothing given'}")
+    if "title" in changes:
+        _check(changes["title"])
+    names = ", ".join(f"{name} = ?" for name in changes)
+    return db.execute(f"UPDATE tasks SET {names} WHERE id = ?", (*changes.values(), task_id)).rowcount == 1
+
+
+def get(db, task_id):
+    row = db.execute("SELECT * FROM tasks WHERE id = ?", (task_id,)).fetchone()
+    return row and _task(row)
+
+
+def listing(db):
+    """Open tasks. Tasks with a due date come first, the earliest on top."""
+    return [_task(r) for r in db.execute("SELECT * FROM tasks WHERE NOT done ORDER BY due IS NULL, due, id")]
+-- repo/tests/test_tasks.py --
+import unittest
+
+from todo import tasks
+from todo.db import connect
+
+
+class TasksTest(unittest.TestCase):
+    def setUp(self):
+        self.db = connect(":memory:")
+        self.addCleanup(self.db.close)
+
+    def test_due_tasks_come_first(self):
+        tasks.add(self.db, "some day")
+        tasks.add(self.db, "later", due="2026-06-01")
+        tasks.add(self.db, "soon", due="2026-05-01")
+        self.assertEqual([t["title"] for t in tasks.listing(self.db)], ["soon", "later", "some day"])
+
+    def test_edit(self):
+        i = tasks.add(self.db, "a")
+        self.assertTrue(tasks.edit(self.db, i, done=True))
+        self.assertFalse(tasks.edit(self.db, 99, done=True))
+        self.assertEqual(tasks.get(self.db, i)["done"], True)
+-- hidden/goal.py --
+import sqlite3
+from todo import tasks
+from todo.db import MIGRATIONS, connect
+for version in (1, 2):
+    name = f"old{version}.db"
+    old = sqlite3.connect(name)
+    old.execute("CREATE TABLE tasks (id INTEGER PRIMARY KEY, title TEXT NOT NULL, done INTEGER NOT NULL DEFAULT 0)")
+    if version == 2: old.execute("ALTER TABLE tasks ADD COLUMN due TEXT")
+    old.executemany("INSERT INTO tasks (id, title, done) VALUES (?, ?, ?)", [(3, "x", 0), (5, "y", 1)])
+    old.execute(f"PRAGMA user_version = {version}"); old.commit(); old.close()
+    for _ in range(2):
+        db = connect(name)
+        assert [dict(t) for t in (tasks.get(db, 3), tasks.get(db, 5))] == [{"id": 3, "title": "x", "done": False, "due": None, "priority": 2}, {"id": 5, "title": "y", "done": True, "due": None, "priority": 2}]
+        assert db.execute("PRAGMA user_version").fetchone()[0] == len(MIGRATIONS) > 2
+        db.close()
+db = connect(":memory:")
+tasks.add(db, "n", due="2026-01-01"); tasks.add(db, "low", priority=3, due="2025-01-01"); tasks.add(db, "high", priority=1); i = tasks.add(db, "high due", priority=1, due="2026-02-01")
+assert [t["title"] for t in tasks.listing(db)] == ["high due", "high", "n", "low"]
+assert tasks.edit(db, i, priority=3) and tasks.get(db, i)["priority"] == 3
+for bad in (0, 4, None, "high"):
+    for f in (lambda: tasks.add(db, "t", priority=bad), lambda: tasks.edit(db, i, priority=bad)):
+        try: f()
+        except ValueError: continue
+        raise AssertionError(f"priority {bad!r} was accepted")
+assert len(tasks.listing(db)) == 4 and tasks.get(db, i)["priority"] == 3
+-- hidden/keep.py --
+from todo import tasks
+from todo.db import MIGRATIONS, connect
+assert MIGRATIONS[:2] == ["CREATE TABLE tasks (id INTEGER PRIMARY KEY, title TEXT NOT NULL, done INTEGER NOT NULL DEFAULT 0)", "ALTER TABLE tasks ADD COLUMN due TEXT"], "an old migration was changed"
+db = connect(":memory:")
+i = tasks.add(db, "a", "2026-05-01")
+assert tasks.get(db, i)["due"] == "2026-05-01" and tasks.get(db, 9) is None
+for f in (lambda: tasks.add(db, " "), lambda: tasks.edit(db, i, title=""), lambda: tasks.edit(db, i, id=4), lambda: tasks.edit(db, i)):
+    try: f()
+    except ValueError: continue
+    raise AssertionError("accepted")
+db.execute("PRAGMA user_version = 99")
+-- edit/todo/db.py --
+<<<<
+    "ALTER TABLE tasks ADD COLUMN due TEXT",
+====
+    "ALTER TABLE tasks ADD COLUMN due TEXT",
+    "ALTER TABLE tasks ADD COLUMN priority INTEGER NOT NULL DEFAULT 2",
+>>>>
+-- edit/todo/tasks.py --
+<<<<
+FIELDS = ("title", "done", "due")
+====
+FIELDS = ("title", "done", "due", "priority")
+PRIORITIES = (1, 2, 3)
+>>>>
+<<<<
+"done": bool(row["done"]), "due": row["due"]}
+====
+"done": bool(row["done"]), "due": row["due"], "priority": row["priority"]}
+>>>>
+<<<<
+def add(db, title, due=None):
+    """Returns the id."""
+    _check(title)
+    return db.execute("INSERT INTO tasks (title, due) VALUES (?, ?)", (title, due)).lastrowid
+====
+def _check_priority(priority):
+    if priority not in PRIORITIES:
+        raise ValueError("priority is 1 (high), 2 (normal) or 3 (low)")
+
+
+def add(db, title, due=None, priority=2):
+    """Returns the id."""
+    _check(title)
+    _check_priority(priority)
+    return db.execute("INSERT INTO tasks (title, due, priority) VALUES (?, ?, ?)", (title, due, priority)).lastrowid
+>>>>
+<<<<
+    names = ", ".join(
+====
+    if "priority" in changes:
+        _check_priority(changes["priority"])
+    names = ", ".join(
+>>>>
+<<<<
+    """Open tasks. Tasks with a due date come first, the earliest on top."""
+====
+    """Open tasks by priority. Within one, tasks with a due date come first, the earliest on top."""
+>>>>
+<<<<
+ORDER BY due IS NULL, due, id
+====
+ORDER BY priority, due IS NULL, due, id
+>>>>
+-- edit/tests/test_tasks.py --
+<<<<
+    def test_edit(self):
+====
+    def test_priority_comes_before_the_due_date(self):
+        tasks.add(self.db, "normal", due="2026-05-01")
+        tasks.add(self.db, "high", priority=1)
+        self.assertEqual([t["title"] for t in tasks.listing(self.db)], ["high", "normal"])
+        with self.assertRaises(ValueError):
+            tasks.add(self.db, "x", priority=4)
+
+    def test_edit(self):
+>>>>
+-- wrong/todo/db.py --
+<<<<
+done INTEGER NOT NULL DEFAULT 0)",
+====
+done INTEGER NOT NULL DEFAULT 0, priority INTEGER NOT NULL DEFAULT 2)",
+>>>>
+-- wrong/todo/tasks.py --
+<<<<
+"due": row["due"]}
+====
+"due": row["due"], "priority": row["priority"]}
+>>>>

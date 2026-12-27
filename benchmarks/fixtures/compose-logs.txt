@@ -1,0 +1,301 @@
+web-1     | [info] heartbeat 0
+api-1     | [info] request 9821 finished in 74 ms
+worker-1  | [info] job 3cd6aa6e done
+web-1     | [info] request 8955 finished in 10 ms
+api-1     | [info] heartbeat 4
+api-1     | [info] request 7039 finished in 71 ms
+web-1     | [info] request 4811 finished in 29 ms
+worker-1  | [info] heartbeat 7
+api-1     | [info] job b493f6da done
+worker-1  | [info] request 6885 finished in 1 ms
+web-1     | [info] request 7751 finished in 22 ms
+api-1     | [info] heartbeat 11
+worker-1  | [info] heartbeat 12
+web-1     | [info] job a9d56e95 done
+api-1     | [info] heartbeat 14
+worker-1  | [info] heartbeat 15
+worker-1  | [info] request 7742 finished in 67 ms
+web-1     | [info] heartbeat 17
+web-1     | [info] heartbeat 18
+web-1     | [info] heartbeat 19
+api-1     | [info] job b9f46062 done
+api-1     | [info] job fb58f9eb done
+worker-1  | [info] request 3206 finished in 79 ms
+web-1     | [info] job 1fbd1fe6 done
+web-1     | [info] heartbeat 24
+api-1     | [info] request 4421 finished in 29 ms
+api-1     | [info] heartbeat 26
+api-1     | [info] request 1406 finished in 15 ms
+api-1     | [info] job 7195ec6c done
+api-1     | [info] heartbeat 29
+worker-1  | [info] heartbeat 30
+web-1     | [info] request 9123 finished in 11 ms
+web-1     | [info] request 3187 finished in 62 ms
+web-1     | [info] job c6972147 done
+worker-1  | [info] job c9b1e27b done
+api-1     | [info] job d533f396 done
+api-1     | [info] heartbeat 36
+worker-1  | [info] request 5523 finished in 41 ms
+web-1     | [info] job 9f20547a done
+web-1     | [info] request 4622 finished in 17 ms
+web-1     | [info] request 5830 finished in 31 ms
+api-1     | [info] heartbeat 41
+worker-1  | [info] job c1938e81 done
+api-1     | [info] heartbeat 43
+api-1     | [info] request 9605 finished in 74 ms
+web-1     | [info] heartbeat 45
+web-1     | [info] request 8882 finished in 10 ms
+web-1     | [info] request 8643 finished in 55 ms
+worker-1  | [info] request 5494 finished in 69 ms
+web-1     | [info] request 9788 finished in 42 ms
+api-1     | [info] heartbeat 50
+api-1     | [info] heartbeat 51
+api-1     | [info] heartbeat 52
+worker-1  | [info] request 6744 finished in 48 ms
+web-1     | [info] request 6595 finished in 2 ms
+web-1     | [info] job e076d301 done
+worker-1  | [info] job 4136dcca done
+worker-1  | [info] request 631 finished in 74 ms
+web-1     | [info] job d43a06fd done
+web-1     | [info] request 5343 finished in 74 ms
+worker-1  | [info] heartbeat 60
+api-1     | [info] request 622 finished in 8 ms
+api-1     | [info] job 577555bb done
+api-1     | [info] heartbeat 63
+web-1     | [info] heartbeat 64
+worker-1  | [info] heartbeat 65
+web-1     | [info] job bbb4b9ca done
+web-1     | [info] heartbeat 67
+api-1     | [info] job 532bb781 done
+web-1     | [info] request 359 finished in 55 ms
+api-1     | [info] job a5a9b634 done
+api-1     | [info] heartbeat 71
+web-1     | [info] heartbeat 72
+web-1     | [info] job 5faf6978 done
+worker-1  | [info] job 257f23e3 done
+web-1     | [info] job 69b29c69 done
+web-1     | [info] heartbeat 76
+api-1     | [info] heartbeat 77
+api-1     | [info] request 3996 finished in 40 ms
+web-1     | [info] heartbeat 79
+web-1     | [info] heartbeat 80
+worker-1  | [info] job 4fa18c2c done
+api-1     | [info] job 8823226a done
+web-1     | [info] heartbeat 83
+api-1     | [info] request 4105 finished in 58 ms
+web-1     | [info] job 55b296bc done
+api-1     | [info] heartbeat 86
+api-1     | [info] request 8483 finished in 21 ms
+worker-1  | [info] heartbeat 88
+web-1     | [info] request 4585 finished in 76 ms
+worker-1  | [info] job 174e8ee3 done
+web-1     | [info] job 349d4a68 done
+worker-1  | [info] heartbeat 92
+worker-1  | [info] job 02bc2666 done
+worker-1  | [info] request 7296 finished in 2 ms
+worker-1  | [info] job 06050e7d done
+worker-1  | [info] heartbeat 96
+worker-1  | [info] request 2905 finished in 22 ms
+worker-1  | [info] heartbeat 98
+web-1     | [info] job d3e36e59 done
+web-1     | [info] request 193 finished in 80 ms
+worker-1  | [info] job b90cc647 done
+web-1     | [info] heartbeat 102
+worker-1  | [info] job c441c0fd done
+api-1     | [info] heartbeat 104
+api-1     | [info] heartbeat 105
+worker-1  | [info] request 4000 finished in 29 ms
+worker-1  | [info] request 6612 finished in 12 ms
+worker-1  | [info] request 1176 finished in 26 ms
+api-1     | [info] job e7372c0e done
+worker-1  | [info] request 2574 finished in 65 ms
+worker-1  | [info] request 3696 finished in 44 ms
+worker-1  | [info] heartbeat 112
+web-1     | [info] request 5888 finished in 49 ms
+api-1     | [info] heartbeat 114
+worker-1  | [info] job 49ce2ca6 done
+api-1     | [info] job dd59380a done
+api-1     | [info] heartbeat 117
+web-1     | [info] job 9b291087 done
+api-1     | [info] request 3653 finished in 65 ms
+web-1     | [info] heartbeat 120
+worker-1  | [info] job b3964717 done
+worker-1  | [info] request 5361 finished in 14 ms
+web-1     | [info] request 7040 finished in 2 ms
+web-1     | [info] heartbeat 124
+worker-1  | [info] heartbeat 125
+web-1     | [info] request 1125 finished in 61 ms
+api-1     | [info] request 5838 finished in 61 ms
+worker-1  | [info] heartbeat 128
+web-1     | [info] request 1564 finished in 31 ms
+worker-1  | [info] job de69ede5 done
+web-1     | [info] request 5292 finished in 21 ms
+web-1     | [info] job bfa5afef done
+api-1     | [info] job 60da2c51 done
+api-1     | [info] job bcf44bbb done
+api-1     | [info] heartbeat 135
+web-1     | [info] job d05c72f0 done
+web-1     | [info] request 5020 finished in 73 ms
+worker-1  | [info] heartbeat 138
+web-1     | [info] job 04ebf88e done
+web-1     | [info] request 6167 finished in 40 ms
+api-1     | [info] job 21ed9518 done
+worker-1  | [info] heartbeat 142
+worker-1  | [info] job fb5121cb done
+api-1     | [info] heartbeat 144
+worker-1  | [info] request 1459 finished in 59 ms
+api-1     | [info] heartbeat 146
+api-1     | [info] request 5478 finished in 10 ms
+web-1     | [info] request 5636 finished in 66 ms
+api-1     | [info] job 09e4e38d done
+web-1     | [info] heartbeat 150
+worker-1  | [info] heartbeat 151
+worker-1  | [info] heartbeat 152
+web-1     | [info] heartbeat 153
+api-1     | [info] request 7612 finished in 25 ms
+web-1     | [info] job 28ac54e3 done
+api-1     | [info] heartbeat 156
+web-1     | [info] job 03bbf5c9 done
+api-1     | [info] job 436e755b done
+worker-1  | [info] heartbeat 159
+web-1     | [info] request 4982 finished in 43 ms
+worker-1  | [info] request 7712 finished in 44 ms
+web-1     | [info] job 27b72f54 done
+api-1     | [info] job c0e541ba done
+worker-1  | [info] request 7489 finished in 56 ms
+api-1     | [info] heartbeat 165
+worker-1  | [info] job 6c4cbd0f done
+web-1     | [info] heartbeat 167
+api-1     | [info] job 14588d57 done
+worker-1  | [info] heartbeat 169
+api-1     | [info] job ced32e22 done
+api-1     | [info] job 52a81010 done
+api-1     | [info] job 3a1d8a25 done
+api-1     | [info] job ef03e5ce done
+api-1     | [info] request 9644 finished in 63 ms
+worker-1  | [info] job 3474ccd5 done
+api-1     | [info] heartbeat 176
+web-1     | [info] heartbeat 177
+web-1     | [info] request 447 finished in 31 ms
+worker-1  | [info] heartbeat 179
+worker-1  | [info] heartbeat 180
+web-1     | [info] heartbeat 181
+web-1     | [info] request 7153 finished in 34 ms
+web-1     | [info] job 618dcddf done
+api-1     | [info] job dba76276 done
+api-1     | [info] request 2105 finished in 14 ms
+api-1     | [info] request 9538 finished in 29 ms
+worker-1  | [info] request 3857 finished in 48 ms
+api-1     | [info] request 4710 finished in 57 ms
+worker-1  | [info] request 3771 finished in 80 ms
+web-1     | [info] heartbeat 190
+worker-1  | [info] request 4525 finished in 41 ms
+worker-1  | [info] request 9797 finished in 62 ms
+web-1     | [info] request 972 finished in 18 ms
+worker-1  | [info] job f6565f3f done
+worker-1  | [info] job b6911c78 done
+worker-1  | [info] request 8261 finished in 55 ms
+api-1     | [info] job 8d42f909 done
+web-1     | [info] job a7df7764 done
+web-1     | [info] job c6d6cb2c done
+api-1     | [info] request 9437 finished in 56 ms
+api-1     | Error: connect ECONNREFUSED 172.18.0.4:5432
+api-1     |     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1611:16)
+worker-1  | [info] heartbeat 202
+worker-1  | [info] job f8b08f1f done
+api-1     | [info] request 1710 finished in 17 ms
+worker-1  | [info] job 9036f71b done
+web-1     | [info] job ab5a8550 done
+web-1     | [info] request 2469 finished in 21 ms
+api-1     | [info] job 0e66bb7e done
+api-1     | [info] request 3094 finished in 5 ms
+api-1     | [info] heartbeat 210
+web-1     | [info] heartbeat 211
+api-1     | [info] request 4571 finished in 36 ms
+api-1     | [info] request 5083 finished in 37 ms
+web-1     | [info] heartbeat 214
+web-1     | [info] request 8030 finished in 42 ms
+web-1     | [info] heartbeat 216
+web-1     | [info] job f299030c done
+api-1     | [info] job 39db94a8 done
+worker-1  | [info] request 1225 finished in 25 ms
+api-1     | [info] heartbeat 220
+worker-1  | [info] job 666b593e done
+web-1     | [info] request 7268 finished in 11 ms
+api-1     | [info] heartbeat 223
+api-1     | [info] heartbeat 224
+worker-1  | [info] job a7b3a8ac done
+api-1     | [info] heartbeat 226
+worker-1  | [info] heartbeat 227
+web-1     | [info] job cc6ebe6c done
+worker-1  | [info] job bea997a5 done
+web-1     | [info] request 7349 finished in 77 ms
+api-1     | [info] job 456e48d1 done
+worker-1  | [info] job e5b3cd47 done
+api-1     | [info] heartbeat 233
+web-1     | [info] heartbeat 234
+api-1     | [info] heartbeat 235
+worker-1  | [info] heartbeat 236
+worker-1  | [info] job d0a1d816 done
+worker-1  | [info] job 8776eb17 done
+web-1     | [info] job 17cebcb5 done
+worker-1  | [info] heartbeat 240
+api-1     | [info] heartbeat 241
+api-1     | [info] job 0a3bb243 done
+worker-1  | [info] heartbeat 243
+worker-1  | [info] job ae345b49 done
+worker-1  | [info] request 8169 finished in 76 ms
+worker-1  | [info] request 4705 finished in 20 ms
+worker-1  | [info] job 633c0413 done
+api-1     | [info] heartbeat 248
+api-1     | [info] job ea77553b done
+worker-1  | [info] request 8741 finished in 65 ms
+api-1     | [info] heartbeat 251
+worker-1  | [info] heartbeat 252
+worker-1  | [info] job 2c78d81b done
+web-1     | [info] heartbeat 254
+api-1     | [info] heartbeat 255
+web-1     | [info] heartbeat 256
+worker-1  | [info] heartbeat 257
+web-1     | [info] job 5a0b11e1 done
+worker-1  | [info] job 66c3b8da done
+worker-1  | [info] job 4c903651 done
+web-1     | [info] request 3088 finished in 68 ms
+web-1     | [info] job 2b691d0e done
+worker-1  | [info] job e3db3fa0 done
+api-1     | [info] job 81888366 done
+web-1     | [info] heartbeat 265
+api-1     | [info] heartbeat 266
+api-1     | [info] job bf1d402d done
+api-1     | [info] request 6447 finished in 59 ms
+api-1     | [info] heartbeat 269
+api-1     | [info] job 24e68e53 done
+web-1     | [info] request 1961 finished in 73 ms
+web-1     | [info] job 0489bad4 done
+api-1     | [info] heartbeat 273
+worker-1  | [info] request 3529 finished in 61 ms
+api-1     | [info] request 757 finished in 13 ms
+api-1     | [info] heartbeat 276
+api-1     | [info] job 988f5575 done
+web-1     | [info] request 7387 finished in 63 ms
+web-1     | [info] heartbeat 279
+worker-1  | [info] heartbeat 280
+web-1     | [info] job 9f218e17 done
+worker-1  | [info] request 6732 finished in 64 ms
+web-1     | [info] heartbeat 283
+api-1     | [info] request 8127 finished in 78 ms
+web-1     | [info] request 6211 finished in 34 ms
+api-1     | [info] heartbeat 286
+worker-1  | [info] heartbeat 287
+web-1     | [info] job 8679d0c5 done
+api-1     | [info] job 5093a8e1 done
+web-1     | [info] job 091a7e4e done
+api-1     | [info] request 7183 finished in 65 ms
+worker-1  | [info] job 3b86ad09 done
+api-1     | [info] heartbeat 293
+worker-1  | [info] request 5123 finished in 60 ms
+web-1     | [info] heartbeat 295
+web-1     | [info] request 7635 finished in 62 ms
+worker-1  | [info] heartbeat 297
+api-1     | [info] heartbeat 298
+api-1     | [info] heartbeat 299

@@ -1,0 +1,403 @@
+{
+ "agent": null,
+ "offline": {
+  "mode": "balanced",
+  "tokenizer": "o200k_base",
+  "kept": 267,
+  "missing": 0,
+  "captured": 51,
+  "reproduced": 14,
+  "fixtures": [
+   {
+    "id": "npm-install",
+    "kind": "install",
+    "original": 596,
+    "optimized": 279
+   },
+   {
+    "id": "npm-install-dev",
+    "kind": "install",
+    "original": 249,
+    "optimized": 245
+   },
+   {
+    "id": "npm-eresolve",
+    "kind": "install",
+    "original": 246,
+    "optimized": 246
+   },
+   {
+    "id": "npm-audit",
+    "kind": "install",
+    "original": 1322,
+    "optimized": 1322
+   },
+   {
+    "id": "npm-audit-json",
+    "kind": "json",
+    "original": 5733,
+    "optimized": 4074
+   },
+   {
+    "id": "npm-ls-json",
+    "kind": "json",
+    "original": 7393,
+    "optimized": 5361
+   },
+   {
+    "id": "pnpm-install",
+    "kind": "install",
+    "original": 352,
+    "optimized": 274
+   },
+   {
+    "id": "pnpm-install-fail",
+    "kind": "install",
+    "original": 234,
+    "optimized": 234
+   },
+   {
+    "id": "pip-install",
+    "kind": "install",
+    "original": 2616,
+    "optimized": 288
+   },
+   {
+    "id": "uv-pip-install",
+    "kind": "install",
+    "original": 369,
+    "optimized": 181
+   },
+   {
+    "id": "cargo-build",
+    "kind": "build",
+    "original": 776,
+    "optimized": 395
+   },
+   {
+    "id": "cargo-build-error",
+    "kind": "build",
+    "original": 684,
+    "optimized": 656
+   },
+   {
+    "id": "cargo-test-pass",
+    "kind": "test",
+    "original": 1135,
+    "optimized": 442
+   },
+   {
+    "id": "cargo-test-fail",
+    "kind": "test",
+    "original": 1178,
+    "optimized": 630
+   },
+   {
+    "id": "rust-backtrace",
+    "kind": "test",
+    "original": 600,
+    "optimized": 358
+   },
+   {
+    "id": "cargo-clippy",
+    "kind": "lint",
+    "original": 1798,
+    "optimized": 640
+   },
+   {
+    "id": "git-log",
+    "kind": "git-log",
+    "original": 3009,
+    "optimized": 2009
+   },
+   {
+    "id": "git-log-oneline",
+    "kind": "git-log",
+    "original": 418,
+    "optimized": 418
+   },
+   {
+    "id": "git-diff",
+    "kind": "git-diff",
+    "original": 623,
+    "optimized": 615
+   },
+   {
+    "id": "git-diff-lockfile",
+    "kind": "git-diff",
+    "original": 24308,
+    "optimized": 24302
+   },
+   {
+    "id": "git-show",
+    "kind": "git-diff",
+    "original": 735,
+    "optimized": 707
+   },
+   {
+    "id": "git-status",
+    "kind": "git-status",
+    "original": 443,
+    "optimized": 410
+   },
+   {
+    "id": "git-status-short",
+    "kind": "git-status",
+    "original": 355,
+    "optimized": 355
+   },
+   {
+    "id": "pytest-pass",
+    "kind": "test",
+    "original": 3882,
+    "optimized": 73
+   },
+   {
+    "id": "pytest-fail",
+    "kind": "test",
+    "original": 2050,
+    "optimized": 891
+   },
+   {
+    "id": "unittest-fail",
+    "kind": "test",
+    "original": 882,
+    "optimized": 177
+   },
+   {
+    "id": "python-traceback",
+    "kind": "stack-trace",
+    "original": 836,
+    "optimized": 410
+   },
+   {
+    "id": "ruff",
+    "kind": "lint",
+    "original": 1223,
+    "optimized": 1223
+   },
+   {
+    "id": "ruff-full",
+    "kind": "lint",
+    "original": 784,
+    "optimized": 784
+   },
+   {
+    "id": "mypy",
+    "kind": "lint",
+    "original": 384,
+    "optimized": 384
+   },
+   {
+    "id": "jest-fail",
+    "kind": "test",
+    "original": 3791,
+    "optimized": 1057
+   },
+   {
+    "id": "vitest-pass",
+    "kind": "test",
+    "original": 2243,
+    "optimized": 61
+   },
+   {
+    "id": "node-test-spec",
+    "kind": "test",
+    "original": 1500,
+    "optimized": 255
+   },
+   {
+    "id": "node-test-tap",
+    "kind": "test",
+    "original": 4101,
+    "optimized": 323
+   },
+   {
+    "id": "tsc",
+    "kind": "build",
+    "original": 788,
+    "optimized": 788
+   },
+   {
+    "id": "tsc-pretty",
+    "kind": "build",
+    "original": 4424,
+    "optimized": 1773
+   },
+   {
+    "id": "eslint",
+    "kind": "lint",
+    "original": 1412,
+    "optimized": 1411
+   },
+   {
+    "id": "eslint-json",
+    "kind": "json",
+    "original": 5533,
+    "optimized": 5533
+   },
+   {
+    "id": "node-stack-trace",
+    "kind": "stack-trace",
+    "original": 221,
+    "optimized": 114
+   },
+   {
+    "id": "go-test-fail",
+    "kind": "test",
+    "original": 1085,
+    "optimized": 303
+   },
+   {
+    "id": "go-build-error",
+    "kind": "build",
+    "original": 96,
+    "optimized": 96
+   },
+   {
+    "id": "make-fail",
+    "kind": "build",
+    "original": 866,
+    "optimized": 866
+   },
+   {
+    "id": "cmake-build",
+    "kind": "build",
+    "original": 680,
+    "optimized": 478
+   },
+   {
+    "id": "ls-long",
+    "kind": "listing",
+    "original": 9829,
+    "optimized": 1389
+   },
+   {
+    "id": "ls-recursive",
+    "kind": "listing",
+    "original": 268,
+    "optimized": 253
+   },
+   {
+    "id": "find-files",
+    "kind": "listing",
+    "original": 7291,
+    "optimized": 2905
+   },
+   {
+    "id": "grep-code",
+    "kind": "search",
+    "original": 5139,
+    "optimized": 4553
+   },
+   {
+    "id": "grep-list",
+    "kind": "search",
+    "original": 207,
+    "optimized": 127
+   },
+   {
+    "id": "source-file",
+    "kind": "source",
+    "original": 287,
+    "optimized": 287
+   },
+   {
+    "id": "du-text",
+    "kind": "text",
+    "original": 100,
+    "optimized": 100
+   },
+   {
+    "id": "minified",
+    "kind": "source",
+    "original": 16921,
+    "optimized": 714
+   },
+   {
+    "id": "docker-build",
+    "kind": "docker",
+    "original": 1986,
+    "optimized": 438
+   },
+   {
+    "id": "docker-build-fail",
+    "kind": "docker",
+    "original": 2030,
+    "optimized": 544
+   },
+   {
+    "id": "docker-pull",
+    "kind": "docker",
+    "original": 568,
+    "optimized": 109
+   },
+   {
+    "id": "docker-ps",
+    "kind": "table",
+    "original": 3234,
+    "optimized": 2417
+   },
+   {
+    "id": "kubectl-pods",
+    "kind": "table",
+    "original": 2557,
+    "optimized": 1273
+   },
+   {
+    "id": "app-log",
+    "kind": "log",
+    "original": 39681,
+    "optimized": 561
+   },
+   {
+    "id": "java-stack-trace",
+    "kind": "stack-trace",
+    "original": 238,
+    "optimized": 170
+   },
+   {
+    "id": "nginx-access-log",
+    "kind": "log",
+    "original": 54996,
+    "optimized": 1406
+   },
+   {
+    "id": "api-list-json",
+    "kind": "json",
+    "original": 19723,
+    "optimized": 803
+   },
+   {
+    "id": "compose-logs",
+    "kind": "log",
+    "original": 4638,
+    "optimized": 258
+   },
+   {
+    "id": "gradle-test-fail",
+    "kind": "test",
+    "original": 559,
+    "optimized": 248
+   },
+   {
+    "id": "maven-compile-fail",
+    "kind": "build",
+    "original": 1991,
+    "optimized": 282
+   },
+   {
+    "id": "ansi-progress",
+    "kind": "text",
+    "original": 5138,
+    "optimized": 106
+   },
+   {
+    "id": "tree",
+    "kind": "listing",
+    "original": 1957,
+    "optimized": 254
+   }
+  ]
+ }
+}

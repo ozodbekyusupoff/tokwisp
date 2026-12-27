@@ -1,0 +1,22 @@
+{
+  "name": "tokwisp",
+  "version": "0.1.0",
+  "description": "Fewer tokens. Same intelligence. Code search, project notes and token counts. Shortens noisy command output if you turn wrapping on. Runs on your machine.",
+  "keywords": [
+    "tokens",
+    "context",
+    "cost",
+    "hooks",
+    "mcp"
+  ],
+  "skills": "./skills/",
+  "hooks": "./codex/hooks.json",
+  "mcpServers": "./codex/mcp.json",
+  "interface": {
+    "displayName": "TokWisp",
+    "shortDescription": "Fewer tokens. Same intelligence.",
+    "developerName": "Ozodbek Yusupov",
+    "category": "Productivity",
+    "websiteURL": "https://tokwisp.web.app"
+  }
+}

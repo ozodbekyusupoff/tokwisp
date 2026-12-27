@@ -1,0 +1,15 @@
+{
+  "name": "tokwisp",
+  "version": "0.1.0",
+  "description": "Fewer tokens. Same intelligence. Code search and project notes. Shortens noisy command output if you turn wrapping on.",
+  "mcpServers": {
+    "tokwisp": {
+      "command": "sh",
+      "args": [
+        "${extensionPath}${/}hooks${/}tokwisp.sh",
+        "mcp"
+      ]
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}

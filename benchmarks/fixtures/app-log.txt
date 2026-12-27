@@ -1,0 +1,914 @@
+2026-12-27T09:00:00.886Z DEBUG [http-12] c.s.cache.Cache - hit key=product:9677 ttl=296s
+2026-12-27T09:00:02.859Z INFO  [http-16] c.s.web.Access - GET /api/products/4417 completed 200 in 75ms
+2026-12-27T09:00:03.413Z INFO  [http-16] c.s.web.Access - GET /api/products/9242 completed 200 in 13ms
+2026-12-27T09:00:04.444Z INFO  [http-9] c.s.web.Access - GET /api/products/3417 completed 200 in 43ms
+2026-12-27T09:00:07.274Z INFO  [http-15] c.s.web.Access - GET /api/products/495 completed 200 in 35ms
+2026-12-27T09:00:08.518Z DEBUG [http-7] c.s.cache.Cache - hit key=product:8885 ttl=135s
+2026-12-27T09:00:09.570Z DEBUG [http-11] c.s.cache.Cache - hit key=product:18 ttl=59s
+2026-12-27T09:00:09.642Z INFO  [http-11] c.s.web.Access - GET /api/products/4510 completed 200 in 62ms
+2026-12-27T09:00:09.441Z INFO  [http-8] c.s.web.Access - GET /api/products/7890 completed 200 in 24ms
+2026-12-27T09:00:12.957Z INFO  [worker-4] c.s.queue.Consumer - Processed job 8ac7ae46-451d-4d56-ab1b-314e88eb310f in 122ms
+2026-12-27T09:00:12.600Z INFO  [http-6] c.s.web.Access - GET /api/products/1047 completed 200 in 22ms
+2026-12-27T09:00:14.095Z INFO  [http-12] c.s.web.Access - GET /api/products/1972 completed 200 in 49ms
+2026-12-27T09:00:16.567Z DEBUG [http-8] c.s.cache.Cache - hit key=product:882 ttl=277s
+2026-12-27T09:00:18.454Z INFO  [http-10] c.s.web.Access - GET /api/products/6950 completed 200 in 61ms
+2026-12-27T09:00:19.451Z INFO  [http-16] c.s.web.Access - GET /api/products/4316 completed 200 in 63ms
+2026-12-27T09:00:20.272Z INFO  [worker-1] c.s.queue.Consumer - Processed job 4bb392ed-8cfc-4fb2-a31c-24e4d374e99b in 201ms
+2026-12-27T09:00:21.003Z INFO  [http-6] c.s.web.Access - GET /api/products/7913 completed 200 in 20ms
+2026-12-27T09:00:22.139Z INFO  [http-4] c.s.web.Access - GET /api/products/1056 completed 200 in 74ms
+2026-12-27T09:00:23.340Z INFO  [http-15] c.s.web.Access - GET /api/products/3001 completed 200 in 79ms
+2026-12-27T09:00:23.957Z INFO  [http-2] c.s.web.Access - GET /api/products/5492 completed 200 in 20ms
+2026-12-27T09:00:26.111Z INFO  [http-2] c.s.web.Access - GET /api/products/5445 completed 200 in 62ms
+2026-12-27T09:00:29.848Z INFO  [http-2] c.s.web.Access - GET /api/products/9887 completed 200 in 24ms
+2026-12-27T09:00:32.308Z INFO  [worker-3] c.s.queue.Consumer - Processed job d62d5e5a-1d17-4497-a5a5-87ad7e233757 in 220ms
+2026-12-27T09:00:35.373Z INFO  [worker-2] c.s.queue.Consumer - Processed job b257742d-d7bd-4b38-abeb-849c18ca359c in 330ms
+2026-12-27T09:00:35.653Z INFO  [http-3] c.s.web.Access - GET /api/products/8752 completed 200 in 34ms
+2026-12-27T09:00:38.096Z INFO  [http-3] c.s.web.Access - GET /api/products/5781 completed 200 in 62ms
+2026-12-27T09:00:39.955Z INFO  [http-14] c.s.web.Access - GET /api/products/4559 completed 200 in 41ms
+2026-12-27T09:00:42.214Z INFO  [http-11] c.s.web.Access - GET /api/products/8135 completed 200 in 26ms
+2026-12-27T09:00:42.429Z INFO  [http-3] c.s.web.Access - GET /api/products/1356 completed 200 in 79ms
+2026-12-27T09:00:42.464Z INFO  [http-15] c.s.web.Access - GET /api/products/9809 completed 200 in 64ms
+2026-12-27T09:00:44.035Z DEBUG [http-14] c.s.cache.Cache - hit key=product:7182 ttl=182s
+2026-12-27T09:00:46.368Z INFO  [http-4] c.s.web.Access - GET /api/products/2064 completed 200 in 45ms
+2026-12-27T09:00:46.570Z INFO  [http-4] c.s.web.Access - GET /api/products/8256 completed 200 in 13ms
+2026-12-27T09:00:47.631Z DEBUG [http-6] c.s.cache.Cache - hit key=product:4902 ttl=163s
+2026-12-27T09:00:49.979Z INFO  [http-3] c.s.web.Access - GET /api/products/7432 completed 200 in 84ms
+2026-12-27T09:00:49.135Z INFO  [worker-3] c.s.queue.Consumer - Processed job 35de2415-93e4-4e58-aa3a-d0fc262b85da in 271ms
+2026-12-27T09:00:50.473Z DEBUG [http-2] c.s.cache.Cache - hit key=product:4216 ttl=31s
+2026-12-27T09:00:53.560Z INFO  [http-5] c.s.web.Access - GET /api/products/9772 completed 200 in 27ms
+2026-12-27T09:00:56.984Z INFO  [http-7] c.s.web.Access - GET /api/products/6224 completed 200 in 82ms
+2026-12-27T09:00:57.845Z INFO  [worker-4] c.s.queue.Consumer - Processed job 5f63b5d7-20f4-4b27-a9bd-e0ebea441cb1 in 286ms
+2026-12-27T09:00:57.684Z DEBUG [http-8] c.s.cache.Cache - hit key=product:5747 ttl=16s
+2026-12-27T09:00:57.229Z DEBUG [http-12] c.s.cache.Cache - hit key=product:1870 ttl=160s
+2026-12-27T09:00:58.604Z INFO  [http-13] c.s.web.Access - GET /api/products/5513 completed 200 in 24ms
+2026-12-27T09:00:59.349Z INFO  [http-1] c.s.web.Access - GET /api/products/7276 completed 200 in 31ms
+2026-12-27T09:01:00.204Z INFO  [http-7] c.s.web.Access - GET /api/products/6200 completed 200 in 42ms
+2026-12-27T09:01:03.754Z INFO  [http-10] c.s.web.Access - GET /api/products/722 completed 200 in 59ms
+2026-12-27T09:01:06.091Z DEBUG [http-16] c.s.cache.Cache - hit key=product:1643 ttl=135s
+2026-12-27T09:01:06.615Z INFO  [http-11] c.s.web.Access - GET /api/products/8697 completed 200 in 14ms
+2026-12-27T09:01:07.205Z DEBUG [http-8] c.s.cache.Cache - hit key=product:1987 ttl=235s
+2026-12-27T09:01:09.077Z INFO  [worker-3] c.s.queue.Consumer - Processed job 62d11999-dc2d-42d7-acae-7f219d89c9b0 in 238ms
+2026-12-27T09:01:09.595Z DEBUG [http-16] c.s.cache.Cache - hit key=product:6189 ttl=48s
+2026-12-27T09:01:11.053Z INFO  [http-1] c.s.order.OrderController - Order 55051 placed total=156.48 EUR
+2026-12-27T09:01:12.243Z INFO  [http-1] c.s.web.Access - GET /api/products/7876 completed 200 in 78ms
+2026-12-27T09:01:12.368Z INFO  [http-1] c.s.web.Access - GET /api/products/7271 completed 200 in 70ms
+2026-12-27T09:01:13.429Z INFO  [http-4] c.s.web.Access - GET /api/products/6584 completed 200 in 73ms
+2026-12-27T09:01:16.352Z INFO  [http-13] c.s.web.Access - GET /api/products/4418 completed 200 in 66ms
+2026-12-27T09:01:19.690Z INFO  [http-10] c.s.web.Access - GET /api/products/7563 completed 200 in 70ms
+2026-12-27T09:01:19.549Z INFO  [http-2] c.s.order.OrderController - Order 55057 placed total=311.70 EUR
+2026-12-27T09:01:20.007Z DEBUG [http-6] c.s.cache.Cache - hit key=product:9225 ttl=139s
+2026-12-27T09:01:21.115Z INFO  [worker-3] c.s.queue.Consumer - Processed job d0a7c82d-e121-4ef7-aa53-ce3e4835acdf in 273ms
+2026-12-27T09:01:24.610Z INFO  [http-10] c.s.web.Access - GET /api/products/312 completed 200 in 69ms
+2026-12-27T09:01:25.202Z INFO  [http-15] c.s.web.Access - GET /api/products/7901 completed 200 in 79ms
+2026-12-27T09:01:27.319Z INFO  [http-1] c.s.web.Access - GET /api/products/2122 completed 200 in 13ms
+2026-12-27T09:01:28.674Z INFO  [http-8] c.s.web.Access - GET /api/products/1634 completed 200 in 33ms
+2026-12-27T09:01:28.919Z INFO  [http-9] c.s.web.Access - GET /api/products/8980 completed 200 in 15ms
+2026-12-27T09:01:31.994Z INFO  [http-16] c.s.web.Access - GET /api/products/2098 completed 200 in 46ms
+2026-12-27T09:01:33.617Z INFO  [worker-3] c.s.queue.Consumer - Processed job 44865731-da21-41c1-af1e-6adb12cce64e in 231ms
+2026-12-27T09:01:33.003Z INFO  [http-13] c.s.web.Access - GET /api/products/4012 completed 200 in 31ms
+2026-12-27T09:01:34.991Z INFO  [http-14] c.s.web.Access - GET /api/products/9682 completed 200 in 19ms
+2026-12-27T09:01:34.177Z INFO  [http-10] c.s.order.OrderController - Order 55069 placed total=319.32 EUR
+2026-12-27T09:01:36.347Z INFO  [http-3] c.s.web.Access - GET /api/products/5716 completed 200 in 86ms
+2026-12-27T09:01:36.932Z INFO  [worker-1] c.s.queue.Consumer - Processed job ef2ee05b-b10a-4ff6-a16e-c0ab1ca8239c in 385ms
+2026-12-27T09:01:36.612Z INFO  [http-14] c.s.web.Access - GET /api/products/5848 completed 200 in 7ms
+2026-12-27T09:01:38.700Z INFO  [http-7] c.s.order.OrderController - Order 55073 placed total=300.77 EUR
+2026-12-27T09:01:40.332Z INFO  [http-1] c.s.web.Access - GET /api/products/8577 completed 200 in 40ms
+2026-12-27T09:01:43.347Z INFO  [http-16] c.s.web.Access - GET /api/products/8585 completed 200 in 80ms
+2026-12-27T09:01:45.366Z INFO  [worker-1] c.s.queue.Consumer - Processed job db949c1b-4735-43ee-a4ca-81ec2083659e in 315ms
+2026-12-27T09:01:48.867Z DEBUG [http-7] c.s.cache.Cache - hit key=product:4148 ttl=184s
+2026-12-27T09:01:48.595Z INFO  [http-3] c.s.order.OrderController - Order 55078 placed total=251.22 EUR
+2026-12-27T09:01:49.734Z INFO  [http-1] c.s.web.Access - GET /api/products/2152 completed 200 in 9ms
+2026-12-27T09:01:52.507Z INFO  [worker-1] c.s.queue.Consumer - Processed job e810e3a5-da4d-4899-ab2c-b66032f1f51a in 323ms
+2026-12-27T09:01:55.278Z INFO  [http-8] c.s.web.Access - GET /api/products/1385 completed 200 in 30ms
+2026-12-27T09:01:55.868Z INFO  [http-1] c.s.web.Access - GET /api/products/2619 completed 200 in 65ms
+2026-12-27T09:01:58.376Z DEBUG [http-11] c.s.cache.Cache - hit key=product:5021 ttl=97s
+2026-12-27T09:02:01.474Z INFO  [http-1] c.s.web.Access - GET /api/products/5826 completed 200 in 79ms
+2026-12-27T09:02:01.718Z INFO  [http-5] c.s.web.Access - GET /api/products/3809 completed 200 in 43ms
+2026-12-27T09:02:02.302Z INFO  [http-5] c.s.web.Access - GET /api/products/8245 completed 200 in 65ms
+2026-12-27T09:02:02.554Z INFO  [http-16] c.s.web.Access - GET /api/products/842 completed 200 in 49ms
+2026-12-27T09:02:03.174Z INFO  [http-10] c.s.web.Access - GET /api/products/693 completed 200 in 2ms
+2026-12-27T09:02:05.887Z INFO  [http-12] c.s.web.Access - GET /api/products/760 completed 200 in 28ms
+2026-12-27T09:02:08.630Z INFO  [http-8] c.s.web.Access - GET /api/products/1581 completed 200 in 47ms
+2026-12-27T09:02:10.128Z INFO  [http-15] c.s.web.Access - GET /api/products/1628 completed 200 in 35ms
+2026-12-27T09:02:13.249Z INFO  [http-13] c.s.web.Access - GET /api/products/4347 completed 200 in 2ms
+2026-12-27T09:02:16.246Z INFO  [worker-4] c.s.queue.Consumer - Processed job 4f763f97-2bd1-431e-ac75-2e6074f2bfd3 in 333ms
+2026-12-27T09:02:16.290Z INFO  [http-5] c.s.web.Access - GET /api/products/395 completed 200 in 78ms
+2026-12-27T09:02:18.140Z INFO  [http-10] c.s.order.OrderController - Order 55095 placed total=236.28 EUR
+2026-12-27T09:02:21.534Z INFO  [worker-1] c.s.queue.Consumer - Processed job 5f5f6ab6-1eef-4e49-a8d9-689242be2df6 in 383ms
+2026-12-27T09:02:21.468Z DEBUG [http-15] c.s.cache.Cache - hit key=product:902 ttl=63s
+2026-12-27T09:02:24.696Z INFO  [http-15] c.s.web.Access - GET /api/products/1031 completed 200 in 19ms
+2026-12-27T09:02:24.081Z INFO  [worker-4] c.s.queue.Consumer - Processed job 34322e58-106b-4d34-a285-16bd6f660d02 in 210ms
+2026-12-27T09:02:25.359Z INFO  [http-11] c.s.web.Access - GET /api/products/4039 completed 200 in 25ms
+2026-12-27T09:02:26.286Z INFO  [worker-3] c.s.queue.Consumer - Processed job 8686b508-1931-4772-a364-e86b0577a3c9 in 131ms
+2026-12-27T09:02:29.737Z INFO  [http-8] c.s.web.Access - GET /api/products/455 completed 200 in 33ms
+2026-12-27T09:02:31.444Z INFO  [http-5] c.s.web.Access - GET /api/products/8963 completed 200 in 39ms
+2026-12-27T09:02:31.571Z INFO  [http-8] c.s.web.Access - GET /api/products/4799 completed 200 in 17ms
+2026-12-27T09:02:34.907Z INFO  [http-4] c.s.web.Access - GET /api/products/4804 completed 200 in 4ms
+2026-12-27T09:02:37.949Z INFO  [worker-4] c.s.queue.Consumer - Processed job f5278606-255f-4f49-ae68-398699bdf5b4 in 263ms
+2026-12-27T09:02:40.346Z INFO  [worker-2] c.s.queue.Consumer - Processed job ce230a7d-fb82-41df-af5c-b9504555792e in 8ms
+2026-12-27T09:02:41.079Z INFO  [worker-4] c.s.queue.Consumer - Processed job 5bbe93f0-da68-4a17-afb9-f5e76e7db8ef in 330ms
+2026-12-27T09:02:42.634Z INFO  [http-11] c.s.web.Access - GET /api/products/5911 completed 200 in 34ms
+2026-12-27T09:02:45.508Z DEBUG [http-9] c.s.cache.Cache - hit key=product:9956 ttl=136s
+2026-12-27T09:02:48.403Z INFO  [worker-4] c.s.queue.Consumer - Processed job d4d7462b-3018-405f-a3e0-5a01caff7317 in 248ms
+2026-12-27T09:02:50.491Z DEBUG [http-4] c.s.cache.Cache - hit key=product:6792 ttl=219s
+2026-12-27T09:02:53.205Z INFO  [http-6] c.s.web.Access - GET /api/products/8055 completed 200 in 64ms
+2026-12-27T09:02:55.601Z INFO  [http-2] c.s.web.Access - GET /api/products/1500 completed 200 in 80ms
+2026-12-27T09:02:56.191Z INFO  [http-11] c.s.web.Access - GET /api/products/8282 completed 200 in 52ms
+2026-12-27T09:02:56.011Z INFO  [http-9] c.s.web.Access - GET /api/products/528 completed 200 in 44ms
+2026-12-27T09:02:57.466Z INFO  [worker-2] c.s.queue.Consumer - Processed job 58231321-068e-4a4e-a7e6-d7034275890b in 226ms
+2026-12-27T09:03:00.787Z INFO  [http-1] c.s.web.Access - GET /api/products/8065 completed 200 in 53ms
+2026-12-27T09:03:02.414Z INFO  [http-11] c.s.web.Access - GET /api/products/6673 completed 200 in 42ms
+2026-12-27T09:03:02.857Z ERROR [mail-1] c.s.mail.Mailer - SMTP connection refused by mail.internal:587
+2026-12-27T09:03:04.224Z ERROR [mail-1] c.s.mail.Mailer - SMTP connection refused by mail.internal:587
+2026-12-27T09:03:06.809Z ERROR [mail-1] c.s.mail.Mailer - SMTP connection refused by mail.internal:587
+2026-12-27T09:03:09.524Z INFO  [http-5] c.s.web.Access - GET /api/products/7508 completed 200 in 76ms
+2026-12-27T09:03:11.018Z DEBUG [http-8] c.s.cache.Cache - hit key=product:5233 ttl=267s
+2026-12-27T09:03:14.435Z INFO  [worker-3] c.s.queue.Consumer - Processed job 3ff89df2-b43c-4740-a49b-0f51e2e707e0 in 296ms
+2026-12-27T09:03:15.534Z INFO  [worker-2] c.s.queue.Consumer - Processed job 7269fedf-deb6-4273-a297-4dbd75904aea in 264ms
+2026-12-27T09:03:18.439Z INFO  [http-1] c.s.web.Access - GET /api/products/9068 completed 200 in 76ms
+2026-12-27T09:03:21.693Z INFO  [worker-4] c.s.queue.Consumer - Processed job 9a68d7db-808f-4422-a804-29b53c7fa94e in 136ms
+2026-12-27T09:03:21.616Z INFO  [http-14] c.s.order.OrderController - Order 55129 placed total=250.58 EUR
+2026-12-27T09:03:21.584Z INFO  [http-6] c.s.order.OrderController - Order 55130 placed total=272.47 EUR
+2026-12-27T09:03:21.888Z INFO  [http-12] c.s.order.OrderController - Order 55131 placed total=352.73 EUR
+2026-12-27T09:03:21.478Z DEBUG [http-8] c.s.cache.Cache - hit key=product:3368 ttl=266s
+2026-12-27T09:03:22.564Z INFO  [http-9] c.s.order.OrderController - Order 55133 placed total=135.84 EUR
+2026-12-27T09:03:25.477Z INFO  [http-2] c.s.web.Access - GET /api/products/5767 completed 200 in 72ms
+2026-12-27T09:03:28.766Z INFO  [http-9] c.s.web.Access - GET /api/products/3127 completed 200 in 17ms
+2026-12-27T09:03:31.655Z INFO  [http-15] c.s.web.Access - GET /api/products/6597 completed 200 in 19ms
+2026-12-27T09:03:33.293Z DEBUG [http-12] c.s.cache.Cache - hit key=product:4000 ttl=101s
+2026-12-27T09:03:36.182Z DEBUG [http-3] c.s.cache.Cache - hit key=product:1795 ttl=80s
+2026-12-27T09:03:38.377Z DEBUG [http-13] c.s.cache.Cache - hit key=product:4032 ttl=172s
+2026-12-27T09:03:40.248Z DEBUG [http-6] c.s.cache.Cache - hit key=product:2584 ttl=205s
+2026-12-27T09:03:40.814Z INFO  [http-12] c.s.web.Access - GET /api/products/4322 completed 200 in 24ms
+2026-12-27T09:03:43.900Z INFO  [http-4] c.s.web.Access - GET /api/products/8124 completed 200 in 36ms
+2026-12-27T09:03:46.423Z INFO  [worker-2] c.s.queue.Consumer - Processed job e20bacb0-f2d0-4f12-a4a7-4de789aba712 in 173ms
+2026-12-27T09:03:49.637Z INFO  [http-2] c.s.web.Access - GET /api/products/2905 completed 200 in 50ms
+2026-12-27T09:03:51.186Z INFO  [http-14] c.s.web.Access - GET /api/products/4701 completed 200 in 16ms
+2026-12-27T09:03:53.694Z INFO  [http-6] c.s.web.Access - GET /api/products/1544 completed 200 in 64ms
+2026-12-27T09:03:53.143Z INFO  [worker-4] c.s.queue.Consumer - Processed job 59d9b901-c63d-442e-a8d4-84f35ee1093c in 250ms
+2026-12-27T09:03:55.245Z INFO  [http-11] c.s.web.Access - GET /api/products/8531 completed 200 in 39ms
+2026-12-27T09:03:57.478Z DEBUG [http-1] c.s.cache.Cache - hit key=product:5993 ttl=31s
+2026-12-27T09:03:57.984Z DEBUG [http-10] c.s.cache.Cache - hit key=product:8918 ttl=26s
+2026-12-27T09:03:57.446Z INFO  [http-14] c.s.order.OrderController - Order 55151 placed total=54.93 EUR
+2026-12-27T09:03:59.670Z INFO  [worker-2] c.s.queue.Consumer - Processed job ffd7175f-accc-4e0e-a584-2e21f91d5a6f in 269ms
+2026-12-27T09:03:59.727Z INFO  [http-13] c.s.order.OrderController - Order 55153 placed total=338.33 EUR
+2026-12-27T09:04:02.186Z INFO  [http-6] c.s.web.Access - GET /api/products/7537 completed 200 in 28ms
+2026-12-27T09:04:03.273Z INFO  [worker-4] c.s.queue.Consumer - Processed job 55a1168d-e43e-4929-a213-595152b31cd3 in 356ms
+2026-12-27T09:04:04.083Z INFO  [http-13] c.s.web.Access - GET /api/products/3390 completed 200 in 51ms
+2026-12-27T09:04:07.852Z INFO  [http-6] c.s.web.Access - GET /api/products/5245 completed 200 in 6ms
+2026-12-27T09:04:08.751Z DEBUG [http-8] c.s.cache.Cache - hit key=product:7180 ttl=138s
+2026-12-27T09:04:09.468Z INFO  [http-3] c.s.web.Access - GET /api/products/4223 completed 200 in 17ms
+2026-12-27T09:04:09.757Z INFO  [http-15] c.s.order.OrderController - Order 55160 placed total=262.69 EUR
+2026-12-27T09:04:09.421Z INFO  [worker-4] c.s.queue.Consumer - Processed job 5ae48efb-09e7-45e6-a8b9-2a1428e09f60 in 188ms
+2026-12-27T09:04:12.051Z DEBUG [http-7] c.s.cache.Cache - hit key=product:469 ttl=277s
+2026-12-27T09:04:12.574Z INFO  [worker-4] c.s.queue.Consumer - Processed job 29474f8b-f86d-48b6-ac9a-b08b4453cfab in 169ms
+2026-12-27T09:04:12.113Z INFO  [http-13] c.s.web.Access - GET /api/products/5296 completed 200 in 40ms
+2026-12-27T09:04:12.314Z DEBUG [http-13] c.s.cache.Cache - hit key=product:9147 ttl=109s
+2026-12-27T09:04:15.305Z INFO  [http-16] c.s.web.Access - GET /api/products/938 completed 200 in 84ms
+2026-12-27T09:04:17.973Z INFO  [http-11] c.s.web.Access - GET /api/products/1564 completed 200 in 88ms
+2026-12-27T09:04:17.753Z INFO  [http-3] c.s.web.Access - GET /api/products/7623 completed 200 in 23ms
+2026-12-27T09:04:19.298Z INFO  [http-4] c.s.web.Access - GET /api/products/8308 completed 200 in 11ms
+2026-12-27T09:04:20.579Z INFO  [worker-2] c.s.queue.Consumer - Processed job 42cdc91c-3323-4fd7-a76c-4b4b0f22db1e in 105ms
+2026-12-27T09:04:23.147Z INFO  [worker-1] c.s.queue.Consumer - Processed job b2a4c6f9-c1fe-445c-a913-d7d2e55f5847 in 5ms
+2026-12-27T09:04:24.612Z INFO  [http-1] c.s.web.Access - GET /api/products/8885 completed 200 in 90ms
+2026-12-27T09:04:25.825Z INFO  [http-7] c.s.web.Access - GET /api/products/5079 completed 200 in 89ms
+2026-12-27T09:04:27.965Z INFO  [worker-2] c.s.queue.Consumer - Processed job c7f2819e-2484-4e0d-acdb-5927f00efa7e in 107ms
+2026-12-27T09:04:30.361Z INFO  [worker-3] c.s.queue.Consumer - Processed job 3b44b5dd-3908-4ff1-a3bf-0feb976197bf in 6ms
+2026-12-27T09:04:32.181Z INFO  [http-13] c.s.web.Access - GET /api/products/8160 completed 200 in 89ms
+2026-12-27T09:04:35.114Z DEBUG [http-13] c.s.cache.Cache - hit key=product:5385 ttl=48s
+2026-12-27T09:04:38.848Z INFO  [http-6] c.s.order.OrderController - Order 55178 placed total=263.90 EUR
+2026-12-27T09:04:40.266Z DEBUG [http-16] c.s.cache.Cache - hit key=product:1170 ttl=109s
+2026-12-27T09:04:40.386Z INFO  [http-8] c.s.web.Access - GET /api/products/9735 completed 200 in 64ms
+2026-12-27T09:04:41.600Z INFO  [http-3] c.s.web.Access - GET /api/products/1089 completed 200 in 9ms
+2026-12-27T09:04:43.629Z INFO  [http-1] c.s.web.Access - GET /api/products/7972 completed 200 in 39ms
+2026-12-27T09:04:45.927Z INFO  [http-5] c.s.web.Access - GET /api/products/2849 completed 200 in 68ms
+2026-12-27T09:04:45.757Z INFO  [http-9] c.s.web.Access - GET /api/products/8483 completed 200 in 37ms
+2026-12-27T09:04:47.975Z INFO  [http-6] c.s.web.Access - GET /api/products/4683 completed 200 in 35ms
+2026-12-27T09:04:49.152Z DEBUG [http-2] c.s.cache.Cache - hit key=product:1421 ttl=198s
+2026-12-27T09:04:52.126Z INFO  [http-2] c.s.web.Access - GET /api/products/4479 completed 200 in 48ms
+2026-12-27T09:04:52.676Z INFO  [worker-1] c.s.queue.Consumer - Processed job 0a4f1246-e179-4162-aa22-1a5da52024b6 in 390ms
+2026-12-27T09:04:53.234Z INFO  [http-15] c.s.web.Access - GET /api/products/3470 completed 200 in 12ms
+2026-12-27T09:04:54.715Z INFO  [http-12] c.s.web.Access - GET /api/products/128 completed 200 in 55ms
+2026-12-27T09:04:55.274Z INFO  [http-8] c.s.web.Access - GET /api/products/8523 completed 200 in 62ms
+2026-12-27T09:04:55.790Z INFO  [http-4] c.s.web.Access - GET /api/products/6611 completed 200 in 18ms
+2026-12-27T09:04:55.540Z INFO  [worker-1] c.s.queue.Consumer - Processed job 19eecab6-7b16-406b-adfe-7f68de82e683 in 153ms
+2026-12-27T09:04:55.028Z DEBUG [http-7] c.s.cache.Cache - hit key=product:5635 ttl=296s
+2026-12-27T09:04:58.223Z INFO  [http-8] c.s.web.Access - GET /api/products/4320 completed 200 in 88ms
+2026-12-27T09:04:59.702Z INFO  [http-1] c.s.web.Access - GET /api/products/2177 completed 200 in 6ms
+2026-12-27T09:05:00.320Z INFO  [http-13] c.s.web.Access - GET /api/products/2917 completed 200 in 11ms
+2026-12-27T09:05:00.027Z INFO  [http-11] c.s.web.Access - GET /api/products/3004 completed 200 in 56ms
+2026-12-27T09:05:02.329Z INFO  [http-12] c.s.web.Access - GET /api/products/2095 completed 200 in 3ms
+2026-12-27T09:05:03.326Z DEBUG [http-2] c.s.cache.Cache - hit key=product:2866 ttl=172s
+2026-12-27T09:05:03.450Z INFO  [http-11] c.s.web.Access - GET /api/products/3613 completed 200 in 33ms
+2026-12-27T09:05:03.731Z INFO  [http-11] c.s.web.Access - GET /api/products/5819 completed 200 in 10ms
+2026-12-27T09:05:04.049Z INFO  [worker-4] c.s.queue.Consumer - Processed job 3f857102-1690-49af-af20-c75ba1c0df41 in 139ms
+2026-12-27T09:05:06.416Z INFO  [http-14] c.s.web.Access - GET /api/products/9474 completed 200 in 81ms
+2026-12-27T09:05:07.386Z INFO  [worker-3] c.s.queue.Consumer - Processed job de8285b6-4fbf-4eca-abb7-249640298ae2 in 66ms
+2026-12-27T09:05:10.474Z DEBUG [http-11] c.s.cache.Cache - hit key=product:1513 ttl=255s
+2026-12-27T09:05:11.417Z INFO  [http-2] c.s.web.Access - GET /api/products/4788 completed 200 in 84ms
+2026-12-27T09:05:14.587Z INFO  [http-7] c.s.order.OrderController - Order 55208 placed total=441.51 EUR
+2026-12-27T09:05:17.741Z INFO  [http-14] c.s.web.Access - GET /api/products/1003 completed 200 in 64ms
+2026-12-27T09:05:17.381Z INFO  [http-4] c.s.web.Access - GET /api/products/3989 completed 200 in 12ms
+2026-12-27T09:05:17.210Z INFO  [worker-3] c.s.queue.Consumer - Processed job b24d5e12-af57-4d81-a7ea-a2d9381a7b37 in 167ms
+2026-12-27T09:05:18.390Z INFO  [worker-4] c.s.queue.Consumer - Processed job 1c867332-e98c-42cb-aa2a-27b802635b5e in 338ms
+2026-12-27T09:05:19.150Z DEBUG [http-10] c.s.cache.Cache - hit key=product:3891 ttl=188s
+2026-12-27T09:05:19.717Z INFO  [http-12] c.s.web.Access - GET /api/products/554 completed 200 in 68ms
+2026-12-27T09:05:22.571Z INFO  [http-4] c.s.web.Access - GET /api/products/7927 completed 200 in 70ms
+2026-12-27T09:05:24.258Z DEBUG [http-9] c.s.cache.Cache - hit key=product:4772 ttl=117s
+2026-12-27T09:05:26.504Z INFO  [http-4] c.s.web.Access - GET /api/products/8308 completed 200 in 65ms
+2026-12-27T09:05:27.211Z DEBUG [http-2] c.s.cache.Cache - hit key=product:288 ttl=267s
+2026-12-27T09:05:27.467Z INFO  [http-4] c.s.web.Access - GET /api/products/703 completed 200 in 46ms
+2026-12-27T09:05:30.223Z INFO  [http-3] c.s.web.Access - GET /api/products/502 completed 200 in 17ms
+2026-12-27T09:05:30.656Z INFO  [http-5] c.s.web.Access - GET /api/products/9048 completed 200 in 27ms
+2026-12-27T09:05:30.015Z INFO  [http-5] c.s.web.Access - GET /api/products/7399 completed 200 in 85ms
+2026-12-27T09:05:33.864Z INFO  [worker-3] c.s.queue.Consumer - Processed job 2a11de10-7e9f-4fd7-a0e2-d2303a966413 in 151ms
+2026-12-27T09:05:36.811Z INFO  [worker-4] c.s.queue.Consumer - Processed job 2f2a5076-5b54-4b5f-a6f0-3dd2ed73a110 in 153ms
+2026-12-27T09:05:36.408Z DEBUG [http-14] c.s.cache.Cache - hit key=product:1069 ttl=286s
+2026-12-27T09:05:39.830Z INFO  [worker-3] c.s.queue.Consumer - Processed job 1e527050-b0fc-43c3-a77b-dd23fde8eacf in 35ms
+2026-12-27T09:05:42.448Z INFO  [http-5] c.s.web.Access - GET /api/products/247 completed 200 in 36ms
+2026-12-27T09:05:43.618Z DEBUG [http-16] c.s.cache.Cache - hit key=product:7450 ttl=189s
+2026-12-27T09:05:44.513Z DEBUG [http-6] c.s.cache.Cache - hit key=product:9312 ttl=107s
+2026-12-27T09:05:47.696Z INFO  [worker-2] c.s.queue.Consumer - Processed job b08f8e97-594e-4be2-afc0-efca25a5dfd8 in 308ms
+2026-12-27T09:05:47.208Z INFO  [http-16] c.s.web.Access - GET /api/products/8820 completed 200 in 34ms
+2026-12-27T09:05:48.753Z INFO  [worker-3] c.s.queue.Consumer - Processed job 43e6cd08-009e-4fa4-aee0-b87a2d0c952e in 172ms
+2026-12-27T09:05:50.195Z INFO  [worker-3] c.s.queue.Consumer - Processed job db5fb8dd-c98f-4ec2-a338-d359848eb15c in 208ms
+2026-12-27T09:05:53.211Z INFO  [http-1] c.s.web.Access - GET /api/products/700 completed 200 in 10ms
+2026-12-27T09:05:54.692Z INFO  [http-15] c.s.web.Access - GET /api/products/5679 completed 200 in 39ms
+2026-12-27T09:05:55.622Z INFO  [http-9] c.s.web.Access - GET /api/products/8793 completed 200 in 67ms
+2026-12-27T09:05:56.484Z INFO  [http-13] c.s.order.OrderController - Order 55237 placed total=366.83 EUR
+2026-12-27T09:05:59.654Z INFO  [http-9] c.s.web.Access - GET /api/products/1848 completed 200 in 64ms
+2026-12-27T09:05:59.463Z INFO  [http-2] c.s.web.Access - GET /api/products/1348 completed 200 in 32ms
+2026-12-27T09:06:01.503Z INFO  [worker-4] c.s.queue.Consumer - Processed job 64b8b5ae-4e81-4793-a217-a7e07fcb71b8 in 96ms
+2026-12-27T09:06:03.864Z INFO  [worker-4] c.s.queue.Consumer - Processed job 690ff15b-343e-4363-ac9d-d569142d64f3 in 239ms
+2026-12-27T09:06:03.383Z INFO  [http-15] c.s.web.Access - GET /api/products/8102 completed 200 in 40ms
+2026-12-27T09:06:06.527Z INFO  [http-13] c.s.web.Access - GET /api/products/3278 completed 200 in 6ms
+2026-12-27T09:06:09.778Z INFO  [http-5] c.s.web.Access - GET /api/products/6771 completed 200 in 18ms
+2026-12-27T09:06:09.921Z DEBUG [http-15] c.s.cache.Cache - hit key=product:213 ttl=121s
+2026-12-27T09:06:10.039Z INFO  [worker-3] c.s.queue.Consumer - Processed job f9cd3d68-a6e7-4ad8-a38a-9c01fe4cf49b in 13ms
+2026-12-27T09:06:10.246Z INFO  [http-12] c.s.web.Access - GET /api/products/1134 completed 200 in 47ms
+2026-12-27T09:06:12.089Z INFO  [http-8] c.s.web.Access - GET /api/products/9358 completed 200 in 70ms
+2026-12-27T09:06:14.568Z INFO  [http-16] c.s.web.Access - GET /api/products/9411 completed 200 in 88ms
+2026-12-27T09:06:15.576Z INFO  [worker-3] c.s.queue.Consumer - Processed job 0a898540-2406-49d8-afea-93925d0d93af in 114ms
+2026-12-27T09:06:17.908Z DEBUG [http-11] c.s.cache.Cache - hit key=product:7120 ttl=285s
+2026-12-27T09:06:17.705Z INFO  [http-12] c.s.order.OrderController - Order 55252 placed total=254.68 EUR
+2026-12-27T09:06:17.897Z INFO  [http-15] c.s.web.Access - GET /api/products/4318 completed 200 in 11ms
+2026-12-27T09:06:19.691Z DEBUG [http-1] c.s.cache.Cache - hit key=product:6300 ttl=49s
+2026-12-27T09:06:21.875Z DEBUG [http-9] c.s.cache.Cache - hit key=product:9006 ttl=150s
+2026-12-27T09:06:23.311Z INFO  [http-16] c.s.web.Access - GET /api/products/8715 completed 200 in 7ms
+2026-12-27T09:06:24.831Z INFO  [http-6] c.s.web.Access - GET /api/products/3847 completed 200 in 35ms
+2026-12-27T09:06:26.520Z INFO  [worker-1] c.s.queue.Consumer - Processed job 8a728272-fd3c-4d28-a0c0-53a43c46d066 in 171ms
+2026-12-27T09:06:29.976Z INFO  [http-13] c.s.web.Access - GET /api/products/170 completed 200 in 74ms
+2026-12-27T09:06:29.002Z INFO  [http-9] c.s.web.Access - GET /api/products/3243 completed 200 in 85ms
+2026-12-27T09:06:29.572Z INFO  [http-4] c.s.web.Access - GET /api/products/4025 completed 200 in 89ms
+2026-12-27T09:06:29.876Z DEBUG [http-11] c.s.cache.Cache - hit key=product:6701 ttl=79s
+2026-12-27T09:06:31.808Z INFO  [worker-2] c.s.queue.Consumer - Processed job baf5e1e3-53a1-4844-aa5f-fe6644cc9d9d in 200ms
+2026-12-27T09:06:33.904Z INFO  [http-2] c.s.web.Access - GET /api/products/9863 completed 200 in 29ms
+2026-12-27T09:06:36.833Z INFO  [http-14] c.s.web.Access - GET /api/products/6217 completed 200 in 9ms
+2026-12-27T09:06:36.097Z INFO  [worker-1] c.s.queue.Consumer - Processed job ba74bb04-38ec-4a8d-a86d-8e9bd7c5f29f in 213ms
+2026-12-27T09:06:36.886Z INFO  [http-14] c.s.web.Access - GET /api/products/6687 completed 200 in 66ms
+2026-12-27T09:06:37.032Z INFO  [worker-3] c.s.queue.Consumer - Processed job fa30d5e3-0abb-494d-a034-e55440c723fe in 130ms
+2026-12-27T09:06:39.024Z INFO  [http-12] c.s.web.Access - GET /api/products/7354 completed 200 in 38ms
+2026-12-27T09:06:42.046Z INFO  [http-6] c.s.web.Access - GET /api/products/5983 completed 200 in 50ms
+2026-12-27T09:06:43.813Z DEBUG [http-11] c.s.cache.Cache - hit key=product:6032 ttl=10s
+2026-12-27T09:06:44.842Z INFO  [http-13] c.s.web.Access - GET /api/products/2743 completed 200 in 47ms
+2026-12-27T09:06:44.122Z INFO  [http-9] c.s.web.Access - GET /api/products/2962 completed 200 in 65ms
+2026-12-27T09:06:47.048Z INFO  [http-10] c.s.web.Access - GET /api/products/5069 completed 200 in 4ms
+2026-12-27T09:06:49.169Z INFO  [http-8] c.s.web.Access - GET /api/products/3462 completed 200 in 49ms
+2026-12-27T09:06:51.902Z INFO  [http-1] c.s.web.Access - GET /api/products/3500 completed 200 in 70ms
+2026-12-27T09:06:52.714Z DEBUG [http-10] c.s.cache.Cache - hit key=product:7578 ttl=60s
+2026-12-27T09:06:53.614Z DEBUG [http-9] c.s.cache.Cache - hit key=product:5945 ttl=97s
+2026-12-27T09:06:54.741Z INFO  [http-11] c.s.web.Access - GET /api/products/8607 completed 200 in 86ms
+2026-12-27T09:06:54.576Z INFO  [worker-4] c.s.queue.Consumer - Processed job eab56c32-2aa9-4ac2-a1c8-bda2441b7deb in 178ms
+2026-12-27T09:06:57.181Z INFO  [http-8] c.s.web.Access - GET /api/products/4017 completed 200 in 82ms
+2026-12-27T09:06:58.048Z INFO  [worker-1] c.s.queue.Consumer - Processed job b2e05141-dc5c-4947-ab68-711224435994 in 101ms
+2026-12-27T09:07:01.261Z DEBUG [http-16] c.s.cache.Cache - hit key=product:1183 ttl=80s
+2026-12-27T09:07:02.513Z INFO  [http-2] c.s.order.OrderController - Order 55284 placed total=382.72 EUR
+2026-12-27T09:07:05.522Z INFO  [http-9] c.s.web.Access - GET /api/products/8226 completed 200 in 65ms
+2026-12-27T09:07:06.911Z INFO  [http-13] c.s.order.OrderController - Order 55286 placed total=330.93 EUR
+2026-12-27T09:07:07.170Z INFO  [http-7] c.s.web.Access - GET /api/products/5682 completed 200 in 13ms
+2026-12-27T09:07:10.021Z INFO  [worker-3] c.s.queue.Consumer - Processed job 478628ac-abf6-46b5-a47f-4d3c5b6ef18d in 59ms
+2026-12-27T09:07:13.736Z INFO  [http-5] c.s.order.OrderController - Order 55289 placed total=17.32 EUR
+2026-12-27T09:07:13.304Z INFO  [http-10] c.s.web.Access - GET /api/products/9701 completed 200 in 42ms
+2026-12-27T09:07:15.560Z DEBUG [http-5] c.s.cache.Cache - hit key=product:2514 ttl=205s
+2026-12-27T09:07:17.681Z INFO  [http-6] c.s.web.Access - GET /api/products/1608 completed 200 in 49ms
+2026-12-27T09:07:17.877Z DEBUG [http-14] c.s.cache.Cache - hit key=product:8793 ttl=102s
+2026-12-27T09:07:17.364Z DEBUG [http-4] c.s.cache.Cache - hit key=product:3584 ttl=16s
+2026-12-27T09:07:18.881Z INFO  [http-2] c.s.web.Access - GET /api/products/3090 completed 200 in 74ms
+2026-12-27T09:07:19.773Z INFO  [http-3] c.s.web.Access - GET /api/products/462 completed 200 in 89ms
+2026-12-27T09:07:22.061Z INFO  [http-3] c.s.web.Access - GET /api/products/6299 completed 200 in 69ms
+2026-12-27T09:07:24.694Z INFO  [http-7] c.s.web.Access - GET /api/products/1755 completed 200 in 12ms
+2026-12-27T09:07:24.332Z INFO  [http-10] c.s.order.OrderController - Order 55299 placed total=112.36 EUR
+2026-12-27T09:07:27.046Z INFO  [http-13] c.s.web.Access - GET /api/products/753 completed 200 in 28ms
+2026-12-27T09:07:29.360Z INFO  [worker-1] c.s.queue.Consumer - Processed job 3f2e5be4-e5b8-4e08-afe1-c74195085bdc in 88ms
+2026-12-27T09:07:31.444Z INFO  [worker-2] c.s.queue.Consumer - Processed job 3d50f652-0288-4265-a871-788143cdd066 in 61ms
+2026-12-27T09:07:33.094Z INFO  [http-11] c.s.web.Access - GET /api/products/9008 completed 200 in 23ms
+2026-12-27T09:07:36.545Z INFO  [http-2] c.s.web.Access - GET /api/products/8292 completed 200 in 74ms
+2026-12-27T09:07:36.327Z DEBUG [http-8] c.s.cache.Cache - hit key=product:5283 ttl=49s
+2026-12-27T09:07:39.266Z INFO  [http-11] c.s.web.Access - GET /api/products/2344 completed 200 in 40ms
+2026-12-27T09:07:42.449Z INFO  [http-11] c.s.web.Access - GET /api/products/7210 completed 200 in 90ms
+2026-12-27T09:07:45.438Z DEBUG [http-8] c.s.cache.Cache - hit key=product:629 ttl=119s
+2026-12-27T09:07:47.277Z INFO  [worker-3] c.s.queue.Consumer - Processed job 2720059a-f576-45c8-ae09-0d60390ab14a in 236ms
+2026-12-27T09:07:48.849Z INFO  [http-6] c.s.web.Access - GET /api/products/5898 completed 200 in 3ms
+2026-12-27T09:07:51.065Z INFO  [http-2] c.s.web.Access - GET /api/products/9747 completed 200 in 44ms
+2026-12-27T09:07:52.244Z INFO  [worker-2] c.s.queue.Consumer - Processed job 052b8b28-6453-4e02-aa1a-7ee2307b4ac4 in 262ms
+2026-12-27T09:07:53.064Z INFO  [worker-3] c.s.queue.Consumer - Processed job b65fd8e5-6d15-472f-a87f-b7816bad75a0 in 209ms
+2026-12-27T09:07:55.295Z INFO  [worker-4] c.s.queue.Consumer - Processed job cc525ae7-105b-4bd3-a566-c0f00ef5484e in 245ms
+2026-12-27T09:07:56.566Z INFO  [http-6] c.s.web.Access - GET /api/products/7862 completed 200 in 37ms
+2026-12-27T09:07:56.743Z INFO  [worker-3] c.s.queue.Consumer - Processed job 83522e4e-34d0-4c91-a89c-fae392958f6d in 60ms
+2026-12-27T09:07:59.903Z INFO  [http-2] c.s.web.Access - GET /api/products/8866 completed 200 in 9ms
+2026-12-27T09:08:02.363Z INFO  [http-7] c.s.order.OrderController - Order 55318 placed total=378.88 EUR
+2026-12-27T09:08:05.296Z INFO  [worker-3] c.s.queue.Consumer - Processed job fd89e17f-42f7-484b-a090-c233fb3e9934 in 199ms
+2026-12-27T09:08:06.826Z INFO  [http-4] c.s.web.Access - GET /api/products/1479 completed 200 in 25ms
+2026-12-27T09:08:08.714Z INFO  [http-3] c.s.web.Access - GET /api/products/7267 completed 200 in 15ms
+2026-12-27T09:08:11.968Z INFO  [http-12] c.s.web.Access - GET /api/products/2604 completed 200 in 70ms
+2026-12-27T09:08:14.923Z INFO  [http-13] c.s.web.Access - GET /api/products/1318 completed 200 in 49ms
+2026-12-27T09:08:17.243Z DEBUG [http-4] c.s.cache.Cache - hit key=product:8539 ttl=244s
+2026-12-27T09:08:17.489Z DEBUG [http-13] c.s.cache.Cache - hit key=product:5609 ttl=116s
+2026-12-27T09:08:17.247Z INFO  [http-7] c.s.web.Access - GET /api/products/5160 completed 200 in 29ms
+2026-12-27T09:08:19.278Z INFO  [worker-3] c.s.queue.Consumer - Processed job 991b09f9-d90c-4120-a22b-25da4e74b7b9 in 313ms
+2026-12-27T09:08:22.964Z INFO  [http-14] c.s.order.OrderController - Order 55328 placed total=144.93 EUR
+2026-12-27T09:08:23.758Z INFO  [http-10] c.s.web.Access - GET /api/products/9101 completed 200 in 32ms
+2026-12-27T09:08:25.206Z INFO  [http-14] c.s.web.Access - GET /api/products/996 completed 200 in 13ms
+2026-12-27T09:08:26.045Z INFO  [worker-2] c.s.queue.Consumer - Processed job 076f1483-5038-44a4-a07b-a25d32ea6bfd in 365ms
+2026-12-27T09:08:27.330Z INFO  [http-15] c.s.web.Access - GET /api/products/5008 completed 200 in 49ms
+2026-12-27T09:08:30.491Z INFO  [worker-1] c.s.queue.Consumer - Processed job 5c900f76-ba4c-4c2a-a86c-c0bdd96dd22f in 271ms
+2026-12-27T09:08:32.561Z INFO  [worker-1] c.s.queue.Consumer - Processed job cde0e518-960d-4ac7-a41f-82e2dafe40a6 in 239ms
+2026-12-27T09:08:33.318Z DEBUG [http-12] c.s.cache.Cache - hit key=product:259 ttl=264s
+2026-12-27T09:08:34.048Z INFO  [http-4] c.s.web.Access - GET /api/products/1381 completed 200 in 23ms
+2026-12-27T09:08:36.928Z INFO  [http-16] c.s.web.Access - GET /api/products/6949 completed 200 in 32ms
+2026-12-27T09:08:39.894Z INFO  [http-13] c.s.web.Access - GET /api/products/5893 completed 200 in 64ms
+2026-12-27T09:08:42.428Z INFO  [http-5] c.s.web.Access - GET /api/products/8631 completed 200 in 75ms
+2026-12-27T09:08:42.309Z INFO  [http-10] c.s.web.Access - GET /api/products/1881 completed 200 in 40ms
+2026-12-27T09:08:43.246Z INFO  [http-16] c.s.web.Access - GET /api/products/9512 completed 200 in 3ms
+2026-12-27T09:08:46.253Z DEBUG [http-6] c.s.cache.Cache - hit key=product:48 ttl=49s
+2026-12-27T09:08:49.062Z INFO  [http-16] c.s.web.Access - GET /api/products/6225 completed 200 in 40ms
+2026-12-27T09:08:52.087Z DEBUG [http-13] c.s.cache.Cache - hit key=product:5425 ttl=247s
+2026-12-27T09:08:53.716Z INFO  [http-5] c.s.web.Access - GET /api/products/9915 completed 200 in 83ms
+2026-12-27T09:08:56.124Z INFO  [http-5] c.s.web.Access - GET /api/products/9178 completed 200 in 9ms
+2026-12-27T09:08:57.660Z INFO  [http-7] c.s.order.OrderController - Order 55347 placed total=400.31 EUR
+2026-12-27T09:08:59.053Z DEBUG [http-6] c.s.cache.Cache - hit key=product:8524 ttl=207s
+2026-12-27T09:09:01.999Z INFO  [worker-4] c.s.queue.Consumer - Processed job 7e88336a-0167-4c08-a289-630618ea7669 in 39ms
+2026-12-27T09:09:03.073Z INFO  [http-16] c.s.web.Access - GET /api/products/4640 completed 200 in 64ms
+2026-12-27T09:09:05.172Z INFO  [http-8] c.s.web.Access - GET /api/products/8172 completed 200 in 24ms
+2026-12-27T09:09:05.098Z INFO  [http-10] c.s.web.Access - GET /api/products/9484 completed 200 in 50ms
+2026-12-27T09:09:07.425Z INFO  [worker-3] c.s.queue.Consumer - Processed job 662111fd-fed4-4e71-a36c-9e800768b993 in 349ms
+2026-12-27T09:09:07.814Z INFO  [http-12] c.s.web.Access - GET /api/products/2743 completed 200 in 51ms
+2026-12-27T09:09:09.161Z INFO  [http-9] c.s.web.Access - GET /api/products/453 completed 200 in 8ms
+2026-12-27T09:09:10.832Z INFO  [http-3] c.s.web.Access - GET /api/products/1521 completed 200 in 23ms
+2026-12-27T09:09:11.491Z DEBUG [http-3] c.s.cache.Cache - hit key=product:6546 ttl=189s
+2026-12-27T09:09:14.355Z INFO  [http-14] c.s.web.Access - GET /api/products/3934 completed 200 in 56ms
+2026-12-27T09:09:15.626Z INFO  [http-5] c.s.web.Access - GET /api/products/3645 completed 200 in 74ms
+2026-12-27T09:09:17.426Z DEBUG [http-1] c.s.cache.Cache - hit key=product:8812 ttl=243s
+2026-12-27T09:09:18.879Z INFO  [http-14] c.s.web.Access - GET /api/products/9167 completed 200 in 83ms
+2026-12-27T09:09:18.053Z INFO  [http-2] c.s.web.Access - GET /api/products/8298 completed 200 in 88ms
+2026-12-27T09:09:21.802Z INFO  [http-11] c.s.order.OrderController - Order 55363 placed total=147.85 EUR
+2026-12-27T09:09:23.689Z INFO  [http-7] c.s.web.Access - GET /api/products/9232 completed 200 in 31ms
+2026-12-27T09:09:23.664Z DEBUG [http-10] c.s.cache.Cache - hit key=product:7652 ttl=96s
+2026-12-27T09:09:23.159Z INFO  [worker-2] c.s.queue.Consumer - Processed job 402d21f7-e9fe-4c31-a633-f46f05ea8c5c in 386ms
+2026-12-27T09:09:25.373Z INFO  [worker-4] c.s.queue.Consumer - Processed job edf3b03c-f82c-4b5e-acc4-8fca722bf909 in 81ms
+2026-12-27T09:09:28.650Z INFO  [http-15] c.s.web.Access - GET /api/products/7841 completed 200 in 66ms
+2026-12-27T09:09:29.580Z DEBUG [http-2] c.s.cache.Cache - hit key=product:3085 ttl=239s
+2026-12-27T09:09:31.024Z INFO  [worker-1] c.s.queue.Consumer - Processed job 6eb91c46-b846-47bd-a0a9-e383d82786b2 in 210ms
+2026-12-27T09:09:32.078Z INFO  [http-12] c.s.web.Access - GET /api/products/5080 completed 200 in 17ms
+2026-12-27T09:09:35.414Z INFO  [http-3] c.s.order.OrderController - Order 55372 placed total=423.58 EUR
+2026-12-27T09:09:35.555Z INFO  [http-3] c.s.web.Access - GET /api/products/2622 completed 200 in 63ms
+2026-12-27T09:09:37.881Z INFO  [http-9] c.s.order.OrderController - Order 55374 placed total=73.79 EUR
+2026-12-27T09:09:39.016Z INFO  [worker-2] c.s.queue.Consumer - Processed job 32de378f-67da-48e1-a8a6-1b98a54dc601 in 101ms
+2026-12-27T09:09:42.703Z INFO  [http-5] c.s.web.Access - GET /api/products/8917 completed 200 in 9ms
+2026-12-27T09:09:44.722Z INFO  [http-7] c.s.web.Access - GET /api/products/7645 completed 200 in 31ms
+2026-12-27T09:09:44.607Z INFO  [http-2] c.s.order.OrderController - Order 55378 placed total=92.80 EUR
+2026-12-27T09:09:46.685Z INFO  [http-7] c.s.web.Access - GET /api/products/4300 completed 200 in 76ms
+2026-12-27T09:09:49.886Z INFO  [worker-3] c.s.queue.Consumer - Processed job 74adea97-1693-4850-a106-ef2158072c06 in 373ms
+2026-12-27T09:09:52.959Z DEBUG [http-3] c.s.cache.Cache - hit key=product:8858 ttl=280s
+2026-12-27T09:09:54.528Z INFO  [http-1] c.s.web.Access - GET /api/products/5585 completed 200 in 40ms
+2026-12-27T09:09:57.655Z INFO  [worker-1] c.s.queue.Consumer - Processed job 014de876-42e7-4c9b-a9cc-e2e21f7271ba in 136ms
+2026-12-27T09:09:59.753Z DEBUG [http-8] c.s.cache.Cache - hit key=product:1552 ttl=277s
+2026-12-27T09:10:01.476Z INFO  [http-14] c.s.web.Access - GET /api/products/9479 completed 200 in 15ms
+2026-12-27T09:10:03.924Z INFO  [http-16] c.s.order.OrderController - Order 55386 placed total=246.55 EUR
+2026-12-27T09:10:04.384Z INFO  [http-5] c.s.web.Access - GET /api/products/1862 completed 200 in 21ms
+2026-12-27T09:10:06.431Z INFO  [http-14] c.s.web.Access - GET /api/products/8599 completed 200 in 38ms
+2026-12-27T09:10:09.510Z INFO  [http-12] c.s.web.Access - GET /api/products/2694 completed 200 in 31ms
+2026-12-27T09:10:12.900Z INFO  [worker-2] c.s.queue.Consumer - Processed job f03098ba-4345-4e0a-a8cf-0201f766c77d in 280ms
+2026-12-27T09:10:12.257Z INFO  [http-9] c.s.web.Access - GET /api/products/1666 completed 200 in 47ms
+2026-12-27T09:10:15.217Z INFO  [http-12] c.s.order.OrderController - Order 55392 placed total=400.58 EUR
+2026-12-27T09:10:17.311Z INFO  [http-6] c.s.web.Access - GET /api/products/6504 completed 200 in 65ms
+2026-12-27T09:10:18.010Z DEBUG [http-10] c.s.cache.Cache - hit key=product:1467 ttl=14s
+2026-12-27T09:10:19.646Z INFO  [http-11] c.s.order.OrderController - Order 55395 placed total=472.94 EUR
+2026-12-27T09:10:21.457Z DEBUG [http-6] c.s.cache.Cache - hit key=product:694 ttl=144s
+2026-12-27T09:10:22.207Z INFO  [http-3] c.s.web.Access - GET /api/products/9208 completed 200 in 11ms
+2026-12-27T09:10:25.566Z INFO  [worker-3] c.s.queue.Consumer - Processed job 5d848bbf-4878-4ffa-ab3d-91c805bb90ac in 107ms
+2026-12-27T09:10:27.010Z INFO  [http-9] c.s.web.Access - GET /api/products/1959 completed 200 in 87ms
+2026-12-27T09:10:28.548Z INFO  [worker-1] c.s.queue.Consumer - Processed job 241aa1f0-2b54-46ce-ad75-19ec8748a54b in 201ms
+2026-12-27T09:10:28.642Z INFO  [http-7] c.s.web.Access - GET /api/products/7294 completed 200 in 66ms
+2026-12-27T09:10:30.374Z DEBUG [http-7] c.s.cache.Cache - hit key=product:3177 ttl=191s
+2026-12-27T09:10:33.296Z INFO  [worker-1] c.s.queue.Consumer - Processed job 48edd828-5369-4a9b-a4b4-1e770814c0da in 70ms
+2026-12-27T09:10:35.859Z INFO  [http-6] c.s.web.Access - GET /api/products/8858 completed 200 in 27ms
+2026-12-27T09:10:36.861Z INFO  [http-5] c.s.web.Access - GET /api/products/705 completed 200 in 87ms
+2026-12-27T09:10:36.159Z INFO  [worker-4] c.s.queue.Consumer - Processed job 0196196a-4046-4644-a03a-95c651468941 in 186ms
+2026-12-27T09:10:38.893Z INFO  [worker-4] c.s.queue.Consumer - Processed job dd289e3c-866c-46a8-aa5a-6a6efbb4c646 in 270ms
+2026-12-27T09:10:40.247Z INFO  [http-7] c.s.web.Access - GET /api/products/7333 completed 200 in 26ms
+2026-12-27T09:10:42.081Z INFO  [http-8] c.s.order.OrderController - Order 55409 placed total=365.15 EUR
+2026-12-27T09:10:44.967Z INFO  [http-5] c.s.web.Access - GET /api/products/5519 completed 200 in 40ms
+2026-12-27T09:10:45.875Z INFO  [worker-3] c.s.queue.Consumer - Processed job e953ab4b-04bb-48b3-afcb-209b859030ef in 112ms
+2026-12-27T09:10:46.462Z INFO  [http-10] c.s.web.Access - GET /api/products/5201 completed 200 in 20ms
+2026-12-27T09:10:48.353Z INFO  [http-4] c.s.web.Access - GET /api/products/6282 completed 200 in 10ms
+2026-12-27T09:10:48.371Z INFO  [http-11] c.s.web.Access - GET /api/products/7019 completed 200 in 69ms
+2026-12-27T09:10:49.212Z INFO  [worker-1] c.s.queue.Consumer - Processed job 254d9be4-b4ac-4ff5-aa63-46540c97a44f in 280ms
+2026-12-27T09:10:52.787Z INFO  [worker-2] c.s.queue.Consumer - Processed job 81f66a00-e94b-4a65-af58-55663d5ab4f5 in 33ms
+2026-12-27T09:10:55.072Z INFO  [http-10] c.s.web.Access - GET /api/products/732 completed 200 in 56ms
+2026-12-27T09:10:55.480Z INFO  [worker-2] c.s.queue.Consumer - Processed job 4de26502-6ddb-4fe8-ad7d-1acd3248a271 in 386ms
+2026-12-27T09:10:58.604Z INFO  [http-9] c.s.order.OrderController - Order 55419 placed total=233.63 EUR
+2026-12-27T09:10:59.277Z DEBUG [http-6] c.s.cache.Cache - hit key=product:7465 ttl=300s
+2026-12-27T09:11:00.929Z INFO  [http-6] c.s.web.Access - GET /api/products/3353 completed 200 in 73ms
+2026-12-27T09:11:01.773Z INFO  [worker-3] c.s.queue.Consumer - Processed job cba3d521-df3b-4668-a7fa-e2d4019e6176 in 50ms
+2026-12-27T09:11:02.641Z INFO  [http-4] c.s.order.OrderController - Order 55423 placed total=76.17 EUR
+2026-12-27T09:11:02.809Z INFO  [http-8] c.s.order.OrderController - Order 55424 placed total=469.77 EUR
+2026-12-27T09:11:02.769Z INFO  [http-4] c.s.web.Access - GET /api/products/1962 completed 200 in 62ms
+2026-12-27T09:11:03.482Z INFO  [http-14] c.s.web.Access - GET /api/products/17 completed 200 in 81ms
+2026-12-27T09:11:06.552Z INFO  [http-9] c.s.order.OrderController - Order 55427 placed total=112.44 EUR
+2026-12-27T09:11:06.452Z INFO  [http-5] c.s.web.Access - GET /api/products/117 completed 200 in 39ms
+2026-12-27T09:11:06.661Z INFO  [worker-4] c.s.queue.Consumer - Processed job eb8fd362-1cfe-4b45-a5b4-0412a6adb885 in 58ms
+2026-12-27T09:11:08.564Z DEBUG [http-9] c.s.cache.Cache - hit key=product:9658 ttl=102s
+2026-12-27T09:11:08.948Z ERROR [http-7] c.s.order.OrderController - Order 55120 failed
+java.lang.IllegalStateException: Stock for SKU-8812 went negative: -3
+	at com.shop.stock.StockService.reserve(StockService.java:88)
+	at com.shop.order.OrderService.place(OrderService.java:41)
+	at com.shop.order.OrderController.create(OrderController.java:29)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:255)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: org.postgresql.util.PSQLException: ERROR: new row for relation "stock" violates check constraint "stock_quantity_check"
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2725)
+	at com.shop.stock.StockRepository.update(StockRepository.java:57)
+	... 42 more
+2026-12-27T09:11:08.141Z DEBUG [http-1] c.s.cache.Cache - hit key=product:2656 ttl=92s
+2026-12-27T09:11:11.900Z INFO  [http-5] c.s.web.Access - GET /api/products/2339 completed 200 in 65ms
+2026-12-27T09:11:11.109Z INFO  [http-4] c.s.web.Access - GET /api/products/5293 completed 200 in 20ms
+2026-12-27T09:11:14.589Z DEBUG [http-14] c.s.cache.Cache - hit key=product:9439 ttl=96s
+2026-12-27T09:11:14.430Z DEBUG [http-14] c.s.cache.Cache - hit key=product:4600 ttl=113s
+2026-12-27T09:11:14.234Z INFO  [http-14] c.s.web.Access - GET /api/products/9641 completed 200 in 70ms
+2026-12-27T09:11:17.768Z INFO  [http-16] c.s.order.OrderController - Order 55438 placed total=18.92 EUR
+2026-12-27T09:11:19.076Z INFO  [http-3] c.s.web.Access - GET /api/products/6887 completed 200 in 45ms
+2026-12-27T09:11:22.166Z INFO  [http-12] c.s.web.Access - GET /api/products/1733 completed 200 in 39ms
+2026-12-27T09:11:25.377Z INFO  [http-5] c.s.web.Access - GET /api/products/4660 completed 200 in 81ms
+2026-12-27T09:11:25.848Z INFO  [http-1] c.s.web.Access - GET /api/products/2499 completed 200 in 83ms
+2026-12-27T09:11:26.697Z INFO  [http-16] c.s.web.Access - GET /api/products/3424 completed 200 in 26ms
+2026-12-27T09:11:28.161Z INFO  [http-6] c.s.order.OrderController - Order 55444 placed total=429.88 EUR
+2026-12-27T09:11:28.589Z INFO  [worker-2] c.s.queue.Consumer - Processed job fb6b711c-2866-4d97-a798-c983041b95d9 in 306ms
+2026-12-27T09:11:28.326Z INFO  [worker-2] c.s.queue.Consumer - Processed job fe2ff30f-0df8-476b-aa67-e43f57b893f7 in 52ms
+2026-12-27T09:11:28.877Z INFO  [worker-3] c.s.queue.Consumer - Processed job bd321c81-bf24-477a-af4d-8b83ee3bdae1 in 109ms
+2026-12-27T09:11:29.193Z DEBUG [http-5] c.s.cache.Cache - hit key=product:9611 ttl=228s
+2026-12-27T09:11:31.304Z DEBUG [http-1] c.s.cache.Cache - hit key=product:3109 ttl=227s
+2026-12-27T09:11:32.820Z DEBUG [http-7] c.s.cache.Cache - hit key=product:6104 ttl=216s
+2026-12-27T09:11:32.416Z INFO  [http-4] c.s.web.Access - GET /api/products/5969 completed 200 in 51ms
+2026-12-27T09:11:35.250Z INFO  [http-3] c.s.web.Access - GET /api/products/1735 completed 200 in 84ms
+2026-12-27T09:11:38.214Z INFO  [http-7] c.s.order.OrderController - Order 55453 placed total=259.29 EUR
+2026-12-27T09:11:41.133Z INFO  [worker-4] c.s.queue.Consumer - Processed job f2d77cc4-be2f-43b6-aae0-2c97b1edfbc0 in 355ms
+2026-12-27T09:11:44.392Z INFO  [http-12] c.s.order.OrderController - Order 55455 placed total=311.36 EUR
+2026-12-27T09:11:47.891Z INFO  [http-4] c.s.web.Access - GET /api/products/2411 completed 200 in 85ms
+2026-12-27T09:11:48.761Z INFO  [http-4] c.s.web.Access - GET /api/products/6988 completed 200 in 72ms
+2026-12-27T09:11:50.364Z INFO  [worker-1] c.s.queue.Consumer - Processed job d232f1f0-a3ee-4d23-abf6-52e8b4cd9487 in 98ms
+2026-12-27T09:11:50.692Z DEBUG [http-6] c.s.cache.Cache - hit key=product:45 ttl=173s
+2026-12-27T09:11:53.624Z DEBUG [http-4] c.s.cache.Cache - hit key=product:5863 ttl=180s
+2026-12-27T09:11:54.921Z DEBUG [http-16] c.s.cache.Cache - hit key=product:3991 ttl=45s
+2026-12-27T09:11:56.879Z INFO  [http-5] c.s.web.Access - GET /api/products/4648 completed 200 in 57ms
+2026-12-27T09:11:58.658Z INFO  [http-10] c.s.web.Access - GET /api/products/7073 completed 200 in 65ms
+2026-12-27T09:12:01.717Z DEBUG [http-9] c.s.cache.Cache - hit key=product:2607 ttl=27s
+2026-12-27T09:12:04.317Z INFO  [http-4] c.s.order.OrderController - Order 55465 placed total=376.50 EUR
+2026-12-27T09:12:04.799Z INFO  [http-14] c.s.web.Access - GET /api/products/5079 completed 200 in 32ms
+2026-12-27T09:12:07.331Z DEBUG [http-9] c.s.cache.Cache - hit key=product:9494 ttl=67s
+2026-12-27T09:12:09.226Z INFO  [http-4] c.s.web.Access - GET /api/products/9292 completed 200 in 12ms
+2026-12-27T09:12:09.832Z INFO  [http-7] c.s.web.Access - GET /api/products/7564 completed 200 in 74ms
+2026-12-27T09:12:12.806Z INFO  [http-8] c.s.web.Access - GET /api/products/1979 completed 200 in 86ms
+2026-12-27T09:12:15.920Z INFO  [http-6] c.s.web.Access - GET /api/products/813 completed 200 in 8ms
+2026-12-27T09:12:18.312Z INFO  [http-5] c.s.web.Access - GET /api/products/3290 completed 200 in 46ms
+2026-12-27T09:12:21.348Z INFO  [http-5] c.s.web.Access - GET /api/products/5066 completed 200 in 55ms
+2026-12-27T09:12:22.956Z INFO  [http-15] c.s.order.OrderController - Order 55474 placed total=327.64 EUR
+2026-12-27T09:12:25.158Z INFO  [http-11] c.s.web.Access - GET /api/products/8523 completed 200 in 30ms
+2026-12-27T09:12:28.650Z INFO  [http-9] c.s.web.Access - GET /api/products/4007 completed 200 in 17ms
+2026-12-27T09:12:30.999Z DEBUG [http-12] c.s.cache.Cache - hit key=product:1100 ttl=182s
+2026-12-27T09:12:31.284Z INFO  [http-8] c.s.web.Access - GET /api/products/9220 completed 200 in 67ms
+2026-12-27T09:12:34.481Z INFO  [worker-1] c.s.queue.Consumer - Processed job bc1b6c63-392c-4764-a564-a32fafa71f15 in 69ms
+2026-12-27T09:12:34.891Z DEBUG [http-15] c.s.cache.Cache - hit key=product:3839 ttl=178s
+2026-12-27T09:12:37.103Z DEBUG [http-15] c.s.cache.Cache - hit key=product:8997 ttl=127s
+2026-12-27T09:12:37.906Z INFO  [http-4] c.s.web.Access - GET /api/products/4340 completed 200 in 77ms
+2026-12-27T09:12:39.209Z INFO  [http-3] c.s.order.OrderController - Order 55483 placed total=122.23 EUR
+2026-12-27T09:12:42.072Z DEBUG [http-12] c.s.cache.Cache - hit key=product:3208 ttl=109s
+2026-12-27T09:12:45.391Z INFO  [http-1] c.s.web.Access - GET /api/products/1115 completed 200 in 54ms
+2026-12-27T09:12:47.528Z INFO  [worker-2] c.s.queue.Consumer - Processed job 6a4a3966-ae86-466c-ac8a-f7bcc175257c in 160ms
+2026-12-27T09:12:50.868Z DEBUG [http-1] c.s.cache.Cache - hit key=product:8506 ttl=291s
+2026-12-27T09:12:52.937Z INFO  [http-6] c.s.web.Access - GET /api/products/6858 completed 200 in 67ms
+2026-12-27T09:12:55.650Z INFO  [http-5] c.s.web.Access - GET /api/products/654 completed 200 in 8ms
+2026-12-27T09:12:57.139Z INFO  [http-15] c.s.web.Access - GET /api/products/4903 completed 200 in 55ms
+2026-12-27T09:13:00.567Z INFO  [http-13] c.s.web.Access - GET /api/products/2685 completed 200 in 16ms
+2026-12-27T09:13:01.736Z INFO  [worker-2] c.s.queue.Consumer - Processed job 5acb7218-b86a-4933-a029-7612e143e5ee in 392ms
+2026-12-27T09:13:01.275Z INFO  [http-14] c.s.web.Access - GET /api/products/8090 completed 200 in 10ms
+2026-12-27T09:13:04.309Z INFO  [http-13] c.s.order.OrderController - Order 55494 placed total=60.37 EUR
+2026-12-27T09:13:06.089Z INFO  [http-1] c.s.web.Access - GET /api/products/1679 completed 200 in 45ms
+2026-12-27T09:13:08.434Z INFO  [http-8] c.s.web.Access - GET /api/products/8211 completed 200 in 18ms
+2026-12-27T09:13:09.499Z INFO  [http-5] c.s.web.Access - GET /api/products/9638 completed 200 in 34ms
+2026-12-27T09:13:11.562Z INFO  [http-12] c.s.web.Access - GET /api/products/7352 completed 200 in 80ms
+2026-12-27T09:13:14.469Z INFO  [http-8] c.s.web.Access - GET /api/products/4279 completed 200 in 54ms
+2026-12-27T09:13:17.321Z INFO  [http-7] c.s.web.Access - GET /api/products/4827 completed 200 in 15ms
+2026-12-27T09:13:18.892Z INFO  [http-1] c.s.order.OrderController - Order 55501 placed total=91.25 EUR
+2026-12-27T09:13:19.129Z INFO  [http-16] c.s.web.Access - GET /api/products/8564 completed 200 in 61ms
+2026-12-27T09:13:20.945Z INFO  [http-6] c.s.web.Access - GET /api/products/6991 completed 200 in 51ms
+2026-12-27T09:13:23.888Z INFO  [worker-1] c.s.queue.Consumer - Processed job 01bb7864-8e2d-4626-a092-d808c81b640c in 224ms
+2026-12-27T09:13:23.099Z INFO  [http-7] c.s.web.Access - GET /api/products/8243 completed 200 in 75ms
+2026-12-27T09:13:26.854Z INFO  [http-9] c.s.order.OrderController - Order 55506 placed total=109.59 EUR
+2026-12-27T09:13:28.052Z INFO  [http-6] c.s.order.OrderController - Order 55507 placed total=21.69 EUR
+2026-12-27T09:13:29.195Z DEBUG [http-9] c.s.cache.Cache - hit key=product:4444 ttl=297s
+2026-12-27T09:13:29.946Z INFO  [http-11] c.s.web.Access - GET /api/products/6405 completed 200 in 59ms
+2026-12-27T09:13:30.807Z INFO  [http-7] c.s.web.Access - GET /api/products/2964 completed 200 in 53ms
+2026-12-27T09:13:33.419Z INFO  [http-12] c.s.order.OrderController - Order 55511 placed total=19.61 EUR
+2026-12-27T09:13:35.645Z INFO  [http-3] c.s.web.Access - GET /api/products/4123 completed 200 in 70ms
+2026-12-27T09:13:35.506Z INFO  [http-12] c.s.web.Access - GET /api/products/2564 completed 200 in 26ms
+2026-12-27T09:13:35.955Z INFO  [http-6] c.s.order.OrderController - Order 55514 placed total=455.64 EUR
+2026-12-27T09:13:35.634Z INFO  [http-13] c.s.web.Access - GET /api/products/2527 completed 200 in 33ms
+2026-12-27T09:13:35.306Z INFO  [http-5] c.s.web.Access - GET /api/products/8138 completed 200 in 73ms
+2026-12-27T09:13:37.329Z INFO  [http-16] c.s.web.Access - GET /api/products/5969 completed 200 in 19ms
+2026-12-27T09:13:37.311Z DEBUG [http-8] c.s.cache.Cache - hit key=product:5294 ttl=9s
+2026-12-27T09:13:40.694Z INFO  [worker-2] c.s.queue.Consumer - Processed job 661eb911-5509-4680-a84c-3673decb76b7 in 30ms
+2026-12-27T09:13:42.634Z INFO  [http-7] c.s.web.Access - GET /api/products/9714 completed 200 in 68ms
+2026-12-27T09:13:43.667Z INFO  [http-12] c.s.order.OrderController - Order 55521 placed total=454.79 EUR
+2026-12-27T09:13:45.103Z INFO  [http-5] c.s.web.Access - GET /api/products/7282 completed 200 in 67ms
+2026-12-27T09:13:45.933Z INFO  [http-13] c.s.web.Access - GET /api/products/6286 completed 200 in 41ms
+2026-12-27T09:13:47.183Z INFO  [http-9] c.s.order.OrderController - Order 55524 placed total=362.76 EUR
+2026-12-27T09:13:50.660Z INFO  [http-1] c.s.web.Access - GET /api/products/1234 completed 200 in 50ms
+2026-12-27T09:13:51.269Z DEBUG [http-14] c.s.cache.Cache - hit key=product:1800 ttl=49s
+2026-12-27T09:13:52.561Z INFO  [http-16] c.s.web.Access - GET /api/products/3912 completed 200 in 3ms
+2026-12-27T09:13:55.982Z INFO  [http-16] c.s.web.Access - GET /api/products/7449 completed 200 in 22ms
+2026-12-27T09:13:57.452Z INFO  [http-3] c.s.web.Access - GET /api/products/9318 completed 200 in 2ms
+2026-12-27T09:13:57.983Z INFO  [worker-2] c.s.queue.Consumer - Processed job 82c03fa4-eceb-4ab5-a775-a5f0e9dfd330 in 279ms
+2026-12-27T09:13:59.672Z INFO  [http-1] c.s.web.Access - GET /api/products/5122 completed 200 in 60ms
+2026-12-27T09:14:00.328Z DEBUG [http-1] c.s.cache.Cache - hit key=product:2907 ttl=143s
+2026-12-27T09:14:02.236Z INFO  [http-3] c.s.order.OrderController - Order 55533 placed total=419.41 EUR
+2026-12-27T09:14:04.116Z DEBUG [http-12] c.s.cache.Cache - hit key=product:8407 ttl=147s
+2026-12-27T09:14:05.869Z DEBUG [http-11] c.s.cache.Cache - hit key=product:7395 ttl=250s
+2026-12-27T09:14:07.948Z INFO  [http-3] c.s.web.Access - GET /api/products/1044 completed 200 in 68ms
+2026-12-27T09:14:07.063Z INFO  [http-10] c.s.web.Access - GET /api/products/2777 completed 200 in 65ms
+2026-12-27T09:14:07.761Z INFO  [http-7] c.s.web.Access - GET /api/products/625 completed 200 in 14ms
+2026-12-27T09:14:08.992Z INFO  [http-4] c.s.web.Access - GET /api/products/4038 completed 200 in 6ms
+2026-12-27T09:14:08.395Z INFO  [http-7] c.s.web.Access - GET /api/products/2728 completed 200 in 67ms
+2026-12-27T09:14:09.900Z INFO  [http-12] c.s.web.Access - GET /api/products/2332 completed 200 in 12ms
+2026-12-27T09:14:12.024Z INFO  [http-10] c.s.web.Access - GET /api/products/2455 completed 200 in 45ms
+2026-12-27T09:14:14.987Z INFO  [http-6] c.s.web.Access - GET /api/products/8043 completed 200 in 11ms
+2026-12-27T09:14:14.374Z DEBUG [http-2] c.s.cache.Cache - hit key=product:7644 ttl=184s
+2026-12-27T09:14:15.050Z INFO  [http-12] c.s.web.Access - GET /api/products/8815 completed 200 in 29ms
+2026-12-27T09:14:15.110Z INFO  [http-5] c.s.web.Access - GET /api/products/7871 completed 200 in 89ms
+2026-12-27T09:14:18.271Z INFO  [http-2] c.s.web.Access - GET /api/products/9309 completed 200 in 39ms
+2026-12-27T09:14:21.250Z DEBUG [http-13] c.s.cache.Cache - hit key=product:5889 ttl=174s
+2026-12-27T09:14:24.989Z INFO  [worker-2] c.s.queue.Consumer - Processed job f75f99f2-92dc-4bb9-a1a2-68e13267eb2a in 297ms
+2026-12-27T09:14:24.664Z INFO  [http-2] c.s.web.Access - GET /api/products/523 completed 200 in 41ms
+2026-12-27T09:14:26.818Z INFO  [http-9] c.s.order.OrderController - Order 55551 placed total=403.28 EUR
+2026-12-27T09:14:26.875Z INFO  [http-15] c.s.web.Access - GET /api/products/2209 completed 200 in 10ms
+2026-12-27T09:14:29.289Z DEBUG [http-6] c.s.cache.Cache - hit key=product:8674 ttl=262s
+2026-12-27T09:14:32.057Z INFO  [worker-4] c.s.queue.Consumer - Processed job def0dea1-37e1-4e0a-a87b-59ee180e48ad in 395ms
+2026-12-27T09:14:33.288Z INFO  [http-2] c.s.order.OrderController - Order 55555 placed total=235.49 EUR
+2026-12-27T09:14:33.104Z INFO  [http-13] c.s.web.Access - GET /api/products/1 completed 200 in 21ms
+2026-12-27T09:14:35.821Z INFO  [http-10] c.s.web.Access - GET /api/products/6748 completed 200 in 44ms
+2026-12-27T09:14:35.170Z INFO  [http-7] c.s.web.Access - GET /api/products/653 completed 200 in 78ms
+2026-12-27T09:14:37.343Z INFO  [http-15] c.s.web.Access - GET /api/products/6696 completed 200 in 60ms
+2026-12-27T09:14:39.813Z INFO  [http-16] c.s.web.Access - GET /api/products/9335 completed 200 in 73ms
+2026-12-27T09:14:39.479Z DEBUG [http-7] c.s.cache.Cache - hit key=product:441 ttl=137s
+2026-12-27T09:14:39.139Z DEBUG [http-14] c.s.cache.Cache - hit key=product:7487 ttl=273s
+2026-12-27T09:14:39.418Z INFO  [http-14] c.s.web.Access - GET /api/products/5547 completed 200 in 48ms
+2026-12-27T09:14:42.416Z INFO  [http-15] c.s.web.Access - GET /api/products/6336 completed 200 in 26ms
+2026-12-27T09:14:42.324Z INFO  [worker-1] c.s.queue.Consumer - Processed job 29907f66-4c0c-48bb-ab30-df38962bd256 in 261ms
+2026-12-27T09:14:42.649Z INFO  [http-11] c.s.web.Access - GET /api/products/3061 completed 200 in 83ms
+2026-12-27T09:14:44.704Z INFO  [http-6] c.s.web.Access - GET /api/products/9091 completed 200 in 89ms
+2026-12-27T09:14:47.253Z INFO  [worker-1] c.s.queue.Consumer - Processed job 5fa7c7e8-df52-40c5-a83a-78294a4bee2e in 30ms
+2026-12-27T09:14:48.425Z INFO  [http-15] c.s.web.Access - GET /api/products/6917 completed 200 in 36ms
+2026-12-27T09:14:48.036Z INFO  [http-2] c.s.web.Access - GET /api/products/927 completed 200 in 25ms
+2026-12-27T09:14:50.558Z INFO  [worker-4] c.s.queue.Consumer - Processed job 43608f6c-8482-4693-a59a-c894b321ec6d in 123ms
+2026-12-27T09:14:50.512Z DEBUG [http-7] c.s.cache.Cache - hit key=product:7192 ttl=240s
+2026-12-27T09:14:50.533Z INFO  [http-7] c.s.web.Access - GET /api/products/1628 completed 200 in 63ms
+2026-12-27T09:14:53.497Z DEBUG [http-7] c.s.cache.Cache - hit key=product:231 ttl=152s
+2026-12-27T09:14:53.813Z INFO  [http-16] c.s.web.Access - GET /api/products/8146 completed 200 in 79ms
+2026-12-27T09:14:53.106Z INFO  [worker-2] c.s.queue.Consumer - Processed job e66d6d43-97fb-4d73-a9f0-5db5b1b3272d in 10ms
+2026-12-27T09:14:56.751Z DEBUG [http-10] c.s.cache.Cache - hit key=product:671 ttl=281s
+2026-12-27T09:14:56.330Z INFO  [worker-4] c.s.queue.Consumer - Processed job 192ea09f-a382-40f6-a7bc-cdf4af4cfeba in 221ms
+2026-12-27T09:14:59.711Z INFO  [http-11] c.s.web.Access - GET /api/products/8088 completed 200 in 67ms
+2026-12-27T09:15:01.784Z INFO  [http-3] c.s.web.Access - GET /api/products/7146 completed 200 in 88ms
+2026-12-27T09:15:03.406Z INFO  [http-7] c.s.web.Access - GET /api/products/5496 completed 200 in 7ms
+2026-12-27T09:15:04.875Z INFO  [worker-3] c.s.queue.Consumer - Processed job a1330d1c-77e6-40d3-a65c-9f312ca5beff in 74ms
+2026-12-27T09:15:07.493Z DEBUG [http-15] c.s.cache.Cache - hit key=product:2590 ttl=56s
+2026-12-27T09:15:10.625Z DEBUG [http-11] c.s.cache.Cache - hit key=product:400 ttl=41s
+2026-12-27T09:15:11.766Z INFO  [http-12] c.s.web.Access - GET /api/products/5263 completed 200 in 23ms
+2026-12-27T09:15:11.875Z INFO  [worker-1] c.s.queue.Consumer - Processed job c497fcc5-66e6-4870-ad52-de2235136ae8 in 260ms
+2026-12-27T09:15:13.255Z INFO  [worker-4] c.s.queue.Consumer - Processed job 7f782747-e878-4272-ae94-d39aca31d965 in 263ms
+2026-12-27T09:15:15.253Z INFO  [http-14] c.s.web.Access - GET /api/products/9395 completed 200 in 29ms
+2026-12-27T09:15:16.351Z INFO  [worker-1] c.s.queue.Consumer - Processed job d9ea858a-7e09-4024-a0b7-cd07baa11c60 in 325ms
+2026-12-27T09:15:17.922Z INFO  [http-3] c.s.web.Access - GET /api/products/1019 completed 200 in 60ms
+2026-12-27T09:15:17.495Z INFO  [http-1] c.s.web.Access - GET /api/products/2976 completed 200 in 55ms
+2026-12-27T09:15:17.350Z DEBUG [http-9] c.s.cache.Cache - hit key=product:1136 ttl=105s
+2026-12-27T09:15:17.199Z INFO  [http-2] c.s.web.Access - GET /api/products/3915 completed 200 in 19ms
+2026-12-27T09:15:19.435Z DEBUG [http-3] c.s.cache.Cache - hit key=product:3863 ttl=117s
+2026-12-27T09:15:20.229Z INFO  [http-2] c.s.web.Access - GET /api/products/2358 completed 200 in 58ms
+2026-12-27T09:15:23.594Z DEBUG [http-1] c.s.cache.Cache - hit key=product:919 ttl=273s
+2026-12-27T09:15:24.858Z INFO  [http-1] c.s.web.Access - GET /api/products/187 completed 200 in 44ms
+2026-12-27T09:15:27.898Z INFO  [http-4] c.s.web.Access - GET /api/products/733 completed 200 in 56ms
+2026-12-27T09:15:27.730Z INFO  [http-12] c.s.order.OrderController - Order 55599 placed total=175.43 EUR
+2026-12-27T09:15:29.783Z DEBUG [http-16] c.s.cache.Cache - hit key=product:9554 ttl=268s
+2026-12-27T09:15:29.784Z INFO  [http-4] c.s.web.Access - GET /api/products/3594 completed 200 in 19ms
+2026-12-27T09:15:32.917Z INFO  [http-5] c.s.web.Access - GET /api/products/5085 completed 200 in 33ms
+2026-12-27T09:15:35.528Z INFO  [http-9] c.s.web.Access - GET /api/products/7691 completed 200 in 73ms
+2026-12-27T09:15:36.191Z INFO  [http-1] c.s.web.Access - GET /api/products/3191 completed 200 in 70ms
+2026-12-27T09:15:37.477Z INFO  [http-1] c.s.web.Access - GET /api/products/3333 completed 200 in 8ms
+2026-12-27T09:15:39.703Z INFO  [http-12] c.s.web.Access - GET /api/products/6170 completed 200 in 4ms
+2026-12-27T09:15:39.819Z INFO  [http-15] c.s.web.Access - GET /api/products/7709 completed 200 in 85ms
+2026-12-27T09:15:40.931Z INFO  [worker-2] c.s.queue.Consumer - Processed job a76bb79c-afe2-4957-a131-82eb30db29b4 in 169ms
+2026-12-27T09:15:43.121Z INFO  [worker-3] c.s.queue.Consumer - Processed job b5a9af2b-0039-42c7-a7a4-9ef89427b035 in 95ms
+2026-12-27T09:15:45.314Z INFO  [worker-1] c.s.queue.Consumer - Processed job dac2d934-1b4a-4cca-ace6-30ed27eb53c6 in 13ms
+2026-12-27T09:15:45.297Z DEBUG [http-15] c.s.cache.Cache - hit key=product:2244 ttl=183s
+2026-12-27T09:15:45.054Z INFO  [worker-1] c.s.queue.Consumer - Processed job 6683f933-654c-4474-a99d-8228d06137c6 in 232ms
+2026-12-27T09:15:47.170Z DEBUG [http-10] c.s.cache.Cache - hit key=product:6248 ttl=227s
+2026-12-27T09:15:49.922Z DEBUG [http-11] c.s.cache.Cache - hit key=product:7717 ttl=298s
+2026-12-27T09:15:52.099Z INFO  [http-4] c.s.web.Access - GET /api/products/9048 completed 200 in 17ms
+2026-12-27T09:15:53.335Z INFO  [http-12] c.s.web.Access - GET /api/products/573 completed 200 in 62ms
+2026-12-27T09:15:53.521Z INFO  [http-10] c.s.web.Access - GET /api/products/1428 completed 200 in 41ms
+2026-12-27T09:15:55.022Z INFO  [http-12] c.s.order.OrderController - Order 55618 placed total=345.67 EUR
+2026-12-27T09:15:55.908Z INFO  [http-2] c.s.web.Access - GET /api/products/4420 completed 200 in 61ms
+2026-12-27T09:15:56.339Z INFO  [http-3] c.s.web.Access - GET /api/products/5108 completed 200 in 60ms
+2026-12-27T09:15:57.787Z INFO  [http-12] c.s.web.Access - GET /api/products/595 completed 200 in 14ms
+2026-12-27T09:15:59.315Z INFO  [worker-2] c.s.queue.Consumer - Processed job 7b47e464-72c6-462e-a804-968b688cf7d4 in 383ms
+2026-12-27T09:15:59.818Z DEBUG [http-10] c.s.cache.Cache - hit key=product:4011 ttl=17s
+2026-12-27T09:16:01.124Z INFO  [http-8] c.s.web.Access - GET /api/products/6315 completed 200 in 24ms
+2026-12-27T09:16:03.341Z INFO  [http-10] c.s.web.Access - GET /api/products/8274 completed 200 in 3ms
+2026-12-27T09:16:06.396Z INFO  [http-6] c.s.order.OrderController - Order 55626 placed total=78.86 EUR
+2026-12-27T09:16:09.560Z INFO  [worker-2] c.s.queue.Consumer - Processed job 3a74a742-e1a4-4071-aa13-1b83064b82bb in 165ms
+2026-12-27T09:16:10.688Z INFO  [worker-4] c.s.queue.Consumer - Processed job 0a78b7a6-81e5-410c-a404-857e5e4109dd in 333ms
+2026-12-27T09:16:11.521Z INFO  [http-14] c.s.web.Access - GET /api/products/4743 completed 200 in 23ms
+2026-12-27T09:16:14.035Z INFO  [http-14] c.s.web.Access - GET /api/products/592 completed 200 in 40ms
+2026-12-27T09:16:17.911Z DEBUG [http-7] c.s.cache.Cache - hit key=product:9764 ttl=157s
+2026-12-27T09:16:19.090Z INFO  [http-12] c.s.web.Access - GET /api/products/96 completed 200 in 62ms
+2026-12-27T09:16:20.703Z INFO  [http-15] c.s.order.OrderController - Order 55633 placed total=92.17 EUR
+2026-12-27T09:16:21.676Z DEBUG [http-3] c.s.cache.Cache - hit key=product:7744 ttl=197s
+2026-12-27T09:16:22.460Z INFO  [http-6] c.s.web.Access - GET /api/products/670 completed 200 in 76ms
+2026-12-27T09:16:23.755Z DEBUG [http-6] c.s.cache.Cache - hit key=product:9360 ttl=214s
+2026-12-27T09:16:24.999Z DEBUG [http-3] c.s.cache.Cache - hit key=product:2482 ttl=208s
+2026-12-27T09:16:26.181Z INFO  [worker-3] c.s.queue.Consumer - Processed job d7885869-4d49-4a37-aea7-4e3fc5fdee54 in 316ms
+2026-12-27T09:16:28.281Z INFO  [http-12] c.s.web.Access - GET /api/products/9638 completed 200 in 85ms
+2026-12-27T09:16:30.340Z ERROR [mail-1] c.s.mail.Mailer - SMTP connection refused by mail.internal:587
+2026-12-27T09:16:31.267Z INFO  [http-6] c.s.web.Access - GET /api/products/1991 completed 200 in 20ms
+2026-12-27T09:16:33.463Z DEBUG [http-3] c.s.cache.Cache - hit key=product:8892 ttl=102s
+2026-12-27T09:16:34.548Z INFO  [worker-2] c.s.queue.Consumer - Processed job 876f3961-4ecd-4f5c-a886-a0a0dbe02682 in 387ms
+2026-12-27T09:16:34.777Z INFO  [worker-4] c.s.queue.Consumer - Processed job 1e3498d8-ca47-4033-a1db-8085a0d70ac3 in 30ms
+2026-12-27T09:16:35.933Z INFO  [http-16] c.s.web.Access - GET /api/products/437 completed 200 in 77ms
+2026-12-27T09:16:38.444Z INFO  [http-12] c.s.web.Access - GET /api/products/7261 completed 200 in 72ms
+2026-12-27T09:16:39.651Z INFO  [http-7] c.s.web.Access - GET /api/products/7926 completed 200 in 56ms
+2026-12-27T09:16:39.879Z INFO  [http-14] c.s.web.Access - GET /api/products/4713 completed 200 in 8ms
+2026-12-27T09:16:42.860Z DEBUG [http-5] c.s.cache.Cache - hit key=product:2800 ttl=154s
+2026-12-27T09:16:42.924Z INFO  [http-6] c.s.web.Access - GET /api/products/7323 completed 200 in 8ms
+2026-12-27T09:16:45.777Z DEBUG [http-12] c.s.cache.Cache - hit key=product:4959 ttl=96s
+2026-12-27T09:16:48.863Z INFO  [http-2] c.s.web.Access - GET /api/products/574 completed 200 in 74ms
+2026-12-27T09:16:51.399Z INFO  [http-7] c.s.web.Access - GET /api/products/3609 completed 200 in 21ms
+2026-12-27T09:16:54.288Z INFO  [http-1] c.s.web.Access - GET /api/products/267 completed 200 in 40ms
+2026-12-27T09:16:56.382Z INFO  [http-4] c.s.web.Access - GET /api/products/9964 completed 200 in 61ms
+2026-12-27T09:16:59.098Z INFO  [http-15] c.s.web.Access - GET /api/products/446 completed 200 in 15ms
+2026-12-27T09:17:01.118Z INFO  [http-15] c.s.order.OrderController - Order 55657 placed total=185.86 EUR
+2026-12-27T09:17:04.165Z INFO  [http-16] c.s.order.OrderController - Order 55658 placed total=437.21 EUR
+2026-12-27T09:17:07.476Z INFO  [http-1] c.s.order.OrderController - Order 55659 placed total=29.49 EUR
+2026-12-27T09:17:09.059Z DEBUG [http-10] c.s.cache.Cache - hit key=product:8876 ttl=22s
+2026-12-27T09:17:09.189Z INFO  [http-2] c.s.web.Access - GET /api/products/1826 completed 200 in 55ms
+2026-12-27T09:17:09.680Z INFO  [http-13] c.s.web.Access - GET /api/products/9658 completed 200 in 9ms
+2026-12-27T09:17:09.084Z INFO  [http-3] c.s.web.Access - GET /api/products/7336 completed 200 in 18ms
+2026-12-27T09:17:10.166Z INFO  [http-15] c.s.web.Access - GET /api/products/4407 completed 200 in 40ms
+2026-12-27T09:17:10.575Z DEBUG [http-12] c.s.cache.Cache - hit key=product:4256 ttl=61s
+2026-12-27T09:17:10.318Z DEBUG [http-4] c.s.cache.Cache - hit key=product:3657 ttl=99s
+2026-12-27T09:17:10.168Z INFO  [http-14] c.s.web.Access - GET /api/products/1635 completed 200 in 50ms
+2026-12-27T09:17:11.644Z DEBUG [http-12] c.s.cache.Cache - hit key=product:7156 ttl=74s
+2026-12-27T09:17:11.517Z INFO  [http-5] c.s.web.Access - GET /api/products/3214 completed 200 in 43ms
+2026-12-27T09:17:14.884Z INFO  [http-5] c.s.web.Access - GET /api/products/9519 completed 200 in 21ms
+2026-12-27T09:17:16.722Z DEBUG [http-7] c.s.cache.Cache - hit key=product:8726 ttl=107s
+2026-12-27T09:17:17.510Z INFO  [http-2] c.s.web.Access - GET /api/products/6656 completed 200 in 41ms
+2026-12-27T09:17:18.401Z DEBUG [http-16] c.s.cache.Cache - hit key=product:272 ttl=17s
+2026-12-27T09:17:18.072Z INFO  [worker-1] c.s.queue.Consumer - Processed job e3a397d8-f726-4d2d-a7ce-ab67a5343b5b in 74ms
+2026-12-27T09:17:18.146Z INFO  [worker-2] c.s.queue.Consumer - Processed job 0f090620-f076-4ccd-a085-fe716fed0d41 in 51ms
+2026-12-27T09:17:18.627Z INFO  [worker-1] c.s.queue.Consumer - Processed job 3957d519-fe69-4ed7-a896-c900fdea3ccb in 132ms
+2026-12-27T09:17:20.106Z INFO  [http-4] c.s.web.Access - GET /api/products/7071 completed 200 in 80ms
+2026-12-27T09:17:22.206Z INFO  [http-3] c.s.order.OrderController - Order 55678 placed total=436.14 EUR
+2026-12-27T09:17:22.138Z INFO  [worker-4] c.s.queue.Consumer - Processed job 3841423e-07ab-4294-ad4d-7c47cf3c6993 in 49ms
+2026-12-27T09:17:25.156Z INFO  [http-3] c.s.web.Access - GET /api/products/1461 completed 200 in 42ms
+2026-12-27T09:17:26.965Z INFO  [http-8] c.s.web.Access - GET /api/products/4726 completed 200 in 51ms
+2026-12-27T09:17:27.746Z INFO  [http-16] c.s.web.Access - GET /api/products/6761 completed 200 in 36ms
+2026-12-27T09:17:28.250Z INFO  [http-4] c.s.web.Access - GET /api/products/8747 completed 200 in 22ms
+2026-12-27T09:17:29.541Z INFO  [http-11] c.s.web.Access - GET /api/products/7769 completed 200 in 25ms
+2026-12-27T09:17:30.333Z INFO  [http-2] c.s.web.Access - GET /api/products/2867 completed 200 in 24ms
+2026-12-27T09:17:32.348Z INFO  [http-9] c.s.web.Access - GET /api/products/6547 completed 200 in 78ms
+2026-12-27T09:17:34.681Z INFO  [http-11] c.s.order.OrderController - Order 55687 placed total=90.63 EUR
+2026-12-27T09:17:34.741Z INFO  [http-1] c.s.order.OrderController - Order 55688 placed total=484.72 EUR
+2026-12-27T09:17:35.522Z INFO  [http-1] c.s.web.Access - GET /api/products/9955 completed 200 in 73ms
+2026-12-27T09:17:36.709Z INFO  [worker-4] c.s.queue.Consumer - Processed job bcf39440-d37f-4076-a439-d2ee9038137b in 117ms
+2026-12-27T09:17:37.218Z INFO  [http-12] c.s.web.Access - GET /api/products/6190 completed 200 in 34ms
+2026-12-27T09:17:39.237Z INFO  [worker-1] c.s.queue.Consumer - Processed job 21147a87-b0f1-4d13-ae7b-be25304344c6 in 310ms
+2026-12-27T09:17:40.665Z DEBUG [http-16] c.s.cache.Cache - hit key=product:2065 ttl=150s
+2026-12-27T09:17:41.290Z INFO  [http-8] c.s.order.OrderController - Order 55694 placed total=171.28 EUR
+2026-12-27T09:17:44.865Z INFO  [http-4] c.s.web.Access - GET /api/products/798 completed 200 in 57ms
+2026-12-27T09:17:44.258Z INFO  [worker-4] c.s.queue.Consumer - Processed job 1ea9e150-c1a7-4db3-a124-6153d4e1403c in 151ms
+2026-12-27T09:17:45.387Z INFO  [worker-3] c.s.queue.Consumer - Processed job e27dfd46-2b9b-4791-abb6-76e16d13e7bd in 395ms
+2026-12-27T09:17:47.017Z INFO  [http-11] c.s.web.Access - GET /api/products/1720 completed 200 in 42ms
+2026-12-27T09:17:47.917Z INFO  [http-2] c.s.web.Access - GET /api/products/284 completed 200 in 73ms
+2026-12-27T09:17:49.297Z WARN  [db-1] c.s.db.Pool - Pool almost exhausted: 48 of 50 connections in use
+2026-12-27T09:17:50.618Z INFO  [http-5] c.s.web.Access - GET /api/products/2296 completed 200 in 16ms
+2026-12-27T09:17:53.936Z DEBUG [http-12] c.s.cache.Cache - hit key=product:7758 ttl=71s
+2026-12-27T09:17:55.626Z INFO  [http-2] c.s.web.Access - GET /api/products/1237 completed 200 in 6ms
+2026-12-27T09:17:56.369Z INFO  [http-10] c.s.web.Access - GET /api/products/4655 completed 200 in 35ms
+2026-12-27T09:17:58.487Z INFO  [http-16] c.s.web.Access - GET /api/products/7474 completed 200 in 66ms
+2026-12-27T09:17:58.678Z INFO  [http-2] c.s.web.Access - GET /api/products/1514 completed 200 in 48ms
+2026-12-27T09:18:01.782Z INFO  [worker-2] c.s.queue.Consumer - Processed job 53e92dfb-197f-4bd6-a989-d9c35ded112c in 240ms
+2026-12-27T09:18:02.168Z INFO  [http-16] c.s.web.Access - GET /api/products/6384 completed 200 in 50ms
+2026-12-27T09:18:05.668Z INFO  [http-5] c.s.web.Access - GET /api/products/2282 completed 200 in 19ms
+2026-12-27T09:18:06.384Z INFO  [http-3] c.s.web.Access - GET /api/products/9809 completed 200 in 76ms
+2026-12-27T09:18:09.922Z DEBUG [http-14] c.s.cache.Cache - hit key=product:9777 ttl=116s
+2026-12-27T09:18:10.209Z INFO  [http-4] c.s.order.OrderController - Order 55712 placed total=95.90 EUR
+2026-12-27T09:18:10.132Z INFO  [http-11] c.s.web.Access - GET /api/products/472 completed 200 in 81ms
+2026-12-27T09:18:12.654Z INFO  [worker-1] c.s.queue.Consumer - Processed job 006e1361-5083-4ff6-a9ad-00c477bc5d8c in 309ms
+2026-12-27T09:18:14.148Z INFO  [worker-3] c.s.queue.Consumer - Processed job dc32035e-a38f-48bc-a61e-a131ca67f7fa in 226ms
+2026-12-27T09:18:15.142Z INFO  [http-8] c.s.web.Access - GET /api/products/9042 completed 200 in 47ms
+2026-12-27T09:18:17.612Z INFO  [http-7] c.s.web.Access - GET /api/products/9879 completed 200 in 33ms
+2026-12-27T09:18:19.645Z INFO  [http-6] c.s.order.OrderController - Order 55718 placed total=145.53 EUR
+2026-12-27T09:18:20.581Z INFO  [http-10] c.s.web.Access - GET /api/products/4414 completed 200 in 18ms
+2026-12-27T09:18:21.745Z INFO  [http-9] c.s.order.OrderController - Order 55720 placed total=48.97 EUR
+2026-12-27T09:18:24.614Z INFO  [http-11] c.s.web.Access - GET /api/products/8613 completed 200 in 15ms
+2026-12-27T09:18:27.194Z INFO  [http-9] c.s.web.Access - GET /api/products/3080 completed 200 in 72ms
+2026-12-27T09:18:30.401Z INFO  [http-10] c.s.web.Access - GET /api/products/6691 completed 200 in 49ms
+2026-12-27T09:18:31.711Z INFO  [http-14] c.s.web.Access - GET /api/products/3132 completed 200 in 65ms
+2026-12-27T09:18:31.603Z INFO  [worker-4] c.s.queue.Consumer - Processed job 099dd2ec-4f05-4cea-a975-c1ff93f43454 in 139ms
+2026-12-27T09:18:33.412Z INFO  [http-13] c.s.web.Access - GET /api/products/9578 completed 200 in 2ms
+2026-12-27T09:18:36.767Z INFO  [http-16] c.s.order.OrderController - Order 55727 placed total=146.34 EUR
+2026-12-27T09:18:38.329Z INFO  [worker-1] c.s.queue.Consumer - Processed job bdd00730-d021-48bb-a2a0-fbb174832478 in 386ms
+2026-12-27T09:18:38.954Z INFO  [worker-3] c.s.queue.Consumer - Processed job bc1a5d3f-67fc-42da-a4c2-9484eb0a83cb in 84ms
+2026-12-27T09:18:39.027Z INFO  [worker-4] c.s.queue.Consumer - Processed job ebc99ba5-ba29-40c6-a035-d773f4541180 in 349ms
+2026-12-27T09:18:39.809Z INFO  [http-12] c.s.web.Access - GET /api/products/9043 completed 200 in 57ms
+2026-12-27T09:18:42.724Z INFO  [http-13] c.s.web.Access - GET /api/products/9870 completed 200 in 5ms
+2026-12-27T09:18:45.736Z INFO  [http-8] c.s.web.Access - GET /api/products/2848 completed 200 in 67ms
+2026-12-27T09:18:47.863Z INFO  [http-13] c.s.web.Access - GET /api/products/4666 completed 200 in 83ms
+2026-12-27T09:18:47.125Z INFO  [http-15] c.s.web.Access - GET /api/products/869 completed 200 in 20ms
+2026-12-27T09:18:48.405Z DEBUG [http-14] c.s.cache.Cache - hit key=product:7184 ttl=251s
+2026-12-27T09:18:50.044Z INFO  [http-13] c.s.web.Access - GET /api/products/4297 completed 200 in 71ms
+2026-12-27T09:18:50.616Z INFO  [http-14] c.s.web.Access - GET /api/products/8464 completed 200 in 28ms
+2026-12-27T09:18:51.820Z INFO  [http-7] c.s.web.Access - GET /api/products/4868 completed 200 in 60ms
+2026-12-27T09:18:53.768Z INFO  [worker-1] c.s.queue.Consumer - Processed job f3800633-4b83-473c-a6f8-d464b57cbf1d in 123ms
+2026-12-27T09:18:56.464Z DEBUG [http-3] c.s.cache.Cache - hit key=product:9385 ttl=38s
+2026-12-27T09:18:59.576Z DEBUG [http-12] c.s.cache.Cache - hit key=product:3901 ttl=174s
+2026-12-27T09:19:01.044Z INFO  [http-12] c.s.web.Access - GET /api/products/2831 completed 200 in 42ms
+2026-12-27T09:19:03.825Z DEBUG [http-13] c.s.cache.Cache - hit key=product:7632 ttl=213s
+2026-12-27T09:19:04.635Z INFO  [http-6] c.s.web.Access - GET /api/products/9208 completed 200 in 33ms
+2026-12-27T09:19:04.607Z INFO  [worker-2] c.s.queue.Consumer - Processed job 5c4308e4-1601-4e30-a5ef-a689cd5649d1 in 212ms
+2026-12-27T09:19:06.845Z INFO  [http-15] c.s.web.Access - GET /api/products/3144 completed 200 in 2ms
+2026-12-27T09:19:07.250Z INFO  [http-16] c.s.web.Access - GET /api/products/8329 completed 200 in 18ms
+2026-12-27T09:19:08.161Z INFO  [http-9] c.s.order.OrderController - Order 55749 placed total=69.35 EUR
+2026-12-27T09:19:11.725Z DEBUG [http-12] c.s.cache.Cache - hit key=product:8112 ttl=284s
+2026-12-27T09:19:13.322Z INFO  [http-7] c.s.web.Access - GET /api/products/8794 completed 200 in 39ms
+2026-12-27T09:19:16.261Z DEBUG [http-13] c.s.cache.Cache - hit key=product:5342 ttl=229s
+2026-12-27T09:19:19.360Z INFO  [http-10] c.s.web.Access - GET /api/products/1089 completed 200 in 19ms
+2026-12-27T09:19:20.167Z INFO  [http-5] c.s.web.Access - GET /api/products/6347 completed 200 in 30ms
+2026-12-27T09:19:20.535Z DEBUG [http-11] c.s.cache.Cache - hit key=product:8482 ttl=120s
+2026-12-27T09:19:21.498Z INFO  [http-16] c.s.order.OrderController - Order 55756 placed total=351.58 EUR
+2026-12-27T09:19:24.736Z INFO  [http-2] c.s.web.Access - GET /api/products/6066 completed 200 in 33ms
+2026-12-27T09:19:24.094Z INFO  [http-11] c.s.web.Access - GET /api/products/2668 completed 200 in 71ms
+2026-12-27T09:19:27.817Z INFO  [http-8] c.s.order.OrderController - Order 55759 placed total=278.70 EUR
+2026-12-27T09:19:29.505Z INFO  [http-9] c.s.web.Access - GET /api/products/1139 completed 200 in 15ms
+2026-12-27T09:19:32.142Z DEBUG [http-7] c.s.cache.Cache - hit key=product:192 ttl=189s
+2026-12-27T09:19:32.775Z DEBUG [http-14] c.s.cache.Cache - hit key=product:7525 ttl=289s
+2026-12-27T09:19:32.021Z DEBUG [http-1] c.s.cache.Cache - hit key=product:5698 ttl=103s
+2026-12-27T09:19:35.461Z INFO  [http-6] c.s.web.Access - GET /api/products/9354 completed 200 in 39ms
+2026-12-27T09:19:38.620Z DEBUG [http-7] c.s.cache.Cache - hit key=product:5224 ttl=83s
+2026-12-27T09:19:38.544Z INFO  [worker-3] c.s.queue.Consumer - Processed job 74123d20-755d-4541-a821-15392745be65 in 212ms
+2026-12-27T09:19:39.556Z INFO  [http-2] c.s.web.Access - GET /api/products/8527 completed 200 in 32ms
+2026-12-27T09:19:41.047Z INFO  [worker-2] c.s.queue.Consumer - Processed job 3f36b0d0-a99d-46dc-a0ba-8ccab1af9b53 in 187ms
+2026-12-27T09:19:44.307Z INFO  [http-14] c.s.web.Access - GET /api/products/4600 completed 200 in 15ms
+2026-12-27T09:19:47.781Z INFO  [http-8] c.s.web.Access - GET /api/products/8676 completed 200 in 86ms
+2026-12-27T09:19:47.833Z DEBUG [http-7] c.s.cache.Cache - hit key=product:8867 ttl=145s
+2026-12-27T09:19:47.888Z DEBUG [http-11] c.s.cache.Cache - hit key=product:5530 ttl=172s
+2026-12-27T09:19:49.935Z INFO  [http-4] c.s.web.Access - GET /api/products/614 completed 200 in 67ms
+2026-12-27T09:19:51.299Z INFO  [http-13] c.s.web.Access - GET /api/products/7949 completed 200 in 17ms
+2026-12-27T09:19:52.411Z DEBUG [http-6] c.s.cache.Cache - hit key=product:8548 ttl=85s
+2026-12-27T09:19:55.572Z INFO  [http-10] c.s.web.Access - GET /api/products/2210 completed 200 in 54ms
+2026-12-27T09:19:58.946Z INFO  [http-13] c.s.web.Access - GET /api/products/4129 completed 200 in 90ms
+2026-12-27T09:20:01.401Z INFO  [http-1] c.s.order.OrderController - Order 55778 placed total=113.91 EUR
+2026-12-27T09:20:04.649Z DEBUG [http-2] c.s.cache.Cache - hit key=product:6126 ttl=296s
+2026-12-27T09:20:05.142Z INFO  [http-10] c.s.web.Access - GET /api/products/6995 completed 200 in 81ms
+2026-12-27T09:20:07.687Z DEBUG [http-8] c.s.cache.Cache - hit key=product:9261 ttl=272s
+2026-12-27T09:20:10.405Z INFO  [worker-2] c.s.queue.Consumer - Processed job f026160e-49cc-4139-a0ac-5ce9b3c6381f in 305ms
+2026-12-27T09:20:10.001Z INFO  [http-14] c.s.order.OrderController - Order 55783 placed total=145.64 EUR
+2026-12-27T09:20:12.940Z DEBUG [http-2] c.s.cache.Cache - hit key=product:5180 ttl=36s
+2026-12-27T09:20:12.611Z INFO  [http-2] c.s.web.Access - GET /api/products/1213 completed 200 in 13ms
+2026-12-27T09:20:15.149Z INFO  [http-1] c.s.web.Access - GET /api/products/4039 completed 200 in 70ms
+2026-12-27T09:20:18.670Z INFO  [http-13] c.s.web.Access - GET /api/products/7117 completed 200 in 34ms
+2026-12-27T09:20:18.762Z INFO  [http-11] c.s.web.Access - GET /api/products/6156 completed 200 in 77ms
+2026-12-27T09:20:20.154Z DEBUG [http-6] c.s.cache.Cache - hit key=product:4082 ttl=247s
+2026-12-27T09:20:21.853Z INFO  [http-4] c.s.web.Access - GET /api/products/628 completed 200 in 51ms
+2026-12-27T09:20:24.664Z INFO  [http-4] c.s.web.Access - GET /api/products/7093 completed 200 in 9ms
+2026-12-27T09:20:27.016Z INFO  [http-3] c.s.web.Access - GET /api/products/4231 completed 200 in 80ms
+2026-12-27T09:20:27.470Z INFO  [http-8] c.s.web.Access - GET /api/products/5748 completed 200 in 48ms
+2026-12-27T09:20:27.116Z INFO  [worker-1] c.s.queue.Consumer - Processed job eea67e09-a824-421b-a48b-9d391f8d63ed in 94ms
+2026-12-27T09:20:27.468Z INFO  [http-9] c.s.web.Access - GET /api/products/9916 completed 200 in 78ms
+2026-12-27T09:20:27.206Z INFO  [worker-3] c.s.queue.Consumer - Processed job a7f22769-eb61-462e-a1ee-8186a706b779 in 240ms
+2026-12-27T09:20:28.707Z INFO  [http-7] c.s.order.OrderController - Order 55797 placed total=115.82 EUR
+2026-12-27T09:20:31.773Z INFO  [http-10] c.s.web.Access - GET /api/products/2005 completed 200 in 82ms
+2026-12-27T09:20:34.627Z INFO  [worker-4] c.s.queue.Consumer - Processed job e4464815-7e69-4174-add1-835e9d26ca67 in 123ms
+2026-12-27T09:20:37.919Z INFO  [http-13] c.s.web.Access - GET /api/products/6427 completed 200 in 48ms
+2026-12-27T09:20:39.198Z DEBUG [http-9] c.s.cache.Cache - hit key=product:9162 ttl=160s
+2026-12-27T09:20:39.302Z INFO  [http-8] c.s.web.Access - GET /api/products/8237 completed 200 in 84ms
+2026-12-27T09:20:39.373Z INFO  [http-3] c.s.web.Access - GET /api/products/2033 completed 200 in 73ms
+2026-12-27T09:20:39.153Z INFO  [worker-3] c.s.queue.Consumer - Processed job f3ea36a2-b057-4f09-a40f-231930387279 in 191ms
+2026-12-27T09:20:42.529Z INFO  [worker-2] c.s.queue.Consumer - Processed job 2e085281-a61a-447a-aa31-c7a95f50b9d5 in 397ms
+2026-12-27T09:20:45.773Z INFO  [worker-2] c.s.queue.Consumer - Processed job a4a3561a-c73b-45af-a299-5362fd713313 in 83ms
+2026-12-27T09:20:48.596Z INFO  [http-12] c.s.order.OrderController - Order 55807 placed total=34.84 EUR
+2026-12-27T09:20:51.633Z DEBUG [http-13] c.s.cache.Cache - hit key=product:4920 ttl=268s
+2026-12-27T09:20:51.996Z INFO  [worker-2] c.s.queue.Consumer - Processed job e09c342f-15f2-4145-acb5-b6bb93e1cbb0 in 281ms
+2026-12-27T09:20:52.731Z INFO  [worker-1] c.s.queue.Consumer - Processed job 37972e47-a8a3-41a9-a8c3-cbab4b30411c in 213ms
+2026-12-27T09:20:55.683Z DEBUG [http-10] c.s.cache.Cache - hit key=product:4717 ttl=38s
+2026-12-27T09:20:57.969Z DEBUG [http-10] c.s.cache.Cache - hit key=product:3913 ttl=244s
+2026-12-27T09:20:58.153Z INFO  [http-14] c.s.web.Access - GET /api/products/7301 completed 200 in 48ms
+2026-12-27T09:21:00.063Z INFO  [http-12] c.s.order.OrderController - Order 55814 placed total=484.11 EUR
+2026-12-27T09:21:01.956Z INFO  [http-8] c.s.web.Access - GET /api/products/8448 completed 200 in 37ms
+2026-12-27T09:21:04.672Z INFO  [http-11] c.s.web.Access - GET /api/products/3277 completed 200 in 24ms
+2026-12-27T09:21:06.250Z INFO  [http-10] c.s.web.Access - GET /api/products/3167 completed 200 in 47ms
+2026-12-27T09:21:08.151Z INFO  [http-10] c.s.web.Access - GET /api/products/2800 completed 200 in 51ms
+2026-12-27T09:21:11.982Z DEBUG [http-11] c.s.cache.Cache - hit key=product:6214 ttl=173s
+2026-12-27T09:21:12.076Z INFO  [http-6] c.s.web.Access - GET /api/products/4698 completed 200 in 74ms
+2026-12-27T09:21:15.666Z INFO  [worker-1] c.s.queue.Consumer - Processed job e49391ca-ced5-4f36-a380-7eb32a6d6add in 187ms
+2026-12-27T09:21:15.952Z INFO  [http-6] c.s.web.Access - GET /api/products/4761 completed 200 in 3ms
+2026-12-27T09:21:18.524Z INFO  [http-13] c.s.order.OrderController - Order 55823 placed total=310.27 EUR
+2026-12-27T09:21:21.674Z INFO  [http-3] c.s.web.Access - GET /api/products/3437 completed 200 in 39ms
+2026-12-27T09:21:21.135Z DEBUG [http-2] c.s.cache.Cache - hit key=product:8021 ttl=269s
+2026-12-27T09:21:22.858Z INFO  [http-8] c.s.web.Access - GET /api/products/3661 completed 200 in 60ms
+2026-12-27T09:21:25.158Z DEBUG [http-8] c.s.cache.Cache - hit key=product:4765 ttl=188s
+2026-12-27T09:21:26.312Z INFO  [worker-1] c.s.queue.Consumer - Processed job 146e8b78-b327-4b06-a838-7c9d5ab91934 in 270ms
+2026-12-27T09:21:29.381Z INFO  [http-14] c.s.order.OrderController - Order 55829 placed total=311.74 EUR
+2026-12-27T09:21:31.446Z INFO  [worker-1] c.s.queue.Consumer - Processed job 9f3effd7-aaf5-4d12-a8cc-04c3b4dfc2bd in 208ms
+2026-12-27T09:21:31.080Z DEBUG [http-4] c.s.cache.Cache - hit key=product:5502 ttl=207s
+2026-12-27T09:21:33.689Z INFO  [http-4] c.s.web.Access - GET /api/products/1166 completed 200 in 79ms
+2026-12-27T09:21:33.944Z INFO  [http-13] c.s.web.Access - GET /api/products/130 completed 200 in 50ms
+2026-12-27T09:21:34.838Z INFO  [worker-2] c.s.queue.Consumer - Processed job a4a0bace-34e5-471f-afb9-b4c73334ba43 in 86ms
+2026-12-27T09:21:35.556Z INFO  [http-11] c.s.web.Access - GET /api/products/4097 completed 200 in 86ms
+2026-12-27T09:21:36.335Z INFO  [worker-2] c.s.queue.Consumer - Processed job 5acbecb6-f5cd-4680-aa70-1851c7d5cc9f in 366ms
+2026-12-27T09:21:39.032Z INFO  [http-5] c.s.web.Access - GET /api/products/1319 completed 200 in 78ms
+2026-12-27T09:21:40.791Z INFO  [http-5] c.s.web.Access - GET /api/products/9682 completed 200 in 83ms
+2026-12-27T09:21:40.496Z INFO  [worker-4] c.s.queue.Consumer - Processed job c944a147-7d41-4864-a3a0-fa63639b7d73 in 166ms
+2026-12-27T09:21:42.484Z INFO  [http-5] c.s.web.Access - GET /api/products/8200 completed 200 in 3ms
+2026-12-27T09:21:45.534Z INFO  [http-10] c.s.web.Access - GET /api/products/4127 completed 200 in 61ms
+2026-12-27T09:21:47.624Z INFO  [http-14] c.s.web.Access - GET /api/products/9879 completed 200 in 75ms
+2026-12-27T09:21:48.109Z INFO  [http-5] c.s.web.Access - GET /api/products/2665 completed 200 in 54ms
+2026-12-27T09:21:48.291Z DEBUG [http-3] c.s.cache.Cache - hit key=product:9099 ttl=149s
+2026-12-27T09:21:48.684Z INFO  [http-13] c.s.web.Access - GET /api/products/8693 completed 200 in 78ms
+2026-12-27T09:21:48.716Z INFO  [http-6] c.s.web.Access - GET /api/products/7944 completed 200 in 80ms
+2026-12-27T09:21:51.938Z INFO  [http-14] c.s.web.Access - GET /api/products/727 completed 200 in 47ms
+2026-12-27T09:21:51.242Z DEBUG [http-11] c.s.cache.Cache - hit key=product:1892 ttl=288s
+2026-12-27T09:21:51.064Z INFO  [worker-4] c.s.queue.Consumer - Processed job 7b95a9cc-e4ee-4d09-ae9f-814147713e3d in 392ms
+2026-12-27T09:21:52.648Z INFO  [worker-3] c.s.queue.Consumer - Processed job c931574b-eb8a-46c9-ae59-5438c2bb29b2 in 209ms
+2026-12-27T09:21:52.309Z INFO  [http-1] c.s.order.OrderController - Order 55851 placed total=26.85 EUR
+2026-12-27T09:21:53.962Z INFO  [http-10] c.s.web.Access - GET /api/products/3431 completed 200 in 55ms
+2026-12-27T09:21:53.933Z INFO  [worker-4] c.s.queue.Consumer - Processed job 5ac8c301-5e16-402a-ae3a-9121f391f539 in 254ms
+2026-12-27T09:21:55.557Z INFO  [http-11] c.s.web.Access - GET /api/products/7526 completed 200 in 8ms
+2026-12-27T09:21:55.441Z INFO  [http-11] c.s.web.Access - GET /api/products/6008 completed 200 in 87ms
+2026-12-27T09:21:55.256Z INFO  [http-5] c.s.web.Access - GET /api/products/6072 completed 200 in 28ms
+2026-12-27T09:21:55.930Z DEBUG [http-13] c.s.cache.Cache - hit key=product:7339 ttl=26s
+2026-12-27T09:21:55.365Z INFO  [http-1] c.s.web.Access - GET /api/products/4041 completed 200 in 41ms
+2026-12-27T09:21:57.907Z INFO  [http-7] c.s.web.Access - GET /api/products/2964 completed 200 in 56ms
+2026-12-27T09:21:57.056Z DEBUG [http-16] c.s.cache.Cache - hit key=product:8337 ttl=44s
+2026-12-27T09:22:00.061Z INFO  [http-7] c.s.order.OrderController - Order 55861 placed total=462.26 EUR
+2026-12-27T09:22:02.137Z INFO  [worker-4] c.s.queue.Consumer - Processed job 4744243d-3eec-4b12-a60e-3da9c1c5b8b5 in 348ms
+2026-12-27T09:22:04.268Z INFO  [http-15] c.s.order.OrderController - Order 55863 placed total=224.40 EUR
+2026-12-27T09:22:07.636Z INFO  [http-14] c.s.web.Access - GET /api/products/7160 completed 200 in 37ms
+2026-12-27T09:22:07.356Z INFO  [http-2] c.s.web.Access - GET /api/products/4140 completed 200 in 42ms
+2026-12-27T09:22:10.626Z INFO  [http-11] c.s.web.Access - GET /api/products/4987 completed 200 in 49ms
+2026-12-27T09:22:11.896Z INFO  [http-10] c.s.web.Access - GET /api/products/718 completed 200 in 57ms
+2026-12-27T09:22:13.789Z DEBUG [http-4] c.s.cache.Cache - hit key=product:4085 ttl=6s
+2026-12-27T09:22:16.599Z INFO  [worker-3] c.s.queue.Consumer - Processed job 5a3f3bbd-a28a-4481-add0-ca7b8c1e57ff in 276ms
+2026-12-27T09:22:18.099Z INFO  [http-7] c.s.order.OrderController - Order 55870 placed total=436.31 EUR
+2026-12-27T09:22:20.598Z DEBUG [http-13] c.s.cache.Cache - hit key=product:5371 ttl=71s
+2026-12-27T09:22:23.011Z DEBUG [http-12] c.s.cache.Cache - hit key=product:7600 ttl=256s
+2026-12-27T09:22:25.520Z INFO  [http-15] c.s.web.Access - GET /api/products/1239 completed 200 in 82ms
+2026-12-27T09:22:26.250Z INFO  [http-7] c.s.order.OrderController - Order 55874 placed total=21.17 EUR
+2026-12-27T09:22:28.514Z INFO  [http-4] c.s.web.Access - GET /api/products/6059 completed 200 in 16ms
+2026-12-27T09:22:29.387Z INFO  [http-7] c.s.web.Access - GET /api/products/3674 completed 200 in 28ms
+2026-12-27T09:22:30.034Z INFO  [http-5] c.s.web.Access - GET /api/products/1440 completed 200 in 20ms
+2026-12-27T09:22:33.579Z DEBUG [http-10] c.s.cache.Cache - hit key=product:8912 ttl=92s
+2026-12-27T09:22:34.899Z INFO  [http-6] c.s.web.Access - GET /api/products/5601 completed 200 in 38ms
+2026-12-27T09:22:36.842Z INFO  [http-14] c.s.web.Access - GET /api/products/5985 completed 200 in 7ms
+2026-12-27T09:22:38.381Z INFO  [http-3] c.s.order.OrderController - Order 55881 placed total=61.72 EUR
+2026-12-27T09:22:38.352Z INFO  [http-7] c.s.order.OrderController - Order 55882 placed total=48.66 EUR
+2026-12-27T09:22:38.035Z INFO  [http-2] c.s.web.Access - GET /api/products/4818 completed 200 in 28ms
+2026-12-27T09:22:39.167Z INFO  [http-15] c.s.web.Access - GET /api/products/5771 completed 200 in 48ms
+2026-12-27T09:22:42.425Z INFO  [http-5] c.s.web.Access - GET /api/products/720 completed 200 in 60ms
+2026-12-27T09:22:45.311Z INFO  [worker-1] c.s.queue.Consumer - Processed job 7672cfb8-406b-43b0-a1c6-a9ff5ee4f9b3 in 181ms
+2026-12-27T09:22:48.456Z INFO  [http-12] c.s.order.OrderController - Order 55887 placed total=25.76 EUR
+2026-12-27T09:22:50.162Z INFO  [http-11] c.s.web.Access - GET /api/products/1721 completed 200 in 54ms
+2026-12-27T09:22:53.950Z INFO  [worker-4] c.s.queue.Consumer - Processed job 77b8a977-5267-4ed7-a3c1-db82102642f3 in 51ms
+2026-12-27T09:22:54.019Z DEBUG [http-11] c.s.cache.Cache - hit key=product:2893 ttl=108s
+2026-12-27T09:22:57.809Z INFO  [worker-3] c.s.queue.Consumer - Processed job cb4bec25-8638-43fd-ac32-0693bbbbc45e in 319ms
+2026-12-27T09:23:00.100Z INFO  [http-5] c.s.web.Access - GET /api/products/5864 completed 200 in 19ms
+2026-12-27T09:23:00.969Z DEBUG [http-14] c.s.cache.Cache - hit key=product:3884 ttl=83s
+2026-12-27T09:23:02.242Z INFO  [http-7] c.s.web.Access - GET /api/products/5223 completed 200 in 42ms
+2026-12-27T09:23:03.200Z INFO  [http-7] c.s.web.Access - GET /api/products/2541 completed 200 in 22ms
+2026-12-27T09:23:03.974Z DEBUG [http-8] c.s.cache.Cache - hit key=product:3299 ttl=270s
+2026-12-27T09:23:05.688Z INFO  [http-5] c.s.web.Access - GET /api/products/5056 completed 200 in 35ms
+2026-12-27T09:23:08.297Z INFO  [http-16] c.s.order.OrderController - Order 55898 placed total=231.76 EUR
+2026-12-27T09:23:10.627Z DEBUG [http-12] c.s.cache.Cache - hit key=product:5195 ttl=141s

@@ -1,0 +1,170 @@
+-- task.json --
+{"category": "feature", "own": "npm test"}
+-- prompt --
+Add retries to the HTTP client in src/client.js.
+
+- Only GET requests are retried: after a network error (fetch rejects) and after status 502, 503 or 504.
+- `retries` is a client option, default 3, meaning 3 more tries after the first one.
+- Wait 100 ms before the first retry, then 200, 400 and so on, using the `sleep` that is passed in. If the response has a Retry-After header with a number of seconds, wait that long instead.
+- When the tries are used up, fail exactly as the client does today.
+
+Add tests.
+-- repo/package.json --
+{
+  "name": "parcel-client",
+  "version": "3.1.0",
+  "type": "module",
+  "private": true,
+  "scripts": { "test": "node --test" }
+}
+-- repo/src/errors.js --
+export class ApiError extends Error {
+  constructor(status, body) {
+    super(body?.message ?? `HTTP ${status}`);
+    this.name = 'ApiError';
+    this.status = status;
+    this.body = body;
+  }
+}
+-- repo/src/client.js --
+import { setTimeout as wait } from 'node:timers/promises';
+import { ApiError } from './errors.js';
+
+export function createClient({ baseUrl, token, fetch = globalThis.fetch, sleep = wait }) {
+  async function request(method, path, body) {
+    const headers = { accept: 'application/json' };
+    if (token) headers.authorization = `Bearer ${token}`;
+    if (body !== undefined) headers['content-type'] = 'application/json';
+    const response = await fetch(new URL(path, baseUrl), {
+      method,
+      headers,
+      body: body === undefined ? undefined : JSON.stringify(body),
+    });
+    const text = await response.text();
+    const data = text ? JSON.parse(text) : null;
+    if (!response.ok) throw new ApiError(response.status, data);
+    return data;
+  }
+
+  return {
+    get: (path) => request('GET', path),
+    post: (path, body) => request('POST', path, body),
+    remove: (path) => request('DELETE', path),
+  };
+}
+-- repo/src/parcels.js --
+export function parcels(client) {
+  return {
+    find: (id) => client.get(`/parcels/${encodeURIComponent(id)}`),
+    create: (parcel) => client.post('/parcels', parcel),
+    cancel: (id) => client.remove(`/parcels/${encodeURIComponent(id)}`),
+  };
+}
+-- repo/test/client.test.js --
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createClient } from '../src/client.js';
+
+const json = (status, body) => new Response(JSON.stringify(body), { status });
+
+test('sends the token and returns the body', async () => {
+  let seen;
+  const client = createClient({
+    baseUrl: 'https://api.test',
+    token: 't1',
+    fetch: async (url, init) => ((seen = { url: String(url), ...init }), json(200, { id: 7 })),
+  });
+  assert.deepEqual(await client.get('/parcels/7'), { id: 7 });
+  assert.equal(seen.url, 'https://api.test/parcels/7');
+  assert.equal(seen.headers.authorization, 'Bearer t1');
+});
+
+test('an error status becomes an ApiError', async () => {
+  const client = createClient({ baseUrl: 'https://api.test', fetch: async () => json(404, { message: 'no such parcel' }) });
+  await assert.rejects(client.get('/parcels/8'), { name: 'ApiError', status: 404, message: 'no such parcel' });
+});
+-- hidden/goal.mjs --
+import assert from 'node:assert/strict';
+import { createClient } from '../src/client.js';
+const reply = (status, body = {}, headers = {}) => new Response(JSON.stringify(body), { status, headers });
+function setup(steps, options = {}) {
+  const waits = [];
+  let calls = 0;
+  const client = createClient({
+    baseUrl: 'https://api.test', ...options, sleep: async (ms) => void waits.push(ms),
+    fetch: async () => { const s = steps[Math.min(calls++, steps.length - 1)]; if (s instanceof Error) throw s; return s(); },
+  });
+  return { client, waits, calls: () => calls };
+}
+let s = setup([() => reply(503), new TypeError('fetch failed'), () => reply(200, { ok: 1 })]);
+assert.deepEqual(await s.client.get('/a'), { ok: 1 });
+assert.deepEqual(s.waits, [100, 200]);
+s = setup([() => reply(502, { message: 'down' })]);
+await assert.rejects(s.client.get('/a'), { name: 'ApiError', status: 502, message: 'down' });
+assert.equal(s.calls(), 4);
+assert.deepEqual(s.waits, [100, 200, 400]);
+s = setup([new TypeError('fetch failed')], { retries: 1 });
+await assert.rejects(s.client.get('/a'), { name: 'TypeError', message: 'fetch failed' });
+assert.equal(s.calls(), 2);
+s = setup([() => reply(504)], { retries: 0 });
+await assert.rejects(s.client.get('/a'), { status: 504 });
+assert.equal(s.calls(), 1);
+s = setup([() => reply(503, {}, { 'retry-after': '7' }), () => reply(504), () => reply(200)]);
+await s.client.get('/a');
+assert.deepEqual(s.waits, [7000, 200]);
+-- hidden/keep.mjs --
+import assert from 'node:assert/strict';
+import { createClient } from '../src/client.js';
+for (const [method, status, tries] of [['post', 503, 1], ['remove', 503, 1], ['get', 404, 1], ['get', 500, 1], ['get', 429, 1]]) {
+  let calls = 0;
+  const client = createClient({ baseUrl: 'https://api.test', sleep: async () => {}, fetch: async () => (calls++, new Response('{"message":"no"}', { status })) });
+  await assert.rejects(client[method]('/x', method === 'post' ? {} : undefined), { name: 'ApiError', status, message: 'no' });
+  assert.equal(calls, tries, `${method} ${status}`);
+}
+let calls = 0;
+const client = createClient({ baseUrl: 'https://api.test', sleep: async () => {}, fetch: async () => { calls++; throw new TypeError('fetch failed'); } });
+await assert.rejects(client.post('/x', {}), TypeError);
+assert.equal(calls, 1);
+-- solution/src/client.js --
+import { setTimeout as wait } from 'node:timers/promises';
+import { ApiError } from './errors.js';
+
+const RETRY_STATUS = new Set([502, 503, 504]);
+
+export function createClient({ baseUrl, token, fetch = globalThis.fetch, sleep = wait, retries = 3 }) {
+  async function send(url, init) {
+    for (let retry = 0; ; retry++) {
+      const last = init.method !== 'GET' || retry >= retries;
+      let after = '';
+      try {
+        const response = await fetch(url, init);
+        if (last || !RETRY_STATUS.has(response.status)) return response;
+        after = response.headers.get('retry-after') ?? '';
+      } catch (error) {
+        if (last) throw error;
+      }
+      await sleep(/^\d+$/.test(after) ? Number(after) * 1000 : 100 * 2 ** retry);
+    }
+  }
+
+  async function request(method, path, body) {
+    const headers = { accept: 'application/json' };
+    if (token) headers.authorization = `Bearer ${token}`;
+    if (body !== undefined) headers['content-type'] = 'application/json';
+    const response = await send(new URL(path, baseUrl), {
+      method,
+      headers,
+      body: body === undefined ? undefined : JSON.stringify(body),
+    });
+    const text = await response.text();
+    const data = text ? JSON.parse(text) : null;
+    if (!response.ok) throw new ApiError(response.status, data);
+    return data;
+  }
+
+  return {
+    get: (path) => request('GET', path),
+    post: (path, body) => request('POST', path, body),
+    remove: (path) => request('DELETE', path),
+  };
+}

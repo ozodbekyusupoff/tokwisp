@@ -1,0 +1,1 @@
+{"name":"bench-toolchain","private":true,"description":"The TypeScript compiler that the TypeScript tasks find in their node_modules.","devDependencies":{"@types/node":"24.19.5","typescript":"7.1.2"}}

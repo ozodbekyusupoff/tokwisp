@@ -1,0 +1,18 @@
+---
+import Text from './Text.astro';
+const facts = [
+  ['No telemetry', 'TokWisp sends no usage data, no crash reports and no identifiers. There is no server of ours to send them to.'],
+  ['One command uses the network', '`tokwisp update`, and only when you type it. The installer downloads the release once.'],
+  ['Originals stay on your disk', 'They are kept so they can be expanded. `tokwisp cache clear` removes them, and `tokwisp uninstall --purge` removes everything.'],
+  ['The dashboard is yours alone', 'It listens on 127.0.0.1 only and asks for a random key that changes on every start.'],
+  ['Your agent still talks to its provider', 'TokWisp shortens what is sent. It does not change who receives it.'],
+];
+---
+<section class="section border-t border-line" id="privacy">
+  <div class="wrap">
+    <h2 class="mb-14 max-w-[16ch] text-[clamp(2.75rem,8.4vw,6.5rem)] leading-[0.94] font-semibold tracking-[-0.055em]">Your code stays on your machine.</h2>
+    <dl class="border-t border-line">
+      {facts.map(([t, d]) => <div class="grid gap-x-16 gap-y-1 border-b border-line py-5 lg:grid-cols-[22rem_1fr]"><dt class="font-display text-lg font-medium">{t}</dt><dd class="max-w-[62ch] text-muted"><Text text={d} /></dd></div>)}
+    </dl>
+  </div>
+</section>

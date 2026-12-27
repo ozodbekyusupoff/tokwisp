@@ -1,0 +1,11 @@
+{
+  "name": "tokwisp",
+  "displayName": "TokWisp",
+  "version": "0.1.0",
+  "description": "Fewer tokens. Same intelligence. Shortens noisy tool output before Claude reads it. Runs on your machine.",
+  "author": { "name": "Ozodbek Yusupov", "url": "https://github.com/ozodbekyusupoff" },
+  "homepage": "https://tokwisp.web.app",
+  "repository": "https://github.com/ozodbekyusupoff/tokwisp",
+  "license": "MIT",
+  "keywords": ["tokens", "context", "cost", "hooks", "mcp"]
+}

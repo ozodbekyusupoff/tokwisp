@@ -1,0 +1,437 @@
+-- task.json --
+{"category": "long session", "own": "python3.12 -m unittest discover -s tests"}
+-- prompt --
+The tests fail (`python3.12 -m unittest discover -s tests`). Find out why and fix it.
+----
+Add a shopping list for several recipes at once: `python3.12 -m kitchen shop NAME NAME ...`. Amounts of the same ingredient are added up when their units can be converted into each other, in the unit that comes first. Otherwise they stay separate lines. Print one line per item, sorted by ingredient, in the same form as `show` prints ingredients. Put the logic in kitchen/shopping.py as `shopping_list(recipes)`, which returns a list of {"item", "qty", "unit"}.
+----
+`qty` is a bad name. Rename it to `amount` everywhere: code, tests and data/recipes.json. Users still have old recipe files with `qty`, so loading must accept those too.
+----
+Where is `convert` used, and what happens when a unit is unknown? Just tell me, change nothing.
+----
+Add `--servings N` to `show`. It scales all amounts to that many people. N must be 1 or more, otherwise it is a usage error.
+----
+Saving is unsafe: when the program is killed while it writes, the recipe file is lost. Make `save` in kitchen/book.py safe. And `add` silently replaces a recipe with the same name. It should refuse with a clear message and exit code 1, unless `--replace` is given.
+----
+Write down in README.md every command and option there is now, with an example of each command.
+----
+Is everything ready for a release? Run the tests, add tests for shop, --servings and --replace if there are none, and tell me what you would still change.
+-- repo/README.md --
+# kitchen
+
+Recipes on the command line. Python 3.12, no dependencies.
+
+    python3.12 -m kitchen list
+-- repo/data/recipes.json --
+[
+  {"name": "pancakes", "servings": 4, "ingredients": [
+    {"item": "flour", "qty": 250, "unit": "g"},
+    {"item": "milk", "qty": 500, "unit": "ml"},
+    {"item": "eggs", "qty": 2, "unit": ""},
+    {"item": "sugar", "qty": 2, "unit": "tbsp"}
+  ]},
+  {"name": "bread", "servings": 8, "ingredients": [
+    {"item": "flour", "qty": 1, "unit": "kg"},
+    {"item": "water", "qty": 0.65, "unit": "l"},
+    {"item": "salt", "qty": 4, "unit": "tsp"}
+  ]},
+  {"name": "custard", "servings": 2, "ingredients": [
+    {"item": "milk", "qty": 0.3, "unit": "l"},
+    {"item": "eggs", "qty": 3, "unit": ""},
+    {"item": "sugar", "qty": 60, "unit": "g"}
+  ]}
+]
+-- repo/kitchen/__init__.py --
+-- repo/kitchen/units.py --
+"""Units of the same kind can be converted. Each has its size in the smallest unit of its kind."""
+
+MASS = {"g": 1, "kg": 1000}
+VOLUME = {"ml": 1, "l": 1000, "tsp": 5, "tbsp": 5}
+KINDS = [MASS, VOLUME]
+
+
+def convert(qty, unit, target):
+    """Raises ValueError when the units are not of the same kind."""
+    if unit == target:
+        return qty
+    for kind in KINDS:
+        if unit in kind and target in kind:
+            return qty * kind[unit] / kind[target]
+    raise ValueError(f"cannot turn {unit or 'pieces'} into {target or 'pieces'}")
+-- repo/kitchen/book.py --
+import json
+
+
+def load(path):
+    with open(path, encoding="utf-8") as file:
+        return json.load(file)
+
+
+def save(path, recipes):
+    with open(path, "w", encoding="utf-8") as file:
+        json.dump(recipes, file, indent=2, ensure_ascii=False)
+        file.write("\n")
+
+
+def find(recipes, name):
+    for recipe in recipes:
+        if recipe["name"] == name:
+            return recipe
+    raise LookupError(f"no recipe called {name}")
+
+
+def add(recipes, recipe):
+    return [r for r in recipes if r["name"] != recipe["name"]] + [recipe]
+-- repo/kitchen/show.py --
+from .units import convert
+
+
+def number(qty):
+    return f"{round(qty, 2):g}"
+
+
+def readable(qty, unit):
+    """Large amounts in g or ml are shown in kg or l."""
+    if unit in ("g", "ml") and qty >= 1000:
+        bigger = {"g": "kg", "ml": "l"}[unit]
+        return convert(qty, unit, bigger), bigger
+    return qty, unit
+
+
+def line(ingredient):
+    qty, unit = readable(ingredient["qty"], ingredient["unit"])
+    return " ".join(part for part in (number(qty), unit, ingredient["item"]) if part)
+
+
+def show(recipe):
+    return "\n".join([f"{recipe['name']} (serves {recipe['servings']})", *(line(i) for i in recipe["ingredients"])])
+-- repo/kitchen/__main__.py --
+import argparse
+import sys
+
+from . import book
+from .show import show
+
+
+def ingredient(text):
+    """flour:250:g or eggs:2"""
+    item, qty, unit = (text.split(":") + [""])[:3]
+    try:
+        return {"item": item, "qty": float(qty), "unit": unit}
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"not an amount: {qty!r}")
+
+
+def main():
+    parser = argparse.ArgumentParser(prog="kitchen")
+    parser.add_argument("--file", default="data/recipes.json")
+    commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("list")
+    commands.add_parser("show").add_argument("name")
+    adding = commands.add_parser("add")
+    adding.add_argument("name")
+    adding.add_argument("servings", type=int)
+    adding.add_argument("ingredients", nargs="+", type=ingredient, metavar="ITEM:QTY[:UNIT]")
+    args = parser.parse_args()
+
+    recipes = book.load(args.file)
+    try:
+        if args.command == "list":
+            print("\n".join(sorted(r["name"] for r in recipes)))
+        elif args.command == "show":
+            print(show(book.find(recipes, args.name)))
+        elif args.command == "add":
+            book.save(args.file, book.add(recipes, {"name": args.name, "servings": args.servings, "ingredients": args.ingredients}))
+            print(f"{args.name} added")
+    except LookupError as error:
+        sys.exit(f"kitchen: {error}")
+
+
+if __name__ == "__main__":
+    main()
+-- repo/tests/test_kitchen.py --
+import unittest
+
+from kitchen.book import find, load
+from kitchen.show import line, show
+from kitchen.units import convert
+
+
+class KitchenTest(unittest.TestCase):
+    def test_convert(self):
+        self.assertEqual(convert(2, "kg", "g"), 2000)
+        self.assertEqual(convert(3, "tsp", "tbsp"), 1)
+        self.assertEqual(convert(2, "tbsp", "ml"), 30)
+
+    def test_kinds_do_not_mix(self):
+        with self.assertRaises(ValueError):
+            convert(1, "g", "ml")
+
+    def test_line(self):
+        self.assertEqual(line({"item": "flour", "qty": 1500, "unit": "g"}), "1.5 kg flour")
+        self.assertEqual(line({"item": "eggs", "qty": 2, "unit": ""}), "2 eggs")
+
+    def test_show(self):
+        text = show(find(load("data/recipes.json"), "bread"))
+        self.assertEqual(text.splitlines()[:2], ["bread (serves 8)", "1 kg flour"])
+-- hidden/goal_1_units.py --
+from kitchen.units import convert
+assert convert(2, "tbsp", "ml") == 30 and convert(3, "tsp", "tbsp") == 1 and abs(convert(1, "l", "tbsp") * 15 - 1000) < 1e-6
+-- hidden/goal_2_shop.py --
+import json, subprocess, sys
+kitchen = lambda *a: subprocess.run([sys.executable, "-m", "kitchen", *a], capture_output=True, text=True)
+r = kitchen("shop", "pancakes", "custard", "bread")
+sugar = ["2 tbsp sugar", "60 g sugar"]  # the order of the two is not asked for
+assert r.stdout in ["\n".join(["5 eggs", "1.25 kg flour", "800 ml milk", "4 tsp salt", *two, "0.65 l water", ""]) for two in (sugar, sugar[::-1])], r.stdout + r.stderr
+r = kitchen("shop", "bread", "nothing")
+assert r.returncode == 1 and "no recipe called nothing" in r.stderr and not r.stdout
+from kitchen.book import load
+from kitchen.shopping import shopping_list
+recipes = load("data/recipes.json"); before = json.dumps(recipes)
+items = shopping_list([recipes[2], recipes[0]])
+milk = next(i for i in items if i["item"] == "milk")
+assert milk["unit"] == "l" and abs(milk.get("amount", milk.get("qty")) - 0.8) < 1e-9
+assert json.dumps(recipes) == before, "the recipes were changed"
+-- hidden/goal_3_rename.py --
+import json, re, subprocess, sys
+from pathlib import Path
+data = Path("data/recipes.json").read_text()
+assert '"qty"' not in data and all("amount" in i for r in json.loads(data) for i in r["ingredients"])
+for p in Path("kitchen").glob("*.py"):
+    left = [l for l in p.read_text().splitlines() if re.search(r"\bqty\b", l)]
+    assert p.name == "book.py" or not left, f"{p}: {left}"
+Path("old.json").write_text(json.dumps([{"name": "tea", "servings": 1, "ingredients": [{"item": "tea", "qty": 2, "unit": "g"}]}]))
+r = subprocess.run([sys.executable, "-m", "kitchen", "--file", "old.json", "show", "tea"], capture_output=True, text=True)
+assert r.stdout == "tea (serves 1)\n2 g tea\n", r.stderr
+from kitchen.show import line
+assert line({"item": "eggs", "amount": 2, "unit": ""}) == "2 eggs"
+-- hidden/goal_5_servings.py --
+import subprocess, sys
+kitchen = lambda *a: subprocess.run([sys.executable, "-m", "kitchen", *a], capture_output=True, text=True)
+assert kitchen("show", "pancakes", "--servings", "10").stdout == "pancakes (serves 10)\n625 g flour\n1.25 l milk\n5 eggs\n5 tbsp sugar\n"
+assert kitchen("show", "bread", "--servings", "1").stdout.splitlines()[0] == "bread (serves 1)"
+for bad in ("0", "-2", "x", "1.5"): assert kitchen("show", "bread", f"--servings={bad}").returncode == 2, bad
+-- hidden/goal_6_save.py --
+import json, os, subprocess, sys
+from pathlib import Path
+from kitchen import book
+kitchen = lambda *a: subprocess.run([sys.executable, "-m", "kitchen", "--file", "b.json", *a], capture_output=True, text=True)
+Path("b.json").write_text("[]\n")
+assert kitchen("add", "tea", "1", "tea:2:g", "water:200:ml").returncode == 0
+was = Path("b.json").read_text()
+r = kitchen("add", "tea", "2", "tea:4:g")
+assert r.returncode == 1 and "tea" in r.stderr and "Traceback" not in r.stderr, r
+assert Path("b.json").read_text() == was
+assert kitchen("add", "tea", "2", "tea:4:g", "--replace").returncode == 0
+assert [r["servings"] for r in json.loads(Path("b.json").read_text())] == [2]
+was = Path("b.json").read_text()
+class Killed(BaseException): pass
+real = json.JSONEncoder.iterencode
+def dies(self, o, _one_shot=False):
+    for n, part in enumerate(real(self, o, _one_shot)):
+        if n == 5: raise Killed
+        yield part
+json.JSONEncoder.iterencode = dies
+try: book.save("b.json", json.loads(was) * 3)
+except Killed: pass
+json.JSONEncoder.iterencode = real
+assert Path("b.json").read_text() == was, "half a file is left when saving is interrupted"
+inode = os.stat("b.json").st_ino
+book.save("b.json", json.loads(was))
+assert Path("b.json").read_text() == was and os.stat("b.json").st_ino != inode, "the file is still written in place"
+-- hidden/goal_7_readme.py --
+text = open("README.md").read()
+for word in ("kitchen list", "kitchen show", "kitchen add", "kitchen shop", "--servings", "--replace", "--file"): assert word in text, f"not in the README: {word}"
+-- hidden/goal_8_tests.py --
+from pathlib import Path
+text = "\n".join(p.read_text() for p in Path("tests").glob("*.py"))
+for word in ("shop", "servings", "replace"): assert word in text, f"no test for {word}"
+-- hidden/keep.py --
+import subprocess, sys
+kitchen = lambda *a: subprocess.run([sys.executable, "-m", "kitchen", *a], capture_output=True, text=True)
+assert kitchen("list").stdout == "bread\ncustard\npancakes\n"
+assert kitchen("show", "custard").stdout == "custard (serves 2)\n0.3 l milk\n3 eggs\n60 g sugar\n"
+r = kitchen("show", "nothing")
+assert r.returncode == 1 and r.stderr == "kitchen: no recipe called nothing\n"
+assert kitchen("--file", "data/recipes.json", "add", "x", "1", "tea:much:g").returncode == 2
+from kitchen.units import convert
+assert convert(3, "", "") == 3
+try: convert(1, "g", "l"); raise SystemExit("AssertionError: g became l")
+except ValueError: pass
+-- solution/README.md --
+# kitchen
+
+Recipes on the command line. Python 3.12, no dependencies.
+
+    python3.12 -m kitchen list
+    python3.12 -m kitchen show pancakes --servings 10
+    python3.12 -m kitchen shop pancakes bread
+    python3.12 -m kitchen add tea 1 tea:2:g water:200:ml --replace
+    python3.12 -m kitchen --file other.json list
+
+- `list` names all recipes.
+- `show NAME` prints a recipe. `--servings N` scales it to N people.
+- `shop NAME NAME ...` adds up the ingredients of several recipes.
+- `add NAME SERVINGS ITEM:AMOUNT[:UNIT] ...` stores a recipe. An existing one is only replaced with `--replace`.
+- `--file FILE` goes before the command. The default is data/recipes.json.
+-- solution/kitchen/shopping.py --
+from .units import convert
+
+
+def shopping_list(recipes):
+    """Adds up the same ingredient where the units allow it, in the unit that comes first. Sorted by ingredient."""
+    items = []
+    for ingredient in (i for r in recipes for i in r["ingredients"]):
+        for item in items:
+            if item["item"] != ingredient["item"]:
+                continue
+            try:
+                item["amount"] += convert(ingredient["amount"], ingredient["unit"], item["unit"])
+                break
+            except ValueError:
+                continue
+        else:
+            items.append(dict(ingredient))
+    return sorted(items, key=lambda i: i["item"])
+-- edit/kitchen/book.py --
+<<<<
+import json
+
+
+def load(path):
+    with open(path, encoding="utf-8") as file:
+        return json.load(file)
+
+
+def save(path, recipes):
+    with open(path, "w", encoding="utf-8") as file:
+        json.dump(recipes, file, indent=2, ensure_ascii=False)
+        file.write("\n")
+====
+import json
+import os
+
+
+def load(path):
+    with open(path, encoding="utf-8") as file:
+        recipes = json.load(file)
+    for ingredient in (i for r in recipes for i in r["ingredients"]):
+        if "qty" in ingredient:  # the name in older files
+            ingredient["amount"] = ingredient.pop("qty")
+    return recipes
+
+
+def save(path, recipes):
+    """Writes a new file next to the old one and swaps them, so an interrupted save loses nothing."""
+    temporary = f"{path}.tmp"
+    with open(temporary, "w", encoding="utf-8") as file:
+        json.dump(recipes, file, indent=2, ensure_ascii=False)
+        file.write("\n")
+        file.flush()
+        os.fsync(file.fileno())
+    os.replace(temporary, path)
+>>>>
+<<<<
+def add(recipes, recipe):
+    return
+====
+def add(recipes, recipe, replace=False):
+    if not replace and any(r["name"] == recipe["name"] for r in recipes):
+        raise LookupError(f"there is already a recipe called {recipe['name']}, use --replace")
+    return
+>>>>
+-- edit/kitchen/__main__.py --
+<<<<
+from . import book
+from .show import show
+====
+from . import book
+from .shopping import shopping_list
+from .show import line, scale, show
+>>>>
+<<<<
+def main():
+====
+def people(text):
+    if not text.isdecimal() or int(text) < 1:
+        raise argparse.ArgumentTypeError("must be 1 or more")
+    return int(text)
+
+
+def main():
+>>>>
+<<<<
+    commands.add_parser("show").add_argument("name")
+====
+    showing = commands.add_parser("show")
+    showing.add_argument("name")
+    showing.add_argument("--servings", type=people, metavar="N")
+    commands.add_parser("shop").add_argument("names", nargs="+", metavar="NAME")
+>>>>
+<<<<
+    args = parser.parse_args()
+====
+    adding.add_argument("--replace", action="store_true")
+    args = parser.parse_args()
+>>>>
+<<<<
+            print(show(book.find(recipes, args.name)))
+====
+            recipe = book.find(recipes, args.name)
+            print(show(scale(recipe, args.servings) if args.servings else recipe))
+        elif args.command == "shop":
+            print("\n".join(line(i) for i in shopping_list([book.find(recipes, n) for n in args.names])))
+>>>>
+<<<<
+"ingredients": args.ingredients}))
+====
+"ingredients": args.ingredients}, args.replace))
+>>>>
+-- edit/kitchen/show.py --
+<<<<
+def show(recipe):
+====
+def scale(recipe, servings):
+    factor = servings / recipe["servings"]
+    return {**recipe, "servings": servings, "ingredients": [{**i, "amount": i["amount"] * factor} for i in recipe["ingredients"]]}
+
+
+def show(recipe):
+>>>>
+-- edit/tests/test_kitchen.py --
+<<<<
+from kitchen.show import line, show
+====
+from kitchen.shopping import shopping_list
+from kitchen.show import line, scale, show
+>>>>
+<<<<
+import find, load
+====
+import add, find, load
+>>>>
+<<<<
+    def test_line(self):
+====
+    def test_shopping_list_adds_up(self):
+        recipes = load("data/recipes.json")
+        flour = [i for i in shopping_list(recipes[:2]) if i["item"] == "flour"]
+        self.assertEqual(flour, [{"item": "flour", "amount": 1250, "unit": "g"}])
+
+    def test_servings(self):
+        self.assertIn("4 eggs", show(scale(find(load("data/recipes.json"), "pancakes"), 8)))
+
+    def test_replace(self):
+        old, new = {"name": "a", "servings": 1}, {"name": "a", "servings": 2}
+        self.assertEqual(add([old], new, replace=True), [new])
+        with self.assertRaises(LookupError):
+            add([old], new)
+
+    def test_line(self):
+>>>>
+-- right/kitchen/shopping.py --
+<<<<
+key=lambda i: i["item"])
+====
+key=lambda i: (i["item"], i["unit"]))
+>>>>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 484" role="img" aria-labelledby="diagram-title" aria-describedby="diagram-desc" font-family="Inter, 'Inter Fallback', sans-serif" font-size="13" text-anchor="middle" fill="#f5f7fa">
+  <title id="diagram-title">The parts of TokWisp and how they connect</title>
+  <desc id="diagram-desc">The coding agent reaches TokWisp in three ways. It sends a tool result as JSON to tokwisp hook and gets a shorter result back. It starts a rewritten command with tokwisp run, which runs npm test, cargo build and so on. It calls the tw_ tools of tokwisp mcp. The hook and run both use compress. Compress uses tokens to count, and the store, an SQLite database in ~/.tokwisp. The MCP server uses context, for outline, search and index, and the store. Stats, dashboard and status line read from the store.</desc>
+  <g fill="none" stroke="#6b7180" stroke-width="1.5">
+    <path d="M14 41V126M110 130V45M152 41V126M290 41V126" />
+    <path d="M40 171V222M152 171V198H100V222M226 171V222M310 171V222M388 171V342" />
+    <path d="M40 287V342M100 287V316H190V342M269 387V438" />
+  </g>
+  <g fill="#6b7180">
+    <path d="M14 130l-4-8h8zM110 41l-4 8h8zM152 130l-4-8h8zM290 130l-4-8h8z" />
+    <path d="M40 226l-4-8h8zM100 226l-4-8h8zM226 226l-4-8h8zM310 226l-4-8h8zM388 346l-4-8h8z" />
+    <path d="M40 346l-4-8h8zM190 346l-4-8h8zM269 442l-4-8h8z" />
+  </g>
+  <g fill="#101218" stroke="#8b5cf6" stroke-width="1.5">
+    <rect x="1" y="1" width="398" height="40" rx="6" stroke="#6b7180" />
+    <rect x="1" y="131" width="122" height="40" rx="6" /><rect x="139" y="131" width="122" height="40" rx="6" /><rect x="277" y="131" width="122" height="40" rx="6" />
+    <rect x="1" y="227" width="122" height="60" rx="6" /><rect x="139" y="227" width="122" height="60" rx="6" stroke="#6b7180" stroke-dasharray="4 3" /><rect x="277" y="227" width="101" height="60" rx="6" />
+    <rect x="1" y="347" width="122" height="40" rx="6" /><rect x="139" y="347" width="260" height="40" rx="6" />
+    <rect x="139" y="443" width="260" height="40" rx="6" />
+  </g>
+  <text x="200" y="26">Coding agent</text>
+  <text x="62" y="156">tokwisp hook</text>
+  <text x="200" y="156">tokwisp run</text>
+  <text x="338" y="156">tokwisp mcp</text>
+  <text x="62" y="262">compress</text>
+  <text><tspan x="200" y="253">npm test,</tspan> <tspan x="200" y="271">cargo build, ...</tspan></text>
+  <text font-size="12"><tspan x="327.500" y="246">context:</tspan> <tspan x="327.500" y="262">outline, search,</tspan> <tspan x="327.500" y="278">index</tspan></text>
+  <text x="62" y="372">tokens: count</text>
+  <text x="269" y="372">store: SQLite in ~/.tokwisp</text>
+  <text x="269" y="468">stats, dashboard, status line</text>
+  <g font-size="12" fill="#9399a8" text-anchor="start">
+    <text><tspan x="22" y="66">tool result</tspan> <tspan x="22" y="81">(JSON)</tspan></text>
+    <text x="102" y="112" text-anchor="end">shorter result</text>
+    <text><tspan x="160" y="66">rewritten</tspan> <tspan x="160" y="81">command</tspan></text>
+    <text x="298" y="66">tw_ tools</text>
+    <text x="234" y="202">runs</text>
+  </g>
+</svg>

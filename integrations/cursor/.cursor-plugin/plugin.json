@@ -1,0 +1,16 @@
+{
+  "name": "tokwisp",
+  "version": "0.1.0",
+  "description": "Fewer tokens. Same intelligence. Shortens long MCP tool output before the model reads it, and noisy command output if you turn wrapping on.",
+  "author": {
+    "name": "Ozodbek Yusupov"
+  },
+  "homepage": "https://tokwisp.web.app",
+  "repository": "https://github.com/ozodbekyusupoff/tokwisp",
+  "license": "MIT",
+  "keywords": [
+    "tokens",
+    "context",
+    "mcp"
+  ]
+}

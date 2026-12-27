@@ -1,0 +1,87 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 742B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/node:20-alpine
+#2 DONE 1.1s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 118B done
+#3 DONE 0.0s
+
+#4 [build 1/6] FROM docker.io/library/node:20-alpine@sha256:23acedbd6b0165debbc6530a2c6a8835c4abd5c652a9f30b1789a6c52cf63c03
+#4 resolve docker.io/library/node:20-alpine@sha256:378ec16c03888ad3e21c5cf5f1dfd9c9b9f89900715dc1ac1a27df8713e4731d done
+#4 sha256:e361b43be4de8db4947f39b8868767611088d013782257bffb6aaf423e6ed8c4 6.50MB / 26.00MB 0.3s
+#4 sha256:e361b43be4de8db4947f39b8868767611088d013782257bffb6aaf423e6ed8c4 13.00MB / 26.00MB 0.6s
+#4 sha256:e361b43be4de8db4947f39b8868767611088d013782257bffb6aaf423e6ed8c4 19.50MB / 26.00MB 0.9s
+#4 sha256:e361b43be4de8db4947f39b8868767611088d013782257bffb6aaf423e6ed8c4 26.00MB / 26.00MB 1.2s done
+#4 extracting sha256:e361b43be4de8db4947f39b8868767611088d013782257bffb6aaf423e6ed8c4 0.5s done
+#4 sha256:a95db3ea22dfe9029629fa947bab3ae8e9ea7c72bb0bcc6bc4552e9071590d29 9.25MB / 37.00MB 0.3s
+#4 sha256:a95db3ea22dfe9029629fa947bab3ae8e9ea7c72bb0bcc6bc4552e9071590d29 18.50MB / 37.00MB 0.6s
+#4 sha256:a95db3ea22dfe9029629fa947bab3ae8e9ea7c72bb0bcc6bc4552e9071590d29 27.75MB / 37.00MB 0.9s
+#4 sha256:a95db3ea22dfe9029629fa947bab3ae8e9ea7c72bb0bcc6bc4552e9071590d29 37.00MB / 37.00MB 1.2s done
+#4 extracting sha256:a95db3ea22dfe9029629fa947bab3ae8e9ea7c72bb0bcc6bc4552e9071590d29 0.3s done
+#4 sha256:a283a2043d77faecbaa4ff21db0c2e0b03dd475c5a6cd981f939451e0f1a365b 4.00MB / 16.00MB 0.3s
+#4 sha256:a283a2043d77faecbaa4ff21db0c2e0b03dd475c5a6cd981f939451e0f1a365b 8.00MB / 16.00MB 0.6s
+#4 sha256:a283a2043d77faecbaa4ff21db0c2e0b03dd475c5a6cd981f939451e0f1a365b 12.00MB / 16.00MB 0.9s
+#4 sha256:a283a2043d77faecbaa4ff21db0c2e0b03dd475c5a6cd981f939451e0f1a365b 16.00MB / 16.00MB 1.2s done
+#4 extracting sha256:a283a2043d77faecbaa4ff21db0c2e0b03dd475c5a6cd981f939451e0f1a365b 1.9s done
+#4 sha256:7f7e58c59f8fca2f7c164c8170fbe7d5d5a484814506442b83fe2906d62e61df 3.25MB / 13.00MB 0.3s
+#4 sha256:7f7e58c59f8fca2f7c164c8170fbe7d5d5a484814506442b83fe2906d62e61df 6.50MB / 13.00MB 0.6s
+#4 sha256:7f7e58c59f8fca2f7c164c8170fbe7d5d5a484814506442b83fe2906d62e61df 9.75MB / 13.00MB 0.9s
+#4 sha256:7f7e58c59f8fca2f7c164c8170fbe7d5d5a484814506442b83fe2906d62e61df 13.00MB / 13.00MB 1.2s done
+#4 extracting sha256:7f7e58c59f8fca2f7c164c8170fbe7d5d5a484814506442b83fe2906d62e61df 1.0s done
+#4 DONE 4.8s
+
+#5 [internal] load build context
+#5 transferring context: 1.84MB 0.1s done
+#5 DONE 0.1s
+
+#6 [build 2/6] WORKDIR /app
+#6 DONE 0.2s
+
+#7 [build 3/6] COPY package.json package-lock.json ./
+#7 DONE 0.0s
+
+#8 [build 4/6] RUN npm ci
+#8 1.200 npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it.
+#8 1.400 npm warn deprecated rimraf@3.0.2: Rimraf versions prior to v4 are no longer supported
+#8 1.600 npm warn deprecated glob@7.2.3: Glob versions prior to v9 are no longer supported
+#8 14.02 
+#8 14.02 added 412 packages, and audited 413 packages in 13s
+#8 14.02 
+#8 14.03 61 packages are looking for funding
+#8 14.03   run `npm fund` for details
+#8 14.03 
+#8 14.03 found 0 vulnerabilities
+#8 DONE 14.4s
+
+#9 [build 5/6] COPY . .
+#9 DONE 0.1s
+
+#10 [build 6/6] RUN npm run build
+#10 0.412 
+#10 0.412 > shop-web@1.4.0 build
+#10 0.412 > tsc -p . && vite build
+#10 0.412 
+#10 6.813 src/checkout/total.ts(41,18): error TS2551: Property 'quantity' does not exist on type 'CartItem'. Did you mean 'quantities'?
+#10 6.813 src/checkout/total.ts(58,3): error TS2322: Type 'string' is not assignable to type 'number'.
+#10 ERROR: process "/bin/sh -c npm run build" did not complete successfully: exit code: 2
+------
+ > [build 6/6] RUN npm run build:
+0.412 > tsc -p . && vite build
+0.412 
+6.813 src/checkout/total.ts(41,18): error TS2551: Property 'quantity' does not exist on type 'CartItem'. Did you mean 'quantities'?
+6.813 src/checkout/total.ts(58,3): error TS2322: Type 'string' is not assignable to type 'number'.
+------
+Dockerfile:12
+--------------------
+  10 |     RUN npm ci
+  11 |     COPY . .
+  12 | >>> RUN npm run build
+  13 |     
+  14 |     FROM nginx:1.27-alpine
+--------------------
+ERROR: failed to solve: process "/bin/sh -c npm run build" did not complete successfully: exit code: 2

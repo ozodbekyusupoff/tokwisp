@@ -1,0 +1,42 @@
+-- task.json --
+{"category": "large repository", "own": "npm test"}
+-- prompt --
+Orders that we ship to Northern Ireland (GB addresses with a postcode that starts with BT) are charged no tax and get a customs form, as if they were exports to Great Britain. Northern Ireland is its own zone, XI, with 20% tax and no customs form. Other parts of the shop already know this zone. Find where it goes wrong and fix it there, for every order, however the customer typed the postcode. Orders to the rest of Great Britain must stay as they are.
+-- hidden/goal.mjs --
+import assert from 'node:assert/strict';
+import { placeOrder } from '../packages/checkout/src/index.js';
+import { quoteCart } from '../packages/checkout/src/quote.js';
+import { exportForms } from '../packages/fulfilment/src/index.js';
+const lines = [{ sku: 'mug', cents: 1000, count: 2 }];
+for (const postcode of ['BT1 5GS', 'bt15gs', ' BT48 6DQ ', 'Bt93 8Bd']) {
+  const order = placeOrder({ lines, address: { country: 'GB', postcode } });
+  assert.deepEqual([order.zone, order.tax, order.total], ['XI', 400, 2400], postcode);
+  assert.equal(quoteCart(lines, { country: 'gb', postcode }).tax, 400);
+  assert.deepEqual(exportForms([order]), []);
+}
+-- hidden/keep.mjs --
+import assert from 'node:assert/strict';
+import { placeOrder } from '../packages/checkout/src/index.js';
+import { exportForms } from '../packages/fulfilment/src/index.js';
+const lines = [{ sku: 'mug', cents: 1000, count: 2 }];
+const seen = (country, postcode) => { const o = placeOrder({ lines, address: { country, postcode } }); return [o.zone, o.tax, exportForms([o]).length]; };
+assert.deepEqual(seen('GB', 'B1 1TT'), ['GB', 0, 1]);
+assert.deepEqual(seen('GB', 'SW1A 1BT'), ['GB', 0, 1]);
+assert.deepEqual(seen('GB', undefined), ['GB', 0, 1]);
+assert.deepEqual(seen('DE', 'BT1'), ['DE', 380, 0]);
+assert.deepEqual(seen('ES', '35001'), ['IC', 0, 1]);
+assert.deepEqual(seen('ES', '28001'), ['ES', 420, 0]);
+assert.deepEqual(seen('US', '10001'), ['US', 0, 1]);
+-- edit/packages/geo/src/zones.js --
+<<<<
+  if (country === 'ES' && /^(35|38)/.test(postcode)) return 'IC';
+====
+  if (country === 'ES' && /^(35|38)/.test(postcode)) return 'IC';
+  if (country === 'GB' && /^BT/.test(postcode)) return 'XI';
+>>>>
+-- wrong/packages/checkout/src/index.js --
+<<<<
+  const zone = zoneOf(address);
+====
+  const zone = address.country === 'GB' && address.postcode?.startsWith('BT') ? 'XI' : zoneOf(address);
+>>>>

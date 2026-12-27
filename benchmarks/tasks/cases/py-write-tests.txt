@@ -1,0 +1,110 @@
+-- task.json --
+{"category": "writing tests"}
+-- prompt --
+Write unit tests for inventory/batches.py in tests/test_batches.py with unittest. The rules are in the docstrings. Cover all of them with the values at the limits, what happens to the batches afterwards, and the errors. A small mistake in any rule should make a test fail. Leave inventory/batches.py as it is. Tests run with `python3.12 -m unittest discover -s tests`.
+-- repo/inventory/__init__.py --
+-- repo/inventory/batches.py --
+"""Stock that expires. A batch is good until the day before its expiry date."""
+from dataclasses import dataclass
+from datetime import date
+
+WARN_DAYS = 7
+
+
+@dataclass
+class Batch:
+    code: str
+    quantity: int
+    expires: date
+    received: date
+
+
+class OutOfStock(Exception):
+    """`missing` is how many pieces are missing."""
+
+    def __init__(self, missing):
+        super().__init__(f"{missing} missing")
+        self.missing = missing
+
+
+def usable(batches, today):
+    """Batches with stock that are not expired, first to expire first. Batches that expire on the same day: first received first."""
+    good = [b for b in batches if b.quantity > 0 and not is_expired(b, today)]
+    return sorted(good, key=lambda b: (b.expires, b.received))
+
+
+def is_expired(batch, today):
+    """A batch is expired on its expiry date and after it."""
+    return batch.expires <= today
+
+
+def pick(batches, quantity, today):
+    """
+    Takes `quantity` pieces from the usable batches in their order and lowers the quantity of those batches.
+    Returns [(code, pieces), ...]. Raises OutOfStock, and takes nothing, when there is not enough.
+    A quantity of zero or less is a ValueError.
+    """
+    if quantity <= 0:
+        raise ValueError("quantity must be positive")
+    good = usable(batches, today)
+    available = sum(b.quantity for b in good)
+    if available < quantity:
+        raise OutOfStock(quantity - available)
+    picked, left = [], quantity
+    for batch in good:
+        if left == 0:
+            break
+        take = min(batch.quantity, left)
+        batch.quantity -= take
+        left -= take
+        picked.append((batch.code, take))
+    return picked
+
+
+def expiring(batches, today):
+    """Codes of the usable batches that expire within WARN_DAYS days, the seventh day included."""
+    return [b.code for b in usable(batches, today) if (b.expires - today).days <= WARN_DAYS]
+-- solution/tests/test_batches.py --
+import unittest
+from datetime import date, timedelta
+
+from inventory.batches import Batch, OutOfStock, expiring, is_expired, pick, usable
+
+TODAY = date(2026, 5, 4)
+
+
+def batch(code, quantity, days, received=1):
+    return Batch(code, quantity, TODAY + timedelta(days=days), date(2026, 4, received))
+
+
+class BatchesTest(unittest.TestCase):
+    def test_a_batch_is_expired_on_its_date(self):
+        self.assertTrue(is_expired(batch("a", 1, 0), TODAY))
+        self.assertTrue(is_expired(batch("a", 1, -1), TODAY))
+        self.assertFalse(is_expired(batch("a", 1, 1), TODAY))
+
+    def test_usable_order(self):
+        batches = [batch("late", 1, 9, 1), batch("second", 1, 5, 8), batch("first", 1, 5, 7), batch("empty", 0, 5), batch("old", 1, 0)]
+        self.assertEqual([b.code for b in usable(batches, TODAY)], ["first", "second", "late"])
+
+    def test_pick_takes_from_several_batches(self):
+        batches = [batch("b", 5, 9), batch("a", 2, 3)]
+        self.assertEqual(pick(batches, 3, TODAY), [("a", 2), ("b", 1)])
+        self.assertEqual([b.quantity for b in batches], [4, 0])
+        self.assertEqual(pick(batches, 4, TODAY), [("b", 4)])
+
+    def test_not_enough_takes_nothing(self):
+        batches = [batch("a", 2, 3), batch("old", 9, 0)]
+        with self.assertRaises(OutOfStock) as caught:
+            pick(batches, 5, TODAY)
+        self.assertEqual(caught.exception.missing, 3)
+        self.assertEqual(batches[0].quantity, 2)
+
+    def test_quantity_must_be_positive(self):
+        for quantity in (0, -1):
+            with self.assertRaises(ValueError):
+                pick([batch("a", 2, 3)], quantity, TODAY)
+
+    def test_expiring_includes_the_seventh_day(self):
+        batches = [batch("a", 1, 7), batch("b", 1, 8), batch("gone", 0, 2), batch("old", 1, 0)]
+        self.assertEqual(expiring(batches, TODAY), ["a"])

@@ -1,0 +1,58 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Base from './Base.astro';
+import { REPO } from '../lib/site.ts';
+import { drawn } from '../lib/diagram.ts';
+
+interface Props { entry?: CollectionEntry<'guide'> }
+const { entry } = Astro.props;
+const svgs = import.meta.glob<string>('../assets/diagrams/*.svg', { query: '?raw', import: 'default', eager: true });
+const all = (await getCollection('guide')).sort((a, b) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title));
+const i = entry ? all.findIndex((e) => e.id === entry.id) : -1;
+const [prev, next] = [all[i - 1], all[i + 1]];
+const title = entry?.data.title ?? 'Documentation';
+// Guides link to each other as ./name.md so the links also work on GitHub.
+const html = entry && drawn(entry.rendered?.html ?? '', svgs[`../assets/diagrams/${entry.id}.svg`]).replace(/href="(?:\.\/)?([\w-]+)\.md(#[^"]*)?"/g, 'href="/docs/$1$2"').replace(/<(pre|table)(?=[ >])/g, '<$1 tabindex="0"');
+const headings = (entry?.rendered?.metadata?.headings ?? []) as { depth: number; slug: string; text: string }[];
+const toc = headings.filter((h) => h.depth === 2);
+---
+<Base title={`${title} | TokWisp`} description={entry?.data.description || 'How to install, configure and use TokWisp.'} path={entry ? `/docs/${entry.id}` : '/docs'}>
+  <div class="wrap grid gap-x-12 lg:grid-cols-[13rem_minmax(0,1fr)]">
+    <aside class="lg:border-r lg:border-line">
+      <details class="group border-b border-line py-3 lg:hidden">
+        <summary class="flex min-h-11 cursor-pointer items-center font-display font-medium">All guides</summary>
+        <ul class="pb-3">{all.map((e) => <li><a href={`/docs/${e.id}`} class="block py-2 text-muted">{e.data.title}</a></li>)}</ul>
+      </details>
+      <nav aria-label="Documentation" class="sticky top-16 hidden max-h-[calc(100vh-4rem)] overflow-y-auto py-10 lg:block">
+        <ul>
+          <li><a href="/docs" aria-current={entry ? undefined : 'page'} class="block py-1.5 text-[0.9375rem] text-muted hover:text-text aria-[current=page]:text-secondary">Overview</a></li>
+          {all.map((e) => <li><a href={`/docs/${e.id}`} aria-current={e.id === entry?.id ? 'page' : undefined} class="block py-1.5 text-[0.9375rem] text-muted hover:text-text aria-[current=page]:text-secondary">{e.data.title}</a></li>)}
+        </ul>
+      </nav>
+    </aside>
+    <article class="min-w-0 py-10 lg:py-14">
+      <h1 class="mb-4 text-[clamp(2rem,5vw,3rem)] leading-[1.05] tracking-[-0.04em]">{title}</h1>
+      {entry ? (
+        <Fragment>
+          {entry.data.description && <p class="lead mb-8">{entry.data.description}</p>}
+          {toc.length > 2 && <nav aria-label="On this page" class="mb-10 max-w-[44rem] border-y border-line py-4"><ul class="columns-1 gap-8 sm:columns-2">{toc.map((h) => <li><a class="block py-1 text-[0.9375rem] text-muted hover:text-text" href={`#${h.slug}`}>{h.text}</a></li>)}</ul></nav>}
+          <div class="prose" set:html={html} />
+          <nav aria-label="Pager" class="mt-16 flex max-w-[44rem] flex-wrap justify-between gap-4 border-t border-line pt-6 font-display">
+            {prev ? <a class="link" href={`/docs/${prev.id}`}>← {prev.data.title}</a> : <span />}
+            {next && <a class="link" href={`/docs/${next.id}`}>{next.data.title} →</a>}
+          </nav>
+          <p class="mt-6 text-sm text-muted"><a class="link" href={`${REPO}/edit/main/docs/guide/${entry.id}.md`}>Edit this page on GitHub</a></p>
+        </Fragment>
+      ) : (
+        <Fragment>
+          <p class="lead mb-10">Install it, see what it does to your agent's context, and change what you do not like.</p>
+          {all.length ? (
+            <ul class="max-w-[44rem] border-t border-line">
+              {all.map((e) => <li class="border-b border-line"><a href={`/docs/${e.id}`} class="block py-4 hover:text-secondary"><span class="font-display text-lg font-medium">{e.data.title}</span><span class="block text-muted">{e.data.description}</span></a></li>)}
+            </ul>
+          ) : <p>The guides are not part of this build. Read them in the <a class="link" href={`${REPO}/tree/main/docs`}>repository</a>.</p>}
+        </Fragment>
+      )}
+    </article>
+  </div>
+</Base>

@@ -1,0 +1,54 @@
+test_percent_00 (tests.test_unit.DiscountTest.test_percent_00) ... ok
+test_percent_01 (tests.test_unit.DiscountTest.test_percent_01) ... ok
+test_percent_02 (tests.test_unit.DiscountTest.test_percent_02) ... ok
+test_percent_03 (tests.test_unit.DiscountTest.test_percent_03) ... ok
+test_percent_04 (tests.test_unit.DiscountTest.test_percent_04) ... ok
+test_percent_05 (tests.test_unit.DiscountTest.test_percent_05) ... ok
+test_percent_06 (tests.test_unit.DiscountTest.test_percent_06) ... ok
+test_percent_07 (tests.test_unit.DiscountTest.test_percent_07) ... ok
+test_percent_08 (tests.test_unit.DiscountTest.test_percent_08) ... ok
+test_percent_09 (tests.test_unit.DiscountTest.test_percent_09) ... ok
+test_percent_10 (tests.test_unit.DiscountTest.test_percent_10) ... ok
+test_percent_11 (tests.test_unit.DiscountTest.test_percent_11) ... ok
+test_percent_12 (tests.test_unit.DiscountTest.test_percent_12) ... ok
+test_percent_13 (tests.test_unit.DiscountTest.test_percent_13) ... FAIL
+test_percent_14 (tests.test_unit.DiscountTest.test_percent_14) ... ok
+test_percent_15 (tests.test_unit.DiscountTest.test_percent_15) ... ok
+test_percent_16 (tests.test_unit.DiscountTest.test_percent_16) ... ok
+test_percent_17 (tests.test_unit.DiscountTest.test_percent_17) ... ok
+test_percent_18 (tests.test_unit.DiscountTest.test_percent_18) ... ok
+test_percent_19 (tests.test_unit.DiscountTest.test_percent_19) ... ok
+test_percent_20 (tests.test_unit.DiscountTest.test_percent_20) ... ok
+test_percent_21 (tests.test_unit.DiscountTest.test_percent_21) ... ok
+test_percent_22 (tests.test_unit.DiscountTest.test_percent_22) ... ok
+test_percent_23 (tests.test_unit.DiscountTest.test_percent_23) ... ok
+test_percent_24 (tests.test_unit.DiscountTest.test_percent_24) ... ok
+test_percent_25 (tests.test_unit.DiscountTest.test_percent_25) ... ok
+test_percent_26 (tests.test_unit.DiscountTest.test_percent_26) ... ok
+test_percent_27 (tests.test_unit.DiscountTest.test_percent_27) ... ok
+test_percent_28 (tests.test_unit.DiscountTest.test_percent_28) ... ok
+test_percent_29 (tests.test_unit.DiscountTest.test_percent_29) ... ok
+test_percent_30 (tests.test_unit.DiscountTest.test_percent_30) ... ok
+test_percent_31 (tests.test_unit.DiscountTest.test_percent_31) ... ok
+test_percent_32 (tests.test_unit.DiscountTest.test_percent_32) ... ok
+test_percent_33 (tests.test_unit.DiscountTest.test_percent_33) ... ok
+test_percent_34 (tests.test_unit.DiscountTest.test_percent_34) ... ok
+test_percent_35 (tests.test_unit.DiscountTest.test_percent_35) ... ok
+test_percent_36 (tests.test_unit.DiscountTest.test_percent_36) ... ok
+test_percent_37 (tests.test_unit.DiscountTest.test_percent_37) ... ok
+test_percent_38 (tests.test_unit.DiscountTest.test_percent_38) ... ok
+test_percent_39 (tests.test_unit.DiscountTest.test_percent_39) ... ok
+
+======================================================================
+FAIL: test_percent_13 (tests.test_unit.DiscountTest.test_percent_13)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dev/app/api/tests/test_unit.py", line 6, in t
+    def t(self): self.assertEqual(discount(100, i), 100 - i if i != 13 else 88)
+                 ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 87.0 != 88
+
+----------------------------------------------------------------------
+Ran 40 tests in 0.002s
+
+FAILED (failures=1)

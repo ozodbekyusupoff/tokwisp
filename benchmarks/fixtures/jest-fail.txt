@@ -1,0 +1,438 @@
+PASS test/address.test.js
+  address
+    total
+      ✓ sums 0 items (14 ms)
+      ✓ sums 1 items (3 ms)
+      ✓ sums 2 items
+      ✓ sums 3 items (6 ms)
+      ✓ sums 4 items (1 ms)
+      ✓ sums 5 items
+      ✓ sums 6 items (1 ms)
+      ✓ sums 7 items
+      ✓ sums 8 items
+      ✓ sums 9 items
+      ✓ sums 10 items
+      ✓ sums 11 items
+    tax
+      ✓ adds tax
+      ✓ throws an error without items (7 ms)
+
+PASS test/user.test.js
+  user
+    total
+      ✓ sums 0 items (4 ms)
+      ✓ sums 1 items
+      ✓ sums 2 items
+      ✓ sums 3 items
+      ✓ sums 4 items
+      ✓ sums 5 items
+      ✓ sums 6 items
+      ✓ sums 7 items (1 ms)
+      ✓ sums 8 items
+      ✓ sums 9 items
+      ✓ sums 10 items
+      ✓ sums 11 items
+    tax
+      ✓ adds tax
+      ✓ throws an error without items (5 ms)
+
+▶ coupon
+  ✔ sums 0 items (1.553166ms)
+  ✔ sums 1 items (0.315917ms)
+  ✔ sums 2 items (0.146208ms)
+  ✔ sums 3 items (0.144541ms)
+  ✔ sums 4 items (0.144875ms)
+  ✔ sums 5 items (0.047708ms)
+  ✔ sums 6 items (0.045208ms)
+  ✔ sums 7 items (0.04625ms)
+  ✔ sums 8 items (0.065709ms)
+  ✔ sums 9 items (0.083417ms)
+  ✔ adds tax (0.064084ms)
+✔ coupon (4.143042ms)
+FAIL nt/coupon.test.js
+  ● Test suite failed to run
+
+    Your test suite must contain at least one test.
+
+      at onResult (node_modules/@jest/core/build/TestScheduler.js:133:18)
+      at node_modules/@jest/core/build/TestScheduler.js:254:19
+      at node_modules/emittery/index.js:363:13
+          at Array.map (<anonymous>)
+      at Emittery.emit (node_modules/emittery/index.js:361:23)
+
+PASS test/price.test.js
+  price
+    total
+      ✓ sums 0 items (7 ms)
+      ✓ sums 1 items
+      ✓ sums 2 items
+      ✓ sums 3 items
+      ✓ sums 4 items (3 ms)
+      ✓ sums 5 items (26 ms)
+      ✓ sums 6 items (1 ms)
+      ✓ sums 7 items
+      ✓ sums 8 items (1 ms)
+      ✓ sums 9 items
+      ✓ sums 10 items
+      ✓ sums 11 items
+    tax
+      ✓ adds tax
+      ✓ throws an error without items (50 ms)
+
+FAIL test/coupon.test.js
+  coupon
+    total
+      ✓ sums 0 items (8 ms)
+      ✓ sums 1 items
+      ✓ sums 2 items
+      ✓ sums 3 items
+      ✓ sums 4 items (1 ms)
+      ✓ sums 5 items
+      ✓ sums 6 items (2 ms)
+      ✓ sums 7 items
+      ✓ sums 8 items
+      ✓ sums 9 items
+      ✓ sums 10 items
+      ✓ sums 11 items
+    tax
+      ✕ adds tax (2 ms)
+      ✓ throws an error without items
+
+  ● coupon › tax › adds tax
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 13
+    Received: 12
+
+      17 |   });
+      18 |   describe('tax', () => {
+    > 19 |     test('adds tax', () => { expect(couponWithTax([{ qty: 1, price: 10 }])).toBe(13); });
+         |                                                                             ^
+      20 |     test('throws an error without items', () => { expect(() => couponWithTax()).toThrow(); });
+      21 |   });
+      22 | });
+
+      at Object.toBe (test/coupon.test.js:19:77)
+
+▶ stock
+  ✔ sums 0 items (0.166375ms)
+  ✔ sums 1 items (0.066667ms)
+  ✔ sums 2 items (0.042334ms)
+  ✔ sums 3 items (0.064166ms)
+  ✔ sums 4 items (0.057292ms)
+  ✔ sums 5 items (0.161541ms)
+  ✔ sums 6 items (0.031292ms)
+  ✔ sums 7 items (0.03ms)
+  ✔ sums 8 items (0.033875ms)
+  ✔ sums 9 items (0.026375ms)
+  ✔ adds tax (0.044458ms)
+✔ stock (1.042ms)
+FAIL nt/stock.test.js
+  ● Test suite failed to run
+
+    Your test suite must contain at least one test.
+
+      at onResult (node_modules/@jest/core/build/TestScheduler.js:133:18)
+      at node_modules/@jest/core/build/TestScheduler.js:254:19
+      at node_modules/emittery/index.js:363:13
+          at Array.map (<anonymous>)
+      at Emittery.emit (node_modules/emittery/index.js:361:23)
+
+PASS test/stock.test.js
+  stock
+    total
+      ✓ sums 0 items (4 ms)
+      ✓ sums 1 items
+      ✓ sums 2 items (2 ms)
+      ✓ sums 3 items (1 ms)
+      ✓ sums 4 items
+      ✓ sums 5 items (1 ms)
+      ✓ sums 6 items (1 ms)
+      ✓ sums 7 items
+      ✓ sums 8 items
+      ✓ sums 9 items
+      ✓ sums 10 items (1 ms)
+      ✓ sums 11 items
+    tax
+      ✓ adds tax
+      ✓ throws an error without items (14 ms)
+
+PASS test/order.test.js
+  order
+    total
+      ✓ sums 0 items (2 ms)
+      ✓ sums 1 items
+      ✓ sums 2 items
+      ✓ sums 3 items
+      ✓ sums 4 items
+      ✓ sums 5 items (1 ms)
+      ✓ sums 6 items
+      ✓ sums 7 items
+      ✓ sums 8 items
+      ✓ sums 9 items
+      ✓ sums 10 items
+      ✓ sums 11 items
+    tax
+      ✓ adds tax
+      ✓ throws an error without items (3 ms)
+
+PASS test/cart.test.js
+  cart
+    total
+      ✓ sums 0 items (3 ms)
+      ✓ sums 1 items
+      ✓ sums 2 items
+      ✓ sums 3 items
+      ✓ sums 4 items (1 ms)
+      ✓ sums 5 items (12 ms)
+      ✓ sums 6 items
+      ✓ sums 7 items
+      ✓ sums 8 items
+      ✓ sums 9 items
+      ✓ sums 10 items
+      ✓ sums 11 items (1 ms)
+    tax
+      ✓ adds tax (1 ms)
+      ✓ throws an error without items (5 ms)
+
+▶ address
+  ✔ sums 0 items (6.226959ms)
+  ✔ sums 1 items (0.307542ms)
+  ✔ sums 2 items (0.374708ms)
+  ✔ sums 3 items (0.785708ms)
+  ✔ sums 4 items (0.27225ms)
+  ✔ sums 5 items (0.056625ms)
+  ✔ sums 6 items (0.0465ms)
+  ✔ sums 7 items (0.044709ms)
+  ✔ sums 8 items (0.06ms)
+  ✔ sums 9 items (0.07875ms)
+  ✔ adds tax (0.346959ms)
+✔ address (9.806583ms)
+FAIL nt/address.test.js
+  ● Test suite failed to run
+
+    Your test suite must contain at least one test.
+
+      at onResult (node_modules/@jest/core/build/TestScheduler.js:133:18)
+      at node_modules/@jest/core/build/TestScheduler.js:254:19
+      at node_modules/emittery/index.js:363:13
+          at Array.map (<anonymous>)
+      at Emittery.emit (node_modules/emittery/index.js:361:23)
+
+▶ search
+  ✔ sums 0 items (4.014084ms)
+  ✔ sums 1 items (0.130542ms)
+  ✔ sums 2 items (0.179875ms)
+  ✔ sums 3 items (0.236375ms)
+  ✔ sums 4 items (0.231708ms)
+  ✔ sums 5 items (0.907375ms)
+  ✔ sums 6 items (0.162291ms)
+  ✔ sums 7 items (0.14375ms)
+  ✔ sums 8 items (0.142ms)
+  ✔ sums 9 items (0.180625ms)
+  ✔ adds tax (0.141ms)
+✔ search (8.513833ms)
+FAIL nt/search.test.js
+  ● Test suite failed to run
+
+    Your test suite must contain at least one test.
+
+      at onResult (node_modules/@jest/core/build/TestScheduler.js:133:18)
+      at node_modules/@jest/core/build/TestScheduler.js:254:19
+      at node_modules/emittery/index.js:363:13
+          at Array.map (<anonymous>)
+      at Emittery.emit (node_modules/emittery/index.js:361:23)
+
+▶ order
+  ✔ sums 0 items (0.867208ms)
+  ✔ sums 1 items (1.545041ms)
+  ✔ sums 2 items (0.127209ms)
+  ✔ sums 3 items (0.12925ms)
+  ✔ sums 4 items (0.138167ms)
+  ✔ sums 5 items (0.049084ms)
+  ✔ sums 6 items (0.045291ms)
+  ✔ sums 7 items (0.047666ms)
+  ✔ sums 8 items (0.061208ms)
+  ✔ sums 9 items (0.440167ms)
+  ✖ adds tax (2.161667ms)
+✖ order (6.894042ms)
+FAIL nt/order.test.js
+  ● Test suite failed to run
+
+    Your test suite must contain at least one test.
+
+      at onResult (node_modules/@jest/core/build/TestScheduler.js:133:18)
+      at node_modules/@jest/core/build/TestScheduler.js:254:19
+      at node_modules/emittery/index.js:363:13
+          at Array.map (<anonymous>)
+      at Emittery.emit (node_modules/emittery/index.js:361:23)
+
+▶ price
+  ✔ sums 0 items (0.462917ms)
+  ✔ sums 1 items (0.086959ms)
+  ✔ sums 2 items (0.091125ms)
+  ✔ sums 3 items (0.132041ms)
+  ✔ sums 4 items (0.129875ms)
+  ✔ sums 5 items (0.044917ms)
+  ✔ sums 6 items (0.041958ms)
+  ✔ sums 7 items (0.042667ms)
+  ✔ sums 8 items (0.05875ms)
+  ✔ sums 9 items (0.084417ms)
+  ✔ adds tax (0.055416ms)
+✔ price (1.902542ms)
+FAIL nt/price.test.js
+  ● Test suite failed to run
+
+    Your test suite must contain at least one test.
+
+      at onResult (node_modules/@jest/core/build/TestScheduler.js:133:18)
+      at node_modules/@jest/core/build/TestScheduler.js:254:19
+      at node_modules/emittery/index.js:363:13
+          at Array.map (<anonymous>)
+      at Emittery.emit (node_modules/emittery/index.js:361:23)
+
+▶ user
+  ✔ sums 0 items (0.416917ms)
+  ✔ sums 1 items (0.084166ms)
+  ✔ sums 2 items (0.092375ms)
+  ✔ sums 3 items (0.125875ms)
+  ✔ sums 4 items (0.136792ms)
+  ✔ sums 5 items (0.044541ms)
+  ✔ sums 6 items (0.050375ms)
+  ✔ sums 7 items (0.044042ms)
+  ✔ sums 8 items (0.059ms)
+  ✔ sums 9 items (0.078042ms)
+  ✔ adds tax (0.058ms)
+✔ user (1.842125ms)
+FAIL nt/user.test.js
+  ● Test suite failed to run
+
+    Your test suite must contain at least one test.
+
+      at onResult (node_modules/@jest/core/build/TestScheduler.js:133:18)
+      at node_modules/@jest/core/build/TestScheduler.js:254:19
+      at node_modules/emittery/index.js:363:13
+          at Array.map (<anonymous>)
+      at Emittery.emit (node_modules/emittery/index.js:361:23)
+
+▶ cart
+  ✔ sums 0 items (0.125584ms)
+  ✔ sums 1 items (0.056333ms)
+  ✔ sums 2 items (0.033709ms)
+  ✔ sums 3 items (0.058333ms)
+  ✔ sums 4 items (0.050792ms)
+  ✔ sums 5 items (0.139625ms)
+  ✔ sums 6 items (0.024958ms)
+  ✔ sums 7 items (0.0305ms)
+  ✔ sums 8 items (0.027583ms)
+  ✔ sums 9 items (0.022334ms)
+  ✔ adds tax (0.0315ms)
+✔ cart (0.873125ms)
+FAIL nt/cart.test.js
+  ● Test suite failed to run
+
+    Your test suite must contain at least one test.
+
+      at onResult (node_modules/@jest/core/build/TestScheduler.js:133:18)
+      at node_modules/@jest/core/build/TestScheduler.js:254:19
+      at node_modules/emittery/index.js:363:13
+          at Array.map (<anonymous>)
+      at Emittery.emit (node_modules/emittery/index.js:361:23)
+
+PASS test/search.test.js
+  search
+    total
+      ✓ sums 0 items (3 ms)
+      ✓ sums 1 items (1 ms)
+      ✓ sums 2 items
+      ✓ sums 3 items
+      ✓ sums 4 items
+      ✓ sums 5 items
+      ✓ sums 6 items
+      ✓ sums 7 items
+      ✓ sums 8 items (1 ms)
+      ✓ sums 9 items
+      ✓ sums 10 items
+      ✓ sums 11 items
+    tax
+      ✓ adds tax
+      ✓ throws an error without items (4 ms)
+
+ℹ tests 33
+ℹ suites 3
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 193.538667
+ℹ tests 11
+ℹ suites 1
+ℹ pass 11
+ℹ tests 11
+ℹ suites 1
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 21.871167
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 22.421209
+ℹ tests 11
+ℹ suites 1
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 45.441417
+ℹ tests 11
+ℹ suites 1
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 52.54825
+ℹ tests 11
+ℹ suites 1
+ℹ pass 10
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 39.222541
+
+✖ failing tests:
+
+test at nt/order.test.js:51:3
+✖ adds tax (2.161667ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  12 !== 11.5
+  
+      at TestContext.<anonymous> (/home/dev/app/web/nt/order.test.js:51:31)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 12,
+    expected: 11.5,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+Test Suites: 9 failed, 7 passed, 16 total
+Tests:       1 failed, 111 passed, 112 total
+Snapshots:   0 total
+Time:        1.208 s
+Ran all test suites matching /test/i.

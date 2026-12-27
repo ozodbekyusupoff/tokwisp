@@ -1,0 +1,5 @@
+---
+// Plain text with `code` spans.
+const { text } = Astro.props as { text: string };
+---
+{text.split('`').map((t, i) => (i % 2 ? <code class="text-text">{t}</code> : t))}

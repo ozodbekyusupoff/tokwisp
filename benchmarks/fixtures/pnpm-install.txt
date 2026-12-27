@@ -1,0 +1,25 @@
+ WARN  deprecated request@2.88.2: request has been deprecated, see https://github.com/request/request/issues/3142
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Progress: resolved 20, reused 5, downloaded 9, added 0
+Progress: resolved 51, reused 5, downloaded 33, added 0
+Progress: resolved 104, reused 5, downloaded 38, added 0
+Progress: resolved 129, reused 5, downloaded 73, added 0
+ WARN  2 deprecated subdependencies found: har-validator@5.1.5, uuid@3.4.0
+Packages: +83
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 130, reused 5, downloaded 78, added 83, done
+.../esbuild@0.19.12/node_modules/esbuild postinstall$ node install.js
+.../esbuild@0.19.12/node_modules/esbuild postinstall: Done
+
+dependencies:
++ axios 1.6.0 (1.23.0 is available)
++ react 18.2.0 (19.3.1 is available)
++ react-dom 18.2.0 (19.3.1 is available)
++ request 2.88.2 deprecated
++ zod 3.22.0 (4.6.7 is available)
+
+devDependencies:
++ typescript 5.4.5 (7.1.2 is available)
++ vite 5.0.0 (8.4.6 is available)
+
+Done in 5.6s using pnpm v9.15.9

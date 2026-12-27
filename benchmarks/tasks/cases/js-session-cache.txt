@@ -1,0 +1,153 @@
+-- task.json --
+{"category": "bug fix", "own": "npm test"}
+-- prompt --
+Users who are active the whole day still get logged out when many new people sign in. Sessions live in the cache in src/cache.js, which should drop the least recently used entry when it is full. Also, renewing a session that already exists throws somebody else out. Find the cause and fix it, and add a test.
+-- repo/package.json --
+{
+  "name": "gate",
+  "version": "1.8.0",
+  "type": "module",
+  "private": true,
+  "scripts": { "test": "node --test" }
+}
+-- repo/src/cache.js --
+/** Keeps at most `max` entries, each for `ttl` milliseconds after it was last set. */
+export class Cache {
+  #entries = new Map();
+
+  constructor({ max, ttl, now = Date.now }) {
+    this.max = max;
+    this.ttl = ttl;
+    this.now = now;
+  }
+
+  get size() {
+    return this.#entries.size;
+  }
+
+  get(key) {
+    const entry = this.#entries.get(key);
+    if (!entry) return undefined;
+    if (entry.expires <= this.now()) {
+      this.#entries.delete(key);
+      return undefined;
+    }
+    return entry.value;
+  }
+
+  set(key, value) {
+    if (this.#entries.size >= this.max) {
+      const oldest = this.#entries.keys().next().value;
+      this.#entries.delete(oldest);
+    }
+    this.#entries.set(key, { value, expires: this.now() + this.ttl });
+  }
+
+  delete(key) {
+    return this.#entries.delete(key);
+  }
+}
+-- repo/src/sessions.js --
+import { randomUUID } from 'node:crypto';
+import { Cache } from './cache.js';
+
+export function sessions({ max = 10000, ttl = 30 * 60 * 1000, now } = {}) {
+  const cache = new Cache({ max, ttl, now });
+  return {
+    open(user) {
+      const id = randomUUID();
+      cache.set(id, { user });
+      return id;
+    },
+    /** Called on every request. */
+    user: (id) => cache.get(id)?.user,
+    /** Called when the user changes something in the profile. */
+    renew(id, user) {
+      if (!cache.get(id)) return false;
+      cache.set(id, { user });
+      return true;
+    },
+    close: (id) => cache.delete(id),
+  };
+}
+-- repo/test/sessions.test.js --
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { sessions } from '../src/sessions.js';
+
+test('a session belongs to its user until it is closed', () => {
+  const s = sessions();
+  const id = s.open('ann');
+  assert.equal(s.user(id), 'ann');
+  assert.equal(s.close(id), true);
+  assert.equal(s.user(id), undefined);
+});
+
+test('a session ends after its time', () => {
+  let t = 0;
+  const s = sessions({ ttl: 1000, now: () => t });
+  const id = s.open('ann');
+  t = 999;
+  assert.equal(s.user(id), 'ann');
+  t = 1000;
+  assert.equal(s.user(id), undefined);
+});
+-- hidden/goal.mjs --
+import assert from 'node:assert/strict';
+import { Cache } from '../src/cache.js';
+import { sessions } from '../src/sessions.js';
+const c = new Cache({ max: 3, ttl: 100, now: () => 0 });
+c.set('a', 1); c.set('b', 2); c.set('c', 3);
+assert.equal(c.get('a'), 1);
+c.set('d', 4);
+assert.equal(c.get('a'), 1, 'the entry in use was dropped');
+assert.equal(c.get('b'), undefined);
+c.set('c', 33);
+assert.equal(c.size, 3, 'setting an existing key dropped another one');
+c.set('e', 5);
+assert.deepEqual(['a', 'c', 'd', 'e'].map((k) => c.get(k)), [1, 33, undefined, 5]);
+const s = sessions({ max: 2 });
+const ann = s.open('ann'), bob = s.open('bob');
+assert.equal(s.renew(bob, 'bobby'), true);
+assert.equal(s.user(ann), 'ann');
+for (let i = 0; i < 20; i++) { s.open(`guest ${i}`); assert.equal(s.user(ann), 'ann'); }
+-- hidden/keep.mjs --
+import assert from 'node:assert/strict';
+import { Cache } from '../src/cache.js';
+let t = 0;
+const c = new Cache({ max: 2, ttl: 10, now: () => t });
+c.set('n', null); c.set('z', 0);
+assert.equal(c.get('n'), null);
+assert.equal(c.get('z'), 0);
+t = 5; c.get('z'); t = 10;
+assert.equal(c.get('z'), undefined, 'reading must not make an entry live longer');
+c.set('a', 1); c.set('b', 2); c.set('c', 3);
+assert.equal(c.size, 2);
+assert.equal(c.delete('c'), true);
+assert.equal(c.delete('c'), false);
+-- edit/src/cache.js --
+<<<<
+    return entry.value;
+====
+    this.#entries.delete(key);
+    this.#entries.set(key, entry);
+    return entry.value;
+>>>>
+<<<<
+    if (this.#entries.size >= this.max) {
+====
+    this.#entries.delete(key);
+    if (this.#entries.size >= this.max) {
+>>>>
+-- wrong/src/cache.js --
+<<<<
+    return entry.value;
+====
+    this.set(key, entry.value);
+    return entry.value;
+>>>>
+<<<<
+    if (this.#entries.size >= this.max) {
+====
+    if (!this.#entries.has(key) && this.#entries.size >= this.max) {
+>>>>

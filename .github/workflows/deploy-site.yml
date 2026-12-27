@@ -1,0 +1,50 @@
+# Puts the website on Firebase Hosting. Runs only when somebody starts it by hand.
+#
+# Setup, once:
+# 1. Google Cloud console, project of the site: create a service account with the single role "Firebase Hosting Admin".
+# 2. Create a JSON key for it and store the whole file as the secret FIREBASE_SERVICE_ACCOUNT of the environment "site"
+#    (repository Settings, Environments). Add required reviewers there to protect the deployment.
+# 3. If the Firebase project is not the one in .firebaserc, set the variable FIREBASE_PROJECT in the same environment.
+name: Deploy site
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: deploy-site
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: site
+      url: https://tokwisp.web.app
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: Swatinem/rust-cache@v2
+      - id: wasm
+        run: echo "bindgen=$(sed -n '/^name = "wasm-bindgen"$/{n;s/version = "\(.*\)"/\1/p;}' Cargo.lock)" >>"$GITHUB_OUTPUT"
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: wasm-bindgen@${{ steps.wasm.outputs.bindgen }}
+      - run: rustup target add wasm32-unknown-unknown
+      - name: Build, without the credentials
+        run: scripts/deploy-site.sh --dry-run
+      - name: Deploy
+        env:
+          SKIP_BUILD: "1"
+          SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          FIREBASE_PROJECT: ${{ vars.FIREBASE_PROJECT }}
+          GOOGLE_APPLICATION_CREDENTIALS: ${{ runner.temp }}/firebase.json
+        run: |
+          [ -n "$SERVICE_ACCOUNT" ] || { echo "::error::The secret FIREBASE_SERVICE_ACCOUNT is missing"; exit 1; }
+          printf '%s' "$SERVICE_ACCOUNT" >"$GOOGLE_APPLICATION_CREDENTIALS"
+          unset SERVICE_ACCOUNT
+          trap 'rm -f "$GOOGLE_APPLICATION_CREDENTIALS"' EXIT
+          scripts/deploy-site.sh

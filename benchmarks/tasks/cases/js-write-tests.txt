@@ -1,0 +1,94 @@
+-- task.json --
+{"category": "writing tests"}
+-- prompt --
+src/pay.js has no tests, and we are about to change it. Write tests in test/pay.test.js with node:test. Check every rule described in its comments, including the values right at each limit, so that a small mistake in any rule makes a test fail. Do not change src/pay.js.
+-- repo/package.json --
+{
+  "name": "payroll",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": { "test": "node --test" }
+}
+-- repo/src/pay.js --
+/** After this many minutes on one shift, overtime starts. */
+const DAY_LIMIT = 480;
+/** Overtime minutes are paid at this many times the normal rate. */
+const OVERTIME = 1.5;
+/** Everything earned on a shift that starts on a Sunday (UTC) is multiplied by this. */
+const SUNDAY = 2;
+
+/**
+ * Paid minutes of one shift: { start, end, breakMinutes? }, with ISO times.
+ * Breaks are not paid. A shift that does not end after it starts is an error,
+ * and so is a break longer than the shift.
+ */
+export function paidMinutes(shift) {
+  const start = new Date(shift.start);
+  const end = new Date(shift.end);
+  if (end <= start) throw new RangeError('a shift must end after it starts');
+  const worked = (end - start) / 60000 - (shift.breakMinutes ?? 0);
+  if (worked < 0) throw new RangeError('the break is longer than the shift');
+  return worked;
+}
+
+/** Pay in whole cents, rounded half up. `rate` is cents per hour. */
+export function shiftPay(shift, rate) {
+  const minutes = paidMinutes(shift);
+  let cents = (Math.min(minutes, DAY_LIMIT) * rate) / 60;
+  if (minutes > DAY_LIMIT) cents += ((minutes - DAY_LIMIT) * rate) / 60 * OVERTIME;
+  if (new Date(shift.start).getUTCDay() === 0) cents *= SUNDAY;
+  return Math.round(cents);
+}
+
+/** Total pay per person. shifts: [{ person, rate, start, end, breakMinutes? }] */
+export function payroll(shifts) {
+  const totals = {};
+  for (const s of shifts) {
+    const pay = shiftPay(s, s.rate);
+    totals[s.person] = (totals[s.person] || 0) + pay;
+  }
+  return totals;
+}
+-- solution/test/pay.test.js --
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { paidMinutes, payroll, shiftPay } from '../src/pay.js';
+
+const shift = (start, end, breakMinutes) => ({ start: `2026-03-0${start}:00Z`, end: `2026-03-0${end}:00Z`, breakMinutes });
+
+test('breaks are not paid', () => {
+  assert.equal(paidMinutes(shift('2T09:00', '2T17:00')), 480);
+  assert.equal(paidMinutes(shift('2T09:00', '2T17:00', 30)), 450);
+});
+
+test('a shift must end after it starts', () => {
+  assert.throws(() => paidMinutes(shift('2T09:00', '2T09:00')), RangeError);
+  assert.throws(() => paidMinutes(shift('2T09:00', '2T08:59')), RangeError);
+});
+
+test('a break may fill the shift but not be longer', () => {
+  assert.equal(paidMinutes(shift('2T09:00', '2T09:30', 30)), 0);
+  assert.throws(() => paidMinutes(shift('2T09:00', '2T09:30', 31)), RangeError);
+});
+
+test('overtime starts after eight hours', () => {
+  assert.equal(shiftPay(shift('2T09:00', '2T17:00'), 6000), 48000);
+  assert.equal(shiftPay(shift('2T09:00', '2T17:01'), 6000), 48150);
+  assert.equal(shiftPay(shift('2T09:00', '2T19:00'), 6000), 66000);
+});
+
+test('sunday is paid double, saturday is not', () => {
+  assert.equal(shiftPay(shift('1T09:00', '1T10:00'), 1000), 2000);
+  assert.equal(shiftPay(shift('7T09:00', '7T10:00'), 1000), 1000);
+});
+
+test('half a cent is rounded up', () => {
+  assert.equal(shiftPay(shift('2T09:00', '2T09:01'), 90), 2);
+  assert.equal(shiftPay(shift('2T09:00', '2T09:01'), 80), 1);
+});
+
+test('payroll adds up the shifts of a person', () => {
+  const one = { person: 'ann', rate: 1000, ...shift('2T09:00', '2T10:00') };
+  assert.deepEqual(payroll([one, one, { ...one, person: 'bob', rate: 500 }]), { ann: 2000, bob: 500 });
+});

@@ -1,0 +1,25 @@
+[package]
+name = "tokwisp-tokens"
+description = "Token counting for TokWisp: exact for OpenAI encodings, labelled estimates elsewhere"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+
+[features]
+default = ["exact"]
+exact = ["dep:tiktoken-rs"]
+
+[dependencies]
+serde.workspace = true
+tiktoken-rs = { version = "0.12.1", default-features = false, optional = true }
+
+[[example]]
+name = "calibrate"
+required-features = ["exact"]
+
+[[example]]
+name = "speed"
+required-features = ["exact"]

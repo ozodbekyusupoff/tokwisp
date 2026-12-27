@@ -1,0 +1,19 @@
+---
+import Text from './Text.astro';
+import { FAQ } from '../lib/faq.ts';
+---
+<section class="section border-t border-line" id="faq">
+  <div class="wrap grid gap-x-16 gap-y-10 lg:grid-cols-[22rem_minmax(0,1fr)]">
+    <h2 class="h2">Fair questions.</h2>
+    <div class="border-t border-line">
+      {FAQ.map(([q, a]) => (
+        <details class="group border-b border-line">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 font-display text-lg font-medium [&::-webkit-details-marker]:hidden">{q}
+            <svg width="16" height="12" viewBox="0 0 16 12" class="flex-none text-secondary" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M1 2h14M1 10h14" class="group-open:hidden" /><path d="M1 6h14" class="group-open:hidden" /><path d="M1 6h8" class="hidden group-open:block" /></svg>
+          </summary>
+          <p class="max-w-[64ch] pb-6 text-muted"><Text text={a} /></p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

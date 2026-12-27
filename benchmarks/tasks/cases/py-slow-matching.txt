@@ -1,0 +1,139 @@
+-- task.json --
+{"category": "performance", "own": "python3.12 -m unittest discover -s tests"}
+-- prompt --
+Matching bank transfers to invoices takes minutes since we have more than a few thousand of them. `python3.12 bench.py 2000` shows how the time grows. Make `match` in recon/match.py fast enough for 100,000 of each in a few seconds, with exactly the same result.
+-- repo/bench.py --
+import random
+import sys
+import time
+
+from recon.match import match
+
+n = int(sys.argv[1]) if len(sys.argv) > 1 else 1000
+r = random.Random(1)
+invoices = [{"id": f"i{i}", "ref": f"R{i}", "cents": r.randrange(100, 9000), "day": r.randrange(300)} for i in range(n)]
+transfers = [{"id": f"t{i}", "text": f"payment r{i}" if i % 3 else "thanks", "cents": v["cents"], "day": v["day"] + r.randrange(12)} for i, v in enumerate(invoices)]
+r.shuffle(transfers)
+began = time.perf_counter()
+pairs, open_invoices = match(transfers, invoices)
+print(f"{n} transfers: {len(pairs)} matched, {len(open_invoices)} open, {time.perf_counter() - began:.2f} s")
+-- repo/recon/__init__.py --
+-- repo/recon/match.py --
+import re
+
+
+def match(transfers, invoices):
+    """
+    Pairs each transfer with one open invoice. Transfers are handled in the given order.
+
+    1. An invoice with the same amount whose reference is a word of the transfer's text, upper or lower case.
+    2. Otherwise the invoice with the same amount whose day is nearest and at most 10 days away.
+    If several fit equally well, the one that comes first in `invoices` wins.
+    Returns ([(transfer id, invoice id), ...], [ids of invoices that are still open]).
+    """
+    open_invoices = list(invoices)
+    pairs = []
+    for transfer in transfers:
+        found = None
+        words = [w.upper() for w in re.findall(r"\w+", transfer["text"])]
+        for invoice in open_invoices:
+            if invoice["cents"] == transfer["cents"] and invoice["ref"].upper() in words:
+                found = invoice
+                break
+        if found is None:
+            near = [i for i in open_invoices if i["cents"] == transfer["cents"] and abs(i["day"] - transfer["day"]) <= 10]
+            if near:
+                found = min(near, key=lambda i: abs(i["day"] - transfer["day"]))
+        if found is not None:
+            open_invoices.remove(found)
+            pairs.append((transfer["id"], found["id"]))
+    return pairs, [i["id"] for i in open_invoices]
+-- repo/tests/test_match.py --
+import unittest
+
+from recon.match import match
+
+
+class MatchTest(unittest.TestCase):
+    def test_the_reference_wins_over_the_day(self):
+        invoices = [{"id": "a", "ref": "R1", "cents": 500, "day": 10}, {"id": "b", "ref": "R2", "cents": 500, "day": 90}]
+        self.assertEqual(match([{"id": "t", "text": "for r2", "cents": 500, "day": 10}], invoices), ([("t", "b")], ["a"]))
+
+    def test_ten_days_is_near(self):
+        invoices = [{"id": "a", "ref": "R1", "cents": 500, "day": 10}]
+        self.assertEqual(match([{"id": "t", "text": "", "cents": 500, "day": 20}], invoices)[0], [("t", "a")])
+        self.assertEqual(match([{"id": "t", "text": "", "cents": 500, "day": 21}], invoices)[0], [])
+-- hidden/goal.py --
+import random, signal
+from recon.match import match
+def late(*_): raise SystemExit("AssertionError: more than 12 s of processor time")
+r = random.Random(5)
+n = 100_000
+invoices = [{"id": i, "ref": f"R{i}", "cents": r.randrange(100, 60000), "day": r.randrange(300)} for i in range(n)]
+transfers = [{"id": i, "text": f"payment r{i}" if i % 3 else "thanks", "cents": v["cents"], "day": v["day"] + r.randrange(12)} for i, v in enumerate(invoices)]
+r.shuffle(transfers)
+signal.signal(signal.SIGPROF, late)
+signal.setitimer(signal.ITIMER_PROF, 12)
+pairs, left = match(transfers, invoices)
+signal.setitimer(signal.ITIMER_PROF, 0)
+assert len(pairs) + len(left) == n and len({i for _, i in pairs} | set(left)) == n and len(pairs) > 0.9 * n
+-- hidden/keep.py --
+import random, re
+from recon.match import match
+def slow(transfers, invoices):
+    left, pairs = list(invoices), []
+    for t in transfers:
+        words = {w.upper() for w in re.findall(r"\w+", t["text"])}
+        same = [i for i in left if i["cents"] == t["cents"]]
+        found = next((i for i in same if i["ref"].upper() in words), None) or min((i for i in same if abs(i["day"] - t["day"]) <= 10), key=lambda i: abs(i["day"] - t["day"]), default=None)
+        if found: left = [i for i in left if i is not found]; pairs.append((t["id"], found["id"]))
+    return pairs, [i["id"] for i in left]
+for seed in range(150):
+    r = random.Random(seed)
+    invoices = [{"id": f"i{i}", "ref": r.choice(["R1", "r2", "X3", "ß4", "R-5", f"R{i}"]), "cents": r.choice([100, 200]), "day": r.randrange(40)} for i in range(r.randrange(25))]
+    transfers = [{"id": f"t{i}", "text": r.choice(["", "r1 r2", "R2,x3", "pay R-5 ß4", f"r{i}"]), "cents": r.choice([100, 200, 300]), "day": r.randrange(40)} for i in range(r.randrange(25))]
+    before = repr((transfers, invoices))
+    assert match(transfers, invoices) == slow(transfers, invoices), f"another result for random case {seed}"
+    assert repr((transfers, invoices)) == before, "the input was changed"
+-- solution/recon/match.py --
+import re
+from collections import defaultdict
+
+
+def match(transfers, invoices):
+    """
+    Pairs each transfer with one open invoice. Transfers are handled in the given order.
+
+    1. An invoice with the same amount whose reference is a word of the transfer's text, upper or lower case.
+    2. Otherwise the invoice with the same amount whose day is nearest and at most 10 days away.
+    If several fit equally well, the one that comes first in `invoices` wins.
+    Returns ([(transfer id, invoice id), ...], [ids of invoices that are still open]).
+    """
+    by_ref, by_day = defaultdict(list), defaultdict(list)
+    for position, invoice in enumerate(invoices):
+        by_ref[invoice["cents"], invoice["ref"].upper()].append(position)
+        by_day[invoice["cents"], invoice["day"]].append(position)
+    for positions in (*by_ref.values(), *by_day.values()):
+        positions.reverse()  # the first one is taken from the end
+    is_open = [True] * len(invoices)
+
+    def first(positions):
+        """Position of the first open invoice in the list, or None."""
+        while positions and not is_open[positions[-1]]:
+            positions.pop()
+        return positions[-1] if positions else None
+
+    pairs = []
+    for transfer in transfers:
+        cents, day = transfer["cents"], transfer["day"]
+        words = {w.upper() for w in re.findall(r"\w+", transfer["text"])}
+        found = min((p for w in words if (p := first(by_ref.get((cents, w), []))) is not None), default=None)
+        for away in range(11):
+            if found is not None:
+                break
+            near = (first(by_day.get((cents, d), [])) for d in {day - away, day + away})
+            found = min((p for p in near if p is not None), default=None)
+        if found is not None:
+            is_open[found] = False
+            pairs.append((transfer["id"], invoices[found]["id"]))
+    return pairs, [i["id"] for i, still in zip(invoices, is_open) if still]

@@ -1,0 +1,14 @@
+Exception in thread "main" java.lang.IllegalStateException: Stock for SKU-8812 went negative: -3
+	at com.shop.stock.StockService.reserve(StockService.java:88)
+	at com.shop.order.OrderService.place(OrderService.java:41)
+	at com.shop.order.OrderController.create(OrderController.java:29)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:255)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: org.postgresql.util.PSQLException: ERROR: new row for relation "stock" violates check constraint "stock_quantity_check"
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2725)
+	at com.shop.stock.StockRepository.update(StockRepository.java:57)
+	... 42 more

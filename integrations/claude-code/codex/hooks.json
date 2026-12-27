@@ -1,0 +1,67 @@
+{
+  "description": "Counts tokens and explains shortened output. Shortens noisy command output only if you turn wrapping on.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${PLUGIN_ROOT}/hooks/tokwisp.sh\" codex pre-tool-use || exit 0",
+            "commandWindows": "tokwisp hook codex pre-tool-use",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "startup|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${PLUGIN_ROOT}/hooks/tokwisp.sh\" codex session-start || exit 0",
+            "commandWindows": "tokwisp hook codex session-start",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${PLUGIN_ROOT}/hooks/tokwisp.sh\" codex pre-compact || exit 0",
+            "commandWindows": "tokwisp hook codex pre-compact",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${PLUGIN_ROOT}/hooks/tokwisp.sh\" codex stop || exit 0",
+            "commandWindows": "tokwisp hook codex stop",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${PLUGIN_ROOT}/hooks/tokwisp.sh\" codex subagent-stop || exit 0",
+            "commandWindows": "tokwisp hook codex subagent-stop",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

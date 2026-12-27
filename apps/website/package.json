@@ -1,0 +1,38 @@
+{
+  "name": "@tokwisp/website",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "wasm": "sh scripts/build-wasm.sh",
+    "samples": "node scripts/samples.mjs",
+    "product": "node scripts/product.mjs",
+    "fonts": "node scripts/fonts.mjs",
+    "brand": "node scripts/brand.mjs",
+    "test": "node --test 'src/**/*.test.ts'",
+    "check": "astro check",
+    "build": "node scripts/samples.mjs && astro build && node scripts/postbuild.mjs",
+    "preview": "node scripts/serve.mjs"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.3",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@fontsource-variable/geist": "^6.0.1",
+    "@fontsource-variable/inter": "^6.0.1",
+    "@fontsource-variable/jetbrains-mono": "^6.0.1",
+    "@types/node": "^26.6.12",
+    "fontkit": "^3.1.1",
+    "playwright-core": "^1.66.1",
+    "subset-font": "^2.10.0",
+    "typescript": "^6.0.3"
+  }
+}

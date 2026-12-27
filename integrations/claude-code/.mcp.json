@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "tokwisp": {
+      "command": "sh",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/hooks/tokwisp.sh",
+        "mcp"
+      ]
+    }
+  }
+}

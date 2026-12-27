@@ -1,0 +1,45 @@
+{
+  "meaning": {
+    "Stable": "Tested end to end in the real agent.",
+    "Beta": "The key mechanism was seen working in the real agent, but not every path.",
+    "Experimental": "Built from the agent's documentation, with adapter tests. Not yet run inside the live agent.",
+    "Planned": "No integration yet."
+  },
+  "agents": [
+    {
+      "name": "Claude Code",
+      "status": "Stable",
+      "how": "Shortens the output of successful calls before Claude reads it. Claude Code lets no hook change a failed call, so with the default settings failed runs are not shortened. MCP tools and a skill included."
+    },
+    {
+      "name": "Codex CLI",
+      "status": "Beta",
+      "how": "A finished output cannot be replaced cleanly, so no command output is shortened until you turn on starting commands through TokWisp. You approve the hooks once in `/hooks`. MCP tools included."
+    },
+    {
+      "name": "VS Code and Copilot CLI",
+      "status": "Experimental",
+      "how": "Shortens the output of successful calls. Can start noisy commands through TokWisp too, once you turn that on. MCP tools included."
+    },
+    {
+      "name": "OpenCode",
+      "status": "Experimental",
+      "how": "A plugin shortens output inside OpenCode, versions 1 and 2. Can start noisy commands through TokWisp too, once you turn that on. MCP tools included."
+    },
+    {
+      "name": "Gemini CLI",
+      "status": "Experimental",
+      "how": "A finished output cannot be replaced cleanly, so nothing is shortened until you turn on starting commands through TokWisp. MCP tools included."
+    },
+    {
+      "name": "Cursor",
+      "status": "Experimental",
+      "how": "Shortens output of MCP tools. Cursor lets no hook change the output of a command, so commands are shortened only once you turn on starting them through TokWisp. MCP tools included."
+    },
+    {
+      "name": "Grok Build TUI",
+      "status": "Planned",
+      "how": "You can add the MCP tools by hand."
+    }
+  ]
+}

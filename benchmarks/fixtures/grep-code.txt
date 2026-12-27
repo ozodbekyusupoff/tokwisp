@@ -1,0 +1,136 @@
+src/order.js:2:function orderTotal(items) {
+src/order.js:6:  return Math.round(orderTotal(items) * (1 + RATE) * 100) / 100;
+src/order.js:8:module.exports = { orderTotal, orderWithTax };
+src/coupon.js:2:function couponTotal(items) {
+src/coupon.js:6:  return Math.round(couponTotal(items) * (1 + RATE) * 100) / 100;
+src/coupon.js:8:module.exports = { couponTotal, couponWithTax };
+src/stock.js:2:function stockTotal(items) {
+src/stock.js:6:  return Math.round(stockTotal(items) * (1 + RATE) * 100) / 100;
+src/stock.js:8:module.exports = { stockTotal, stockWithTax };
+src/cart.js:2:function cartTotal(items) {
+src/cart.js:6:  return Math.round(cartTotal(items) * (1 + RATE) * 100) / 100;
+src/cart.js:8:module.exports = { cartTotal, cartWithTax };
+src/user.js:2:function userTotal(items) {
+src/user.js:6:  return Math.round(userTotal(items) * (1 + RATE) * 100) / 100;
+src/user.js:8:module.exports = { userTotal, userWithTax };
+src/address.js:2:function addressTotal(items) {
+src/address.js:6:  return Math.round(addressTotal(items) * (1 + RATE) * 100) / 100;
+src/address.js:8:module.exports = { addressTotal, addressWithTax };
+src/price.js:2:function priceTotal(items) {
+src/price.js:6:  return Math.round(priceTotal(items) * (1 + RATE) * 100) / 100;
+src/price.js:8:module.exports = { priceTotal, priceWithTax };
+src/search.js:2:function searchTotal(items) {
+src/search.js:6:  return Math.round(searchTotal(items) * (1 + RATE) * 100) / 100;
+src/search.js:8:module.exports = { searchTotal, searchWithTax };
+test/search.test.js:1:const { searchTotal, searchWithTax } = require('../src/search');
+test/search.test.js:5:    test('sums 0 items', () => { expect(searchTotal(Array(0).fill({ qty: 1, price: 2 }))).toBe(0); });
+test/search.test.js:6:    test('sums 1 items', () => { expect(searchTotal(Array(1).fill({ qty: 1, price: 2 }))).toBe(2); });
+test/search.test.js:7:    test('sums 2 items', () => { expect(searchTotal(Array(2).fill({ qty: 1, price: 2 }))).toBe(4); });
+test/search.test.js:8:    test('sums 3 items', () => { expect(searchTotal(Array(3).fill({ qty: 1, price: 2 }))).toBe(6); });
+test/search.test.js:9:    test('sums 4 items', () => { expect(searchTotal(Array(4).fill({ qty: 1, price: 2 }))).toBe(8); });
+test/search.test.js:10:    test('sums 5 items', () => { expect(searchTotal(Array(5).fill({ qty: 1, price: 2 }))).toBe(10); });
+test/search.test.js:11:    test('sums 6 items', () => { expect(searchTotal(Array(6).fill({ qty: 1, price: 2 }))).toBe(12); });
+test/search.test.js:12:    test('sums 7 items', () => { expect(searchTotal(Array(7).fill({ qty: 1, price: 2 }))).toBe(14); });
+test/search.test.js:13:    test('sums 8 items', () => { expect(searchTotal(Array(8).fill({ qty: 1, price: 2 }))).toBe(16); });
+test/search.test.js:14:    test('sums 9 items', () => { expect(searchTotal(Array(9).fill({ qty: 1, price: 2 }))).toBe(18); });
+test/search.test.js:15:    test('sums 10 items', () => { expect(searchTotal(Array(10).fill({ qty: 1, price: 2 }))).toBe(20); });
+test/search.test.js:16:    test('sums 11 items', () => { expect(searchTotal(Array(11).fill({ qty: 1, price: 2 }))).toBe(22); });
+test/user.test.js:1:const { userTotal, userWithTax } = require('../src/user');
+test/user.test.js:5:    test('sums 0 items', () => { expect(userTotal(Array(0).fill({ qty: 1, price: 2 }))).toBe(0); });
+test/user.test.js:6:    test('sums 1 items', () => { expect(userTotal(Array(1).fill({ qty: 1, price: 2 }))).toBe(2); });
+test/user.test.js:7:    test('sums 2 items', () => { expect(userTotal(Array(2).fill({ qty: 1, price: 2 }))).toBe(4); });
+test/user.test.js:8:    test('sums 3 items', () => { expect(userTotal(Array(3).fill({ qty: 1, price: 2 }))).toBe(6); });
+test/user.test.js:9:    test('sums 4 items', () => { expect(userTotal(Array(4).fill({ qty: 1, price: 2 }))).toBe(8); });
+test/user.test.js:10:    test('sums 5 items', () => { expect(userTotal(Array(5).fill({ qty: 1, price: 2 }))).toBe(10); });
+test/user.test.js:11:    test('sums 6 items', () => { expect(userTotal(Array(6).fill({ qty: 1, price: 2 }))).toBe(12); });
+test/user.test.js:12:    test('sums 7 items', () => { expect(userTotal(Array(7).fill({ qty: 1, price: 2 }))).toBe(14); });
+test/user.test.js:13:    test('sums 8 items', () => { expect(userTotal(Array(8).fill({ qty: 1, price: 2 }))).toBe(16); });
+test/user.test.js:14:    test('sums 9 items', () => { expect(userTotal(Array(9).fill({ qty: 1, price: 2 }))).toBe(18); });
+test/user.test.js:15:    test('sums 10 items', () => { expect(userTotal(Array(10).fill({ qty: 1, price: 2 }))).toBe(20); });
+test/user.test.js:16:    test('sums 11 items', () => { expect(userTotal(Array(11).fill({ qty: 1, price: 2 }))).toBe(22); });
+test/address.test.js:1:const { addressTotal, addressWithTax } = require('../src/address');
+test/address.test.js:5:    test('sums 0 items', () => { expect(addressTotal(Array(0).fill({ qty: 1, price: 2 }))).toBe(0); });
+test/address.test.js:6:    test('sums 1 items', () => { expect(addressTotal(Array(1).fill({ qty: 1, price: 2 }))).toBe(2); });
+test/address.test.js:7:    test('sums 2 items', () => { expect(addressTotal(Array(2).fill({ qty: 1, price: 2 }))).toBe(4); });
+test/address.test.js:8:    test('sums 3 items', () => { expect(addressTotal(Array(3).fill({ qty: 1, price: 2 }))).toBe(6); });
+test/address.test.js:9:    test('sums 4 items', () => { expect(addressTotal(Array(4).fill({ qty: 1, price: 2 }))).toBe(8); });
+test/address.test.js:10:    test('sums 5 items', () => { expect(addressTotal(Array(5).fill({ qty: 1, price: 2 }))).toBe(10); });
+test/address.test.js:11:    test('sums 6 items', () => { expect(addressTotal(Array(6).fill({ qty: 1, price: 2 }))).toBe(12); });
+test/address.test.js:12:    test('sums 7 items', () => { expect(addressTotal(Array(7).fill({ qty: 1, price: 2 }))).toBe(14); });
+test/address.test.js:13:    test('sums 8 items', () => { expect(addressTotal(Array(8).fill({ qty: 1, price: 2 }))).toBe(16); });
+test/address.test.js:14:    test('sums 9 items', () => { expect(addressTotal(Array(9).fill({ qty: 1, price: 2 }))).toBe(18); });
+test/address.test.js:15:    test('sums 10 items', () => { expect(addressTotal(Array(10).fill({ qty: 1, price: 2 }))).toBe(20); });
+test/address.test.js:16:    test('sums 11 items', () => { expect(addressTotal(Array(11).fill({ qty: 1, price: 2 }))).toBe(22); });
+test/stock.test.js:1:const { stockTotal, stockWithTax } = require('../src/stock');
+test/stock.test.js:5:    test('sums 0 items', () => { expect(stockTotal(Array(0).fill({ qty: 1, price: 2 }))).toBe(0); });
+test/stock.test.js:6:    test('sums 1 items', () => { expect(stockTotal(Array(1).fill({ qty: 1, price: 2 }))).toBe(2); });
+test/stock.test.js:7:    test('sums 2 items', () => { expect(stockTotal(Array(2).fill({ qty: 1, price: 2 }))).toBe(4); });
+test/stock.test.js:8:    test('sums 3 items', () => { expect(stockTotal(Array(3).fill({ qty: 1, price: 2 }))).toBe(6); });
+test/stock.test.js:9:    test('sums 4 items', () => { expect(stockTotal(Array(4).fill({ qty: 1, price: 2 }))).toBe(8); });
+test/stock.test.js:10:    test('sums 5 items', () => { expect(stockTotal(Array(5).fill({ qty: 1, price: 2 }))).toBe(10); });
+test/stock.test.js:11:    test('sums 6 items', () => { expect(stockTotal(Array(6).fill({ qty: 1, price: 2 }))).toBe(12); });
+test/stock.test.js:12:    test('sums 7 items', () => { expect(stockTotal(Array(7).fill({ qty: 1, price: 2 }))).toBe(14); });
+test/stock.test.js:13:    test('sums 8 items', () => { expect(stockTotal(Array(8).fill({ qty: 1, price: 2 }))).toBe(16); });
+test/stock.test.js:14:    test('sums 9 items', () => { expect(stockTotal(Array(9).fill({ qty: 1, price: 2 }))).toBe(18); });
+test/stock.test.js:15:    test('sums 10 items', () => { expect(stockTotal(Array(10).fill({ qty: 1, price: 2 }))).toBe(20); });
+test/stock.test.js:16:    test('sums 11 items', () => { expect(stockTotal(Array(11).fill({ qty: 1, price: 2 }))).toBe(22); });
+test/price.test.js:1:const { priceTotal, priceWithTax } = require('../src/price');
+test/price.test.js:5:    test('sums 0 items', () => { expect(priceTotal(Array(0).fill({ qty: 1, price: 2 }))).toBe(0); });
+test/price.test.js:6:    test('sums 1 items', () => { expect(priceTotal(Array(1).fill({ qty: 1, price: 2 }))).toBe(2); });
+test/price.test.js:7:    test('sums 2 items', () => { expect(priceTotal(Array(2).fill({ qty: 1, price: 2 }))).toBe(4); });
+test/price.test.js:8:    test('sums 3 items', () => { expect(priceTotal(Array(3).fill({ qty: 1, price: 2 }))).toBe(6); });
+test/price.test.js:9:    test('sums 4 items', () => { expect(priceTotal(Array(4).fill({ qty: 1, price: 2 }))).toBe(8); });
+test/price.test.js:10:    test('sums 5 items', () => { expect(priceTotal(Array(5).fill({ qty: 1, price: 2 }))).toBe(10); });
+test/price.test.js:11:    test('sums 6 items', () => { expect(priceTotal(Array(6).fill({ qty: 1, price: 2 }))).toBe(12); });
+test/price.test.js:12:    test('sums 7 items', () => { expect(priceTotal(Array(7).fill({ qty: 1, price: 2 }))).toBe(14); });
+test/price.test.js:13:    test('sums 8 items', () => { expect(priceTotal(Array(8).fill({ qty: 1, price: 2 }))).toBe(16); });
+test/price.test.js:14:    test('sums 9 items', () => { expect(priceTotal(Array(9).fill({ qty: 1, price: 2 }))).toBe(18); });
+test/price.test.js:15:    test('sums 10 items', () => { expect(priceTotal(Array(10).fill({ qty: 1, price: 2 }))).toBe(20); });
+test/price.test.js:16:    test('sums 11 items', () => { expect(priceTotal(Array(11).fill({ qty: 1, price: 2 }))).toBe(22); });
+test/order.test.js:1:const { orderTotal, orderWithTax } = require('../src/order');
+test/order.test.js:5:    test('sums 0 items', () => { expect(orderTotal(Array(0).fill({ qty: 1, price: 2 }))).toBe(0); });
+test/order.test.js:6:    test('sums 1 items', () => { expect(orderTotal(Array(1).fill({ qty: 1, price: 2 }))).toBe(2); });
+test/order.test.js:7:    test('sums 2 items', () => { expect(orderTotal(Array(2).fill({ qty: 1, price: 2 }))).toBe(4); });
+test/order.test.js:8:    test('sums 3 items', () => { expect(orderTotal(Array(3).fill({ qty: 1, price: 2 }))).toBe(6); });
+test/order.test.js:9:    test('sums 4 items', () => { expect(orderTotal(Array(4).fill({ qty: 1, price: 2 }))).toBe(8); });
+test/order.test.js:10:    test('sums 5 items', () => { expect(orderTotal(Array(5).fill({ qty: 1, price: 2 }))).toBe(10); });
+test/order.test.js:11:    test('sums 6 items', () => { expect(orderTotal(Array(6).fill({ qty: 1, price: 2 }))).toBe(12); });
+test/order.test.js:12:    test('sums 7 items', () => { expect(orderTotal(Array(7).fill({ qty: 1, price: 2 }))).toBe(14); });
+test/order.test.js:13:    test('sums 8 items', () => { expect(orderTotal(Array(8).fill({ qty: 1, price: 2 }))).toBe(16); });
+test/order.test.js:14:    test('sums 9 items', () => { expect(orderTotal(Array(9).fill({ qty: 1, price: 2 }))).toBe(18); });
+test/order.test.js:15:    test('sums 10 items', () => { expect(orderTotal(Array(10).fill({ qty: 1, price: 2 }))).toBe(20); });
+test/order.test.js:16:    test('sums 11 items', () => { expect(orderTotal(Array(11).fill({ qty: 1, price: 2 }))).toBe(22); });
+test/coupon.test.js:1:const { couponTotal, couponWithTax } = require('../src/coupon');
+test/coupon.test.js:5:    test('sums 0 items', () => { expect(couponTotal(Array(0).fill({ qty: 1, price: 2 }))).toBe(0); });
+test/coupon.test.js:6:    test('sums 1 items', () => { expect(couponTotal(Array(1).fill({ qty: 1, price: 2 }))).toBe(2); });
+test/coupon.test.js:7:    test('sums 2 items', () => { expect(couponTotal(Array(2).fill({ qty: 1, price: 2 }))).toBe(4); });
+test/coupon.test.js:8:    test('sums 3 items', () => { expect(couponTotal(Array(3).fill({ qty: 1, price: 2 }))).toBe(6); });
+test/coupon.test.js:9:    test('sums 4 items', () => { expect(couponTotal(Array(4).fill({ qty: 1, price: 2 }))).toBe(8); });
+test/coupon.test.js:10:    test('sums 5 items', () => { expect(couponTotal(Array(5).fill({ qty: 1, price: 2 }))).toBe(10); });
+test/coupon.test.js:11:    test('sums 6 items', () => { expect(couponTotal(Array(6).fill({ qty: 1, price: 2 }))).toBe(12); });
+test/coupon.test.js:12:    test('sums 7 items', () => { expect(couponTotal(Array(7).fill({ qty: 1, price: 2 }))).toBe(14); });
+test/coupon.test.js:13:    test('sums 8 items', () => { expect(couponTotal(Array(8).fill({ qty: 1, price: 2 }))).toBe(16); });
+test/coupon.test.js:14:    test('sums 9 items', () => { expect(couponTotal(Array(9).fill({ qty: 1, price: 2 }))).toBe(18); });
+test/coupon.test.js:15:    test('sums 10 items', () => { expect(couponTotal(Array(10).fill({ qty: 1, price: 2 }))).toBe(20); });
+test/coupon.test.js:16:    test('sums 11 items', () => { expect(couponTotal(Array(11).fill({ qty: 1, price: 2 }))).toBe(22); });
+test/cart.test.js:1:const { cartTotal, cartWithTax } = require('../src/cart');
+test/cart.test.js:5:    test('sums 0 items', () => { expect(cartTotal(Array(0).fill({ qty: 1, price: 2 }))).toBe(0); });
+test/cart.test.js:6:    test('sums 1 items', () => { expect(cartTotal(Array(1).fill({ qty: 1, price: 2 }))).toBe(2); });
+test/cart.test.js:7:    test('sums 2 items', () => { expect(cartTotal(Array(2).fill({ qty: 1, price: 2 }))).toBe(4); });
+test/cart.test.js:8:    test('sums 3 items', () => { expect(cartTotal(Array(3).fill({ qty: 1, price: 2 }))).toBe(6); });
+test/cart.test.js:9:    test('sums 4 items', () => { expect(cartTotal(Array(4).fill({ qty: 1, price: 2 }))).toBe(8); });
+test/cart.test.js:10:    test('sums 5 items', () => { expect(cartTotal(Array(5).fill({ qty: 1, price: 2 }))).toBe(10); });
+test/cart.test.js:11:    test('sums 6 items', () => { expect(cartTotal(Array(6).fill({ qty: 1, price: 2 }))).toBe(12); });
+test/cart.test.js:12:    test('sums 7 items', () => { expect(cartTotal(Array(7).fill({ qty: 1, price: 2 }))).toBe(14); });
+test/cart.test.js:13:    test('sums 8 items', () => { expect(cartTotal(Array(8).fill({ qty: 1, price: 2 }))).toBe(16); });
+test/cart.test.js:14:    test('sums 9 items', () => { expect(cartTotal(Array(9).fill({ qty: 1, price: 2 }))).toBe(18); });
+test/cart.test.js:15:    test('sums 10 items', () => { expect(cartTotal(Array(10).fill({ qty: 1, price: 2 }))).toBe(20); });
+test/cart.test.js:16:    test('sums 11 items', () => { expect(cartTotal(Array(11).fill({ qty: 1, price: 2 }))).toBe(22); });
+ts/price.ts:2:export function priceTotal(items: Item[]): string {
+ts/search.ts:2:export function searchTotal(items: Item[]): string {
+ts/stock.ts:2:export function stockTotal(items: Item[]): string {
+ts/order.ts:2:export function orderTotal(items: Item[]): string {
+ts/coupon.ts:2:export function couponTotal(items: Item[]): string {
+ts/cart.ts:2:export function cartTotal(items: Item[]): string {
+ts/user.ts:2:export function userTotal(items: Item[]): string {
+ts/address.ts:2:export function addressTotal(items: Item[]): string {

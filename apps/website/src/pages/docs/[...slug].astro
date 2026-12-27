@@ -1,0 +1,9 @@
+---
+import { getCollection } from 'astro:content';
+import Docs from '../../layouts/Docs.astro';
+
+export async function getStaticPaths() {
+  return (await getCollection('guide')).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+---
+<Docs entry={Astro.props.entry} />

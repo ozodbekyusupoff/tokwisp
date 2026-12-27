@@ -1,0 +1,176 @@
+[
+  {
+    "id": "claude-code",
+    "label": "Claude Code",
+    "intro": "Install the binary, then add the plugin. It brings the hooks, the MCP tools and the skill, but not the program itself. With the default settings the output of failed commands is not shortened.",
+    "steps": [
+      {
+        "text": "Add the marketplace and install the plugin",
+        "code": [
+          "claude plugin marketplace add ozodbekyusupoff/tokwisp",
+          "claude plugin install tokwisp@tokwisp"
+        ]
+      },
+      {
+        "text": "Restart Claude Code, then check the setup",
+        "code": [
+          "tokwisp doctor"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "codex",
+    "label": "Codex",
+    "intro": "Install the binary, then let init show you the exact changes before it makes them.",
+    "steps": [
+      {
+        "text": "Wire Codex, then approve the hooks once with /hooks inside Codex",
+        "code": [
+          "tokwisp init --agent codex"
+        ]
+      },
+      {
+        "text": "Optional: let TokWisp start noisy commands. Without this, no command output is shortened. Do not use it with deny rules given on the command line or by a server: the hook cannot see them, and the command slips past",
+        "code": [
+          "tokwisp config set wrap always"
+        ]
+      },
+      {
+        "text": "Or add only the MCP tools",
+        "code": [
+          "codex mcp add tokwisp -- tokwisp mcp"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cursor",
+    "label": "Cursor",
+    "intro": "Install the binary, then wire Cursor. For the tools alone, add the MCP server to .cursor/mcp.json.",
+    "steps": [
+      {
+        "text": "Wire Cursor",
+        "code": [
+          "tokwisp init --agent cursor"
+        ]
+      },
+      {
+        "text": "Optional: let TokWisp start noisy commands. Without this, no command output is shortened. Do not use it with deny rules given on the command line or by a server: the hook cannot see them, and the command slips past",
+        "code": [
+          "tokwisp config set wrap always"
+        ]
+      },
+      {
+        "text": "Or add only the MCP tools",
+        "file": ".cursor/mcp.json",
+        "code": [
+          "{ \"mcpServers\": { \"tokwisp\": { \"command\": \"tokwisp\", \"args\": [\"mcp\"] } } }"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gemini-cli",
+    "label": "Gemini CLI",
+    "intro": "Install the binary, then wire Gemini CLI. For the tools alone, add the MCP server to .gemini/settings.json.",
+    "steps": [
+      {
+        "text": "Wire Gemini CLI",
+        "code": [
+          "tokwisp init --agent gemini-cli"
+        ]
+      },
+      {
+        "text": "Optional: let TokWisp start noisy commands. Without this, no command output is shortened. Do not use it with deny rules given on the command line or by a server: the hook cannot see them, and the command slips past",
+        "code": [
+          "tokwisp config set wrap always"
+        ]
+      },
+      {
+        "text": "Or add only the MCP tools",
+        "file": ".gemini/settings.json",
+        "code": [
+          "{ \"mcpServers\": { \"tokwisp\": { \"command\": \"tokwisp\", \"args\": [\"mcp\"] } } }"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "opencode",
+    "label": "OpenCode",
+    "intro": "Install the binary, then wire OpenCode. For the tools alone, add the MCP server to opencode.json.",
+    "steps": [
+      {
+        "text": "Wire OpenCode",
+        "code": [
+          "tokwisp init --agent opencode"
+        ]
+      },
+      {
+        "text": "Or add only the MCP tools",
+        "file": "opencode.json",
+        "code": [
+          "{ \"mcp\": { \"tokwisp\": { \"type\": \"local\", \"command\": [\"tokwisp\", \"mcp\"], \"enabled\": true } } }"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vscode",
+    "label": "VS Code",
+    "intro": "Install the binary, then wire Copilot. The same setup serves VS Code and Copilot CLI.",
+    "steps": [
+      {
+        "text": "Wire Copilot",
+        "code": [
+          "tokwisp init --agent vscode"
+        ]
+      },
+      {
+        "text": "Or add only the MCP tools",
+        "code": [
+          "code --add-mcp '{\"name\":\"tokwisp\",\"type\":\"stdio\",\"command\":\"tokwisp\",\"args\":[\"mcp\"]}'"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cli",
+    "label": "CLI",
+    "intro": "Use it without any agent. Run a command through it and read the short version, or pipe text in.",
+    "steps": [
+      {
+        "text": "Run a command. The exit code is passed through",
+        "code": [
+          "tw run -- npm test"
+        ]
+      },
+      {
+        "text": "Compress text you already have",
+        "code": [
+          "tw compress --command \"npm test\" < test.log"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mcp",
+    "label": "MCP",
+    "intro": "Any client that starts a stdio MCP server can use the tools.",
+    "steps": [
+      {
+        "text": "Point your client at this command",
+        "code": [
+          "tokwisp mcp"
+        ]
+      },
+      {
+        "text": "Most clients read this shape",
+        "code": [
+          "{ \"mcpServers\": { \"tokwisp\": { \"command\": \"tokwisp\", \"args\": [\"mcp\"] } } }"
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,16 @@
+billing/invoice.py:11: error: Missing type arguments for generic type "dict"  [type-arg]
+billing/invoice.py:23: error: Missing type arguments for generic type "dict"  [type-arg]
+billing/invoice.py:25: error: Returning Any from function declared to return "dict[Any, Any] | None"  [no-any-return]
+billing/invoice.py:34: error: Returning Any from function declared to return "str"  [no-any-return]
+tests/test_invoice.py:4: error: Function is missing a return type annotation  [no-untyped-def]
+tests/test_invoice.py:4: note: Use "-> None" if function does not return a value
+tests/test_invoice.py:7: error: Function is missing a return type annotation  [no-untyped-def]
+tests/test_invoice.py:7: note: Use "-> None" if function does not return a value
+tests/test_invoice.py:10: error: Function is missing a return type annotation  [no-untyped-def]
+tests/test_invoice.py:10: note: Use "-> None" if function does not return a value
+tests/test_invoice.py:12: error: Argument 1 to "total" has incompatible type "list[object]"; expected "list[dict[Any, Any]]"  [arg-type]
+tests/test_invoice.py:14: error: Function is missing a return type annotation  [no-untyped-def]
+tests/test_invoice.py:14: note: Use "-> None" if function does not return a value
+tests/test_invoice.py:17: error: Function is missing a return type annotation  [no-untyped-def]
+tests/test_invoice.py:17: note: Use "-> None" if function does not return a value
+Found 10 errors in 2 files (checked 3 source files)

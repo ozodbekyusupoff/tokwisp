@@ -1,0 +1,135 @@
+▶ address
+  ✔ sums 0 items (2.388584ms)
+  ✔ sums 1 items (0.121333ms)
+  ✔ sums 2 items (0.13525ms)
+  ✔ sums 3 items (0.054334ms)
+  ✔ sums 4 items (0.613167ms)
+  ✔ sums 5 items (0.071166ms)
+  ✔ sums 6 items (0.051542ms)
+  ✔ sums 7 items (0.064458ms)
+  ✔ sums 8 items (0.058709ms)
+  ✔ sums 9 items (0.094042ms)
+  ✔ adds tax (0.066542ms)
+✔ address (4.93275ms)
+▶ cart
+  ✔ sums 0 items (0.44025ms)
+  ✔ sums 1 items (0.11725ms)
+  ✔ sums 2 items (0.057125ms)
+  ✔ sums 3 items (0.058ms)
+  ✔ sums 4 items (0.808875ms)
+  ✔ sums 5 items (0.148125ms)
+  ✔ sums 6 items (0.114625ms)
+  ✔ sums 7 items (0.136334ms)
+  ✔ sums 8 items (0.128917ms)
+  ✔ sums 9 items (0.178458ms)
+  ✔ adds tax (0.122417ms)
+✔ cart (6.4245ms)
+▶ coupon
+  ✔ sums 0 items (0.437042ms)
+  ✔ sums 1 items (0.164792ms)
+  ✔ sums 2 items (0.123833ms)
+  ✔ sums 3 items (0.120292ms)
+  ✔ sums 4 items (1.210417ms)
+  ✔ sums 5 items (0.264708ms)
+  ✔ sums 6 items (0.093084ms)
+  ✔ sums 7 items (0.071583ms)
+  ✔ sums 8 items (0.065083ms)
+  ✔ sums 9 items (0.153625ms)
+  ✔ adds tax (0.299458ms)
+✔ coupon (4.347542ms)
+▶ order
+  ✔ sums 0 items (2.57275ms)
+  ✔ sums 1 items (0.173709ms)
+  ✔ sums 2 items (0.128708ms)
+  ✔ sums 3 items (0.103166ms)
+  ✔ sums 4 items (0.694958ms)
+  ✔ sums 5 items (0.050292ms)
+  ✔ sums 6 items (0.149834ms)
+  ✔ sums 7 items (0.175292ms)
+  ✔ sums 8 items (0.177375ms)
+  ✔ sums 9 items (0.239417ms)
+  ✖ adds tax (1.233041ms)
+✖ order (6.939875ms)
+▶ price
+  ✔ sums 0 items (0.968375ms)
+  ✔ sums 1 items (0.192083ms)
+  ✔ sums 2 items (0.121ms)
+  ✔ sums 3 items (0.151333ms)
+  ✔ sums 4 items (1.616625ms)
+  ✔ sums 5 items (0.068875ms)
+  ✔ sums 6 items (0.174834ms)
+  ✔ sums 7 items (0.204584ms)
+  ✔ sums 8 items (0.160292ms)
+  ✔ sums 9 items (0.362125ms)
+  ✔ adds tax (0.093ms)
+✔ price (6.228459ms)
+▶ search
+  ✔ sums 0 items (0.400041ms)
+  ✔ sums 1 items (0.069834ms)
+  ✔ sums 2 items (0.065916ms)
+  ✔ sums 3 items (0.052125ms)
+  ✔ sums 4 items (0.557083ms)
+  ✔ sums 5 items (0.065458ms)
+  ✔ sums 6 items (0.050084ms)
+  ✔ sums 7 items (0.059291ms)
+  ✔ sums 8 items (0.058208ms)
+  ✔ sums 9 items (0.086584ms)
+  ✔ adds tax (0.064667ms)
+✔ search (2.191959ms)
+▶ stock
+  ✔ sums 0 items (0.385583ms)
+  ✔ sums 1 items (0.062167ms)
+  ✔ sums 2 items (0.050167ms)
+  ✔ sums 3 items (0.04575ms)
+  ✔ sums 4 items (0.719209ms)
+  ✔ sums 5 items (0.076708ms)
+  ✔ sums 6 items (0.055583ms)
+  ✔ sums 7 items (0.06575ms)
+  ✔ sums 8 items (0.059084ms)
+  ✔ sums 9 items (0.083167ms)
+  ✔ adds tax (0.067083ms)
+✔ stock (2.341ms)
+▶ user
+  ✔ sums 0 items (1.597875ms)
+  ✔ sums 1 items (0.227917ms)
+  ✔ sums 2 items (0.137292ms)
+  ✔ sums 3 items (0.127125ms)
+  ✔ sums 4 items (1.254208ms)
+  ✔ sums 5 items (0.157542ms)
+  ✔ sums 6 items (0.107125ms)
+  ✔ sums 7 items (0.142708ms)
+  ✔ sums 8 items (2.729083ms)
+  ✔ sums 9 items (0.344333ms)
+  ✔ adds tax (0.084625ms)
+✔ user (8.260167ms)
+ℹ tests 88
+ℹ suites 8
+ℹ pass 87
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 81.1955
+
+✖ failing tests:
+
+test at nt/order.test.js:15:3
+✖ adds tax (1.233041ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  12 !== 11.5
+  
+      at TestContext.<anonymous> (/home/dev/app/web/nt/order.test.js:15:31)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 12,
+    expected: 11.5,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

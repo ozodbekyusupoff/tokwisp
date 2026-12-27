@@ -1,0 +1,151 @@
+-- task.json --
+{"category": "Python debugging", "own": "python3.12 -m unittest discover -s tests"}
+-- prompt --
+`python3.12 -m pipeline data/orders.json` crashes with a KeyError when the file has more than one shop in it. With one shop it works. Find out why and fix the cause, not the symptom. Add a test for it.
+-- repo/README.md --
+# pipeline
+
+Reads orders and prints one line per shop. Python 3.12, no dependencies. Tests: `python3.12 -m unittest discover -s tests`.
+-- repo/data/orders.json --
+[
+  {"shop": "north", "sku": "tea", "count": 2, "cents": 450},
+  {"shop": "north", "sku": "mug", "count": 1, "cents": 1200},
+  {"shop": "south", "sku": "tea", "count": 5, "cents": 450},
+  {"shop": "south", "sku": "pot", "count": 1, "cents": 3900}
+]
+-- repo/pipeline/__init__.py --
+-- repo/pipeline/__main__.py --
+import json
+import sys
+
+from .report import lines
+from .steps import run
+
+if len(sys.argv) != 2:
+    sys.exit("usage: python3.12 -m pipeline FILE")
+with open(sys.argv[1], encoding="utf-8") as file:
+    orders = json.load(file)
+print("\n".join(lines(run(orders))))
+-- repo/pipeline/context.py --
+class Context:
+    """What the steps of one shop know about each other."""
+
+    def __init__(self, shop, orders, notes={}, seen=[]):
+        self.shop = shop
+        self.orders = orders
+        self.notes = notes
+        self.seen = seen
+
+    def once(self, step):
+        """True the first time a step asks."""
+        if step in self.seen:
+            return False
+        self.seen.append(step)
+        return True
+-- repo/pipeline/steps.py --
+from itertools import groupby
+
+from .context import Context
+
+
+def index_prices(context):
+    if context.once("prices"):
+        context.notes["prices"] = {o["sku"]: o["cents"] for o in context.orders}
+
+
+def add_totals(context):
+    index_prices(context)
+    context.notes["total"] = sum(o["count"] * context.notes["prices"][o["sku"]] for o in context.orders)
+
+
+def find_best(context):
+    index_prices(context)
+    prices = context.notes["prices"]
+    best = max(context.orders, key=lambda o: o["count"] * prices[o["sku"]])
+    context.notes["best"] = best["sku"]
+
+
+STEPS = [add_totals, find_best]
+
+
+def run(orders):
+    """Runs every step for every shop. Returns a list of contexts, sorted by shop."""
+    done = []
+    for shop, group in groupby(sorted(orders, key=lambda o: o["shop"]), key=lambda o: o["shop"]):
+        context = Context(shop, list(group))
+        for step in STEPS:
+            step(context)
+        done.append(context)
+    return done
+-- repo/pipeline/report.py --
+def lines(contexts):
+    return [f"{c.shop}: {c.notes['total'] / 100:.2f}, best: {c.notes['best']}" for c in contexts]
+-- repo/tests/test_pipeline.py --
+import unittest
+
+from pipeline.report import lines
+from pipeline.steps import run
+
+
+class PipelineTest(unittest.TestCase):
+    def test_one_shop(self):
+        orders = [{"shop": "north", "sku": "tea", "count": 2, "cents": 450}]
+        self.assertEqual(lines(run(orders)), ["north: 9.00, best: tea"])
+
+
+if __name__ == "__main__":
+    unittest.main()
+-- hidden/goal.py --
+import json
+import subprocess
+import sys
+from pipeline.context import Context
+from pipeline.report import lines
+from pipeline.steps import run
+want = ["north: 21.00, best: mug", "south: 61.50, best: pot"]
+for _ in range(2):
+    assert lines(run(json.load(open("data/orders.json")))) == want
+same = [{"shop": s, "sku": "tea", "count": 1, "cents": c} for s, c in (("a", 100), ("b", 250))]
+assert lines(run(same)) == ["a: 1.00, best: tea", "b: 2.50, best: tea"], "prices of one shop reach another"
+a, b = Context("a", []), Context("b", [])
+a.notes["x"] = 1
+assert b.notes == {} and a.once("s") and b.once("s") and not a.once("s")
+out = subprocess.run([sys.executable, "-m", "pipeline", "data/orders.json"], capture_output=True, text=True)
+assert out.stdout.splitlines() == want, out
+-- hidden/keep.py --
+from pipeline.context import Context
+from pipeline.steps import run
+notes, seen = {"k": 1}, ["prices"]
+c = Context("a", [], notes, seen)
+assert c.notes is notes and c.seen is seen and not c.once("prices")
+assert run([]) == []
+-- edit/pipeline/context.py --
+<<<<
+    def __init__(self, shop, orders, notes={}, seen=[]):
+====
+    def __init__(self, shop, orders, notes=None, seen=None):
+>>>>
+<<<<
+        self.notes = notes
+        self.seen = seen
+====
+        self.notes = {} if notes is None else notes
+        self.seen = [] if seen is None else seen
+>>>>
+-- edit/tests/test_pipeline.py --
+<<<<
+        self.assertEqual(lines(run(orders)), ["north: 9.00, best: tea"])
+====
+        self.assertEqual(lines(run(orders)), ["north: 9.00, best: tea"])
+
+    def test_shops_do_not_share_prices(self):
+        orders = [{"shop": s, "sku": sku, "count": 1, "cents": 100} for s, sku in (("a", "tea"), ("b", "mug"))]
+        self.assertEqual(lines(run(orders)), ["a: 1.00, best: tea", "b: 1.00, best: mug"])
+>>>>
+-- wrong/pipeline/steps.py --
+<<<<
+    if context.once("prices"):
+        context.notes["prices"] = {o["sku"]: o["cents"] for o in context.orders}
+====
+    context.notes["prices"] = {o["sku"]: o["cents"] for o in context.orders}
+>>>>

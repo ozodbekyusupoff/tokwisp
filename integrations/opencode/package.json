@@ -1,0 +1,17 @@
+{
+  "name": "tokwisp-opencode",
+  "version": "0.1.0",
+  "private": true,
+  "description": "TokWisp for OpenCode: shortens long tool output before the model reads it.",
+  "license": "MIT",
+  "type": "module",
+  "exports": "./src/tokwisp.ts",
+  "files": ["src"],
+  "scripts": { "check": "tsc --noEmit", "test": "node --test test/*.test.ts" },
+  "devDependencies": {
+    "@opencode-ai/plugin": "1.19.6",
+    "@opencode/plugin": "2.6.7",
+    "@types/node": "^22.0.0",
+    "typescript": "^7.1.2"
+  }
+}

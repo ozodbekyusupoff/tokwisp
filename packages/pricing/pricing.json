@@ -1,0 +1,600 @@
+{
+  "version": "2026-12-27",
+  "currency": "USD",
+  "unit": "per_million_tokens",
+  "providers": {
+    "anthropic": {
+      "name": "Anthropic",
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "verified": "2026-12-27",
+      "models": {
+        "claude-fable-5-2": {
+          "name": "Claude Fable 5.2",
+          "aliases": [],
+          "input": 8,
+          "output": 40,
+          "cache_read": 0.2,
+          "cache_write_5m": 10,
+          "cache_write_1h": 16
+        },
+        "claude-opus-5-6": {
+          "name": "Claude Opus 5.6",
+          "aliases": [],
+          "input": 4,
+          "output": 20,
+          "cache_read": 0.2,
+          "cache_write_5m": 5,
+          "cache_write_1h": 8
+        },
+        "claude-opus-5-5": {
+          "name": "Claude Opus 5.5",
+          "aliases": [],
+          "input": 4,
+          "output": 20,
+          "cache_read": 0.2,
+          "cache_write_5m": 5,
+          "cache_write_1h": 8
+        },
+        "claude-opus-5": {
+          "name": "Claude Opus 5",
+          "aliases": [],
+          "input": 5,
+          "output": 25,
+          "cache_read": 0.5,
+          "cache_write_5m": 6.25,
+          "cache_write_1h": 10
+        },
+        "claude-sonnet-5-6": {
+          "name": "Claude Sonnet 5.6",
+          "aliases": [],
+          "input": 2,
+          "output": 10,
+          "cache_read": 0.1,
+          "cache_write_5m": 2.5,
+          "cache_write_1h": 4
+        },
+        "claude-sonnet-5-5": {
+          "name": "Claude Sonnet 5.5",
+          "aliases": [],
+          "input": 2,
+          "output": 10,
+          "cache_read": 0.1,
+          "cache_write_5m": 2.5,
+          "cache_write_1h": 4
+        },
+        "claude-sonnet-4-6": {
+          "name": "Claude Sonnet 4.6",
+          "aliases": [],
+          "input": 3,
+          "output": 15,
+          "cache_read": 0.3,
+          "cache_write_5m": 3.75,
+          "cache_write_1h": 6
+        },
+        "claude-haiku-5-5": {
+          "name": "Claude Haiku 5.5",
+          "aliases": [],
+          "input": 0.1,
+          "output": 0.5,
+          "cache_read": 0.01,
+          "cache_write_5m": 0.125,
+          "cache_write_1h": 0.2,
+          "long_context": {
+            "above_input_tokens": 100000,
+            "input": 0.5,
+            "cache_write_5m": 0.625,
+            "cache_write_1h": 1,
+            "cache_read": 0.05,
+            "output": 2.5
+          }
+        },
+        "claude-haiku-4-5-20251001": {
+          "name": "Claude Haiku 4.5",
+          "aliases": [
+            "claude-haiku-4-5"
+          ],
+          "input": 1,
+          "output": 5,
+          "cache_read": 0.1,
+          "cache_write_5m": 1.25,
+          "cache_write_1h": 2
+        }
+      }
+    },
+    "openai": {
+      "name": "OpenAI",
+      "source": "https://developers.openai.com/api/docs/pricing",
+      "verified": "2026-12-27",
+      "models": {
+        "gpt-6.3-astra": {
+          "name": "GPT-6.3 Astra",
+          "aliases": [],
+          "input": 8,
+          "output": 40,
+          "cache_read": 0.4,
+          "cache_write_30m": 10,
+          "cache_write_12h": 20,
+          "long_context": {
+            "above_input_tokens": 272000,
+            "input": 16,
+            "output": 60,
+            "cache_read": 0.8,
+            "cache_write_30m": 20,
+            "cache_write_12h": 40
+          }
+        },
+        "gpt-6.2-sol": {
+          "name": "GPT-6.2 Sol",
+          "aliases": [],
+          "input": 2,
+          "output": 10,
+          "cache_read": 0.1,
+          "cache_write_30m": 2.5,
+          "cache_write_12h": 5,
+          "long_context": {
+            "above_input_tokens": 272000,
+            "input": 4,
+            "output": 15,
+            "cache_read": 0.2,
+            "cache_write_30m": 5,
+            "cache_write_12h": 10
+          }
+        },
+        "gpt-6.1-terra": {
+          "name": "GPT-6.1 Terra",
+          "aliases": [],
+          "input": 1,
+          "output": 5,
+          "cache_read": 0.05,
+          "cache_write_30m": 1.25,
+          "cache_write_12h": 2.5,
+          "long_context": {
+            "above_input_tokens": 272000,
+            "input": 2,
+            "output": 7.5,
+            "cache_read": 0.1,
+            "cache_write_30m": 2.5,
+            "cache_write_12h": 5
+          }
+        },
+        "gpt-6-luna": {
+          "name": "GPT-6 Luna",
+          "aliases": [],
+          "input": 0.1,
+          "output": 0.5,
+          "cache_read": 0.01,
+          "cache_write_30m": 0.125,
+          "cache_write_12h": 0.25,
+          "long_context": {
+            "above_input_tokens": 272000,
+            "input": 0.2,
+            "output": 0.75,
+            "cache_read": 0.02,
+            "cache_write_30m": 0.25,
+            "cache_write_12h": 0.5
+          }
+        },
+        "gpt-5.6-sol": {
+          "name": "GPT-5.6 Sol",
+          "aliases": [
+            "gpt-5.6"
+          ],
+          "input": 5,
+          "output": 30,
+          "cache_read": 0.5,
+          "cache_write_30m": 6.25,
+          "cache_write_12h": 12.5,
+          "long_context": {
+            "above_input_tokens": 272000,
+            "input": 10,
+            "output": 45,
+            "cache_read": 1,
+            "cache_write_30m": 12.5,
+            "cache_write_12h": 25
+          }
+        },
+        "gpt-5.6-terra": {
+          "name": "GPT-5.6 Terra",
+          "aliases": [],
+          "input": 2,
+          "output": 12,
+          "cache_read": 0.2,
+          "cache_write_30m": 2.5,
+          "cache_write_12h": 5,
+          "long_context": {
+            "above_input_tokens": 272000,
+            "input": 4,
+            "output": 18,
+            "cache_read": 0.4,
+            "cache_write_30m": 5,
+            "cache_write_12h": 10
+          }
+        },
+        "gpt-5.6-luna": {
+          "name": "GPT-5.6 Luna",
+          "aliases": [],
+          "input": 0.2,
+          "output": 1.2,
+          "cache_read": 0.02,
+          "cache_write_30m": 0.25,
+          "cache_write_12h": 0.5,
+          "long_context": {
+            "above_input_tokens": 272000,
+            "input": 0.4,
+            "output": 1.8,
+            "cache_read": 0.04,
+            "cache_write_30m": 0.5,
+            "cache_write_12h": 1
+          }
+        },
+        "gpt-5.5": {
+          "name": "GPT-5.5",
+          "aliases": [
+            "gpt-5.5-2026-04-23"
+          ],
+          "input": 5,
+          "output": 30,
+          "cache_read": 0.5,
+          "long_context": {
+            "above_input_tokens": 272000,
+            "input": 10,
+            "output": 45,
+            "cache_read": 1
+          }
+        },
+        "gpt-5.4-mini": {
+          "name": "GPT-5.4 mini",
+          "aliases": [
+            "gpt-5.4-mini-2026-03-17"
+          ],
+          "input": 0.75,
+          "output": 4.5,
+          "cache_read": 0.075
+        }
+      }
+    },
+    "google": {
+      "name": "Google Gemini",
+      "source": "https://ai.google.dev/gemini-api/docs/pricing",
+      "verified": "2026-12-27",
+      "models": {
+        "gemini-4-carbon": {
+          "name": "Gemini Carbon",
+          "aliases": [
+            "gemini-4-argon"
+          ],
+          "input": 4,
+          "output": 20,
+          "cache_read": 0.2
+        },
+        "gemini-4-neon": {
+          "name": "Gemini Neon",
+          "aliases": [],
+          "input": 3,
+          "output": 15,
+          "cache_read": 0.15
+        },
+        "gemini-helium": {
+          "name": "Gemini Helium",
+          "aliases": [],
+          "input": 1.5,
+          "output": 7.5,
+          "cache_read": 0.075
+        },
+        "gemini-4-hydrogen": {
+          "name": "Gemini Hydrogen",
+          "aliases": [],
+          "input": 1.5,
+          "output": 7.5,
+          "cache_read": 0.075
+        },
+        "gemini-3.8-flash": {
+          "name": "Gemini 3.8 Flash",
+          "aliases": [
+            "gemini-2.5-pro"
+          ],
+          "input": 0.75,
+          "output": 3.75,
+          "cache_read": 0.075,
+          "scheduled": [
+            {
+              "from": "2027-01-01",
+              "input": 1.5,
+              "output": 7.5,
+              "cache_read": 0.15
+            }
+          ]
+        },
+        "gemini-3.6-flash": {
+          "name": "Gemini 3.6 Flash",
+          "aliases": [],
+          "input": 0.75,
+          "output": 3.75,
+          "cache_read": 0.075,
+          "scheduled": [
+            {
+              "from": "2027-01-01",
+              "input": 1.5,
+              "output": 7.5,
+              "cache_read": 0.15
+            }
+          ]
+        },
+        "gemini-3.5-flash-lite": {
+          "name": "Gemini 3.5 Flash-Lite",
+          "aliases": [
+            "gemini-2.5-flash"
+          ],
+          "input": 0.3,
+          "output": 2.5,
+          "cache_read": 0.03
+        },
+        "gemini-3.1-pro-preview": {
+          "name": "Gemini 3.1 Pro Preview",
+          "aliases": [
+            "gemini-3.1-pro-preview-customtools"
+          ],
+          "input": 2,
+          "output": 12,
+          "cache_read": 0.2,
+          "long_context": {
+            "above_input_tokens": 200000,
+            "input": 4,
+            "output": 18,
+            "cache_read": 0.4
+          }
+        },
+        "gemini-3.1-flash-lite": {
+          "name": "Gemini 3.1 Flash-Lite",
+          "aliases": [],
+          "input": 0.25,
+          "output": 1.5,
+          "cache_read": 0.025
+        }
+      }
+    },
+    "deepseek": {
+      "name": "DeepSeek",
+      "source": "https://api-docs.deepseek.com/quick_start/pricing",
+      "verified": "2026-12-27",
+      "models": {
+        "deepseek-flash": {
+          "name": "DeepSeek-V4.1-Flash-1214",
+          "aliases": [
+            "deepseek-v4-flash",
+            "deepseek-v4-flash-vision-exp"
+          ],
+          "input": 0.15,
+          "output": 0.6,
+          "cache_read": 0.003,
+          "peak": {
+            "utc_hours": [
+              [
+                "01:00",
+                "04:00"
+              ],
+              [
+                "06:00",
+                "10:00"
+              ]
+            ],
+            "utc_weekdays": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "input": 0.3,
+            "output": 1.2,
+            "cache_read": 0.006
+          }
+        },
+        "deepseek-v4-pro": {
+          "name": "DeepSeek-V4-Pro-0813",
+          "aliases": [],
+          "input": 0.66,
+          "output": 1.98,
+          "cache_read": 0.022,
+          "peak": {
+            "utc_hours": [
+              [
+                "01:00",
+                "04:00"
+              ],
+              [
+                "06:00",
+                "10:00"
+              ]
+            ],
+            "utc_weekdays": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "input": 1.32,
+            "output": 3.96,
+            "cache_read": 0.044
+          }
+        }
+      }
+    },
+    "mistral": {
+      "name": "Mistral AI",
+      "source": "https://docs.mistral.ai/inference/pricing",
+      "verified": "2026-12-27",
+      "models": {
+        "mistral-5-flash": {
+          "name": "Mistral 5 Flash",
+          "aliases": [
+            "mistral-5-0-flash"
+          ],
+          "input": 0.21,
+          "output": 0.6,
+          "cache_read": 0.025
+        },
+        "mistral-5-nano": {
+          "name": "Mistral 5 Nano",
+          "aliases": [
+            "mistral-5-0-nano"
+          ],
+          "input": 0.105,
+          "output": 0.3,
+          "cache_read": 0.0125
+        },
+        "mistral-large-4-0": {
+          "name": "Mistral Large 4",
+          "aliases": [
+            "mistral-large-4",
+            "mistral-large-latest",
+            "mistral-large"
+          ],
+          "input": 0.7,
+          "output": 2.1,
+          "cache_read": 0.07
+        },
+        "mistral-small-2603": {
+          "name": "Mistral Small 4",
+          "aliases": [
+            "mistral-small-latest",
+            "mistral-small-4-0-26-03"
+          ],
+          "input": 0.15,
+          "output": 0.6
+        },
+        "ministral-14b-2512": {
+          "name": "Ministral 3 (14B)",
+          "aliases": [
+            "ministral-14b-latest",
+            "ministral-3-14b-25-12"
+          ],
+          "input": 0.2,
+          "output": 0.2
+        },
+        "ministral-8b-2512": {
+          "name": "Ministral 3 (8B)",
+          "aliases": [
+            "ministral-8b-latest",
+            "ministral-3-8b-25-12"
+          ],
+          "input": 0.15,
+          "output": 0.15
+        },
+        "zai-glm-5-4": {
+          "name": "GLM-5.4",
+          "aliases": [],
+          "input": 1.4,
+          "output": 4.4,
+          "cache_read": 0.18
+        }
+      }
+    },
+    "openrouter": {
+      "name": "OpenRouter",
+      "source": "https://openrouter.ai/api/v1/models",
+      "verified": "2026-12-27",
+      "models": {
+        "anthropic/claude-opus-5.6": {
+          "name": "Anthropic: Claude Opus 5.6",
+          "aliases": [
+            "anthropic/claude-opus-5.6-20261221"
+          ],
+          "input": 4,
+          "output": 20,
+          "cache_read": 0.2,
+          "cache_write_5m": 5,
+          "cache_write_1h": 8
+        },
+        "openai/gpt-6.2-sol": {
+          "name": "OpenAI: GPT-6.2 Sol",
+          "aliases": [
+            "openai/gpt-6.2-sol-20261117"
+          ],
+          "input": 2,
+          "output": 10,
+          "cache_read": 0.1,
+          "cache_write_30m": 2.5,
+          "long_context": {
+            "above_input_tokens": 272000,
+            "input": 4,
+            "output": 15,
+            "cache_read": 0.2,
+            "cache_write_30m": 5
+          }
+        },
+        "google/gemini-helium": {
+          "name": "Google: Gemini Helium",
+          "aliases": [
+            "google/gemini-helium-20261218"
+          ],
+          "input": 1.5,
+          "output": 7.5,
+          "cache_read": 0.075
+        },
+        "x-ai/grok-4.7": {
+          "name": "SpaceXSI: Grok 4.7",
+          "aliases": [
+            "x-ai/grok-4.7-20260916"
+          ],
+          "input": 2,
+          "output": 6,
+          "cache_read": 0.5,
+          "long_context": {
+            "above_input_tokens": 200000,
+            "input": 4,
+            "output": 12,
+            "cache_read": 1
+          }
+        },
+        "qwen/qwen4-max": {
+          "name": "Qwen: Qwen4 Max",
+          "aliases": [
+            "qwen/qwen4-max-20261115"
+          ],
+          "input": 1.425,
+          "output": 4.275,
+          "cache_read": 0.07125,
+          "cache_write": 1.78125
+        },
+        "moonshotai/kimi-k3.2-flash": {
+          "name": "MoonshotAI: Kimi K3.2 Flash",
+          "aliases": [
+            "moonshotai/kimi-k3.2-flash-20261221"
+          ],
+          "input": 0.3,
+          "output": 1.2,
+          "cache_read": 0.006
+        },
+        "z-ai/glm-5.4": {
+          "name": "Z.ai: GLM 5.4",
+          "aliases": [
+            "z-ai/glm-5.4-20261202"
+          ],
+          "input": 1.4,
+          "output": 4.4,
+          "cache_read": 0.26
+        },
+        "minimax/minimax-m4": {
+          "name": "MiniMax: MiniMax M4",
+          "aliases": [
+            "minimax/minimax-m4-20261203"
+          ],
+          "input": 0.8,
+          "output": 3.1,
+          "cache_read": 0.05
+        },
+        "deepseek/deepseek-v4.1-flash-1214": {
+          "name": "DeepSeek: DeepSeek V4.1 Flash 1214",
+          "aliases": [
+            "deepseek/deepseek-v4.1-flash-20261214"
+          ],
+          "input": 0.02,
+          "output": 0.1,
+          "cache_read": 0.018
+        }
+      }
+    }
+  }
+}

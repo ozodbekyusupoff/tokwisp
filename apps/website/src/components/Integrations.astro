@@ -1,0 +1,24 @@
+---
+import Text from './Text.astro';
+import { agents, meaning } from '../data/integrations.json';
+const FILL: Record<string, number> = { Stable: 4, Beta: 3, Experimental: 2, Planned: 1 };
+---
+<section class="section" id="integrations">
+  <div class="wrap grid gap-x-16 gap-y-12 lg:grid-cols-[22rem_minmax(0,1fr)]">
+    <div>
+      <h2 class="h2">Works with the agent you have.</h2>
+      <dl class="mt-8 space-y-4 text-sm">
+        {Object.entries(meaning).map(([name, text]) => <div><dt class="font-display font-medium">{name}</dt><dd class="text-muted">{text}</dd></div>)}
+      </dl>
+    </div>
+    <ul class="border-t border-line">
+      {agents.map((a) => (
+        <li class="grid gap-x-6 gap-y-1 border-b border-line py-5 sm:grid-cols-[9.5rem_minmax(0,1fr)_7.5rem]">
+          <span class="font-display text-lg font-medium">{a.name}</span>
+          <span class="text-muted"><Text text={a.how} /></span>
+          <span class="flex items-center gap-2.5 self-start text-sm sm:mt-1 sm:justify-end"><svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true">{[0, 1, 2, 3].map((i) => <rect x="0" y={10.5 - i * 3.5} width={18 - (3 - i) * 4} height="2" rx="1" fill={i < FILL[a.status]! ? '#a78bfa' : '#2a2e3a'} />)}</svg>{a.status}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

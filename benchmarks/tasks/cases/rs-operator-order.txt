@@ -1,0 +1,164 @@
+-- task.json --
+{"category": "bug fix, noisy tests", "own": "cargo test"}
+-- prompt --
+`cargo test` runs the table of formulas from our spreadsheet, and some of them give a wrong number. Find the mistake in the parser and fix it. The table is right.
+-- repo/Cargo.toml --
+[package]
+name = "formula"
+version = "1.1.0"
+edition = "2024"
+-- repo/src/lib.rs --
+//! Evaluates formulas such as `2 * (3 + x) ^ 2`.
+mod lexer;
+mod parser;
+
+use std::collections::HashMap;
+
+/// `^` binds strongest and is right associative, then a leading minus, then `*` `/` `%`, then `+` `-`.
+pub fn eval(text: &str, values: &HashMap<&str, f64>) -> Result<f64, String> {
+    parser::Parser::new(lexer::lex(text)?, values).run()
+}
+-- repo/src/lexer.rs --
+#[derive(Clone, Debug, PartialEq)]
+pub enum Token {
+    Number(f64),
+    Name(String),
+    Op(char),
+    Open,
+    Close,
+}
+
+pub fn lex(text: &str) -> Result<Vec<Token>, String> {
+    let chars: Vec<char> = text.chars().collect();
+    let mut tokens = Vec::new();
+    let mut at = 0;
+    let run = |from: usize, good: fn(char) -> bool| chars[from..].iter().take_while(|c| good(**c)).collect::<String>();
+    while let Some(&c) = chars.get(at) {
+        let word = match c {
+            '0'..='9' | '.' => run(at, |c| c.is_ascii_digit() || c == '.'),
+            'a'..='z' | 'A'..='Z' => run(at, |c| c.is_ascii_alphanumeric()),
+            _ => c.to_string(),
+        };
+        at += word.len();
+        tokens.push(match c {
+            ' ' => continue,
+            '0'..='9' | '.' => Token::Number(word.parse().map_err(|_| format!("not a number: {word}"))?),
+            'a'..='z' | 'A'..='Z' => Token::Name(word),
+            '+' | '-' | '*' | '/' | '%' | '^' => Token::Op(c),
+            '(' => Token::Open,
+            ')' => Token::Close,
+            _ => return Err(format!("unexpected {c}")),
+        });
+    }
+    Ok(tokens)
+}
+-- repo/src/parser.rs --
+use crate::lexer::Token;
+use std::collections::HashMap;
+
+const MINUS: u8 = 3;
+
+/// Strength of an operator and whether it is right associative.
+fn strength(op: char) -> (u8, bool) {
+    match op {
+        '+' | '-' => (1, false),
+        '*' | '/' | '%' => (2, false),
+        _ => (4, true),
+    }
+}
+
+pub struct Parser<'a> {
+    tokens: std::iter::Peekable<std::vec::IntoIter<Token>>,
+    values: &'a HashMap<&'a str, f64>,
+}
+
+impl<'a> Parser<'a> {
+    pub fn new(tokens: Vec<Token>, values: &'a HashMap<&'a str, f64>) -> Self {
+        Parser { tokens: tokens.into_iter().peekable(), values }
+    }
+
+    pub fn run(mut self) -> Result<f64, String> {
+        let value = self.expression(0)?;
+        match self.tokens.next() {
+            None => Ok(value),
+            Some(t) => Err(format!("unexpected {t:?}")),
+        }
+    }
+
+    /// Reads operators that are at least as strong as `min`.
+    fn expression(&mut self, min: u8) -> Result<f64, String> {
+        let mut left = self.operand()?;
+        while let Some(&Token::Op(op)) = self.tokens.peek() {
+            let (own, right) = strength(op);
+            if own < min {
+                break;
+            }
+            self.tokens.next();
+            let other = self.expression(if right { own + 1 } else { own })?;
+            left = match op {
+                '+' => left + other,
+                '-' => left - other,
+                '*' => left * other,
+                '/' => left / other,
+                '%' => left % other,
+                _ => left.powf(other),
+            };
+        }
+        Ok(left)
+    }
+
+    fn operand(&mut self) -> Result<f64, String> {
+        match self.tokens.next().ok_or("the formula ends too early")? {
+            Token::Number(n) => Ok(n),
+            Token::Name(name) => self.values.get(name.as_str()).copied().ok_or(format!("unknown name {name}")),
+            Token::Op('-') => Ok(-self.expression(MINUS)?),
+            Token::Open => {
+                let value = self.expression(0)?;
+                match self.tokens.next() {
+                    Some(Token::Close) => Ok(value),
+                    _ => Err("a ) is missing".into()),
+                }
+            }
+            t => Err(format!("unexpected {t:?}")),
+        }
+    }
+}
+-- hidden/goal.rs --
+use formula::eval;
+use std::collections::HashMap;
+
+#[test]
+fn order_of_operators() {
+    let values = HashMap::from([("x", 3.0), ("rate", 0.5)]);
+    for (text, want) in [
+        ("10 - 3 - 2", 5.0), ("2 ^ 3 ^ 2", 512.0), ("100 / 10 / 5", 2.0), ("17 % 7 * 2", 6.0), ("8 - 2 + 1", 7.0), ("-2 ^ 2", -4.0), ("2 ^ -1 ^ 2", 0.5), ("2 ^ -x", 0.125),
+        ("1 - 2 * x - 4", -9.0), ("-x - -x - 1", -1.0), ("64 / 2 ^ 2 / 4", 4.0), ("(10 - 3) - (2 - 5) - 1", 9.0), ("2 * -3 * 2 - 1", -13.0), ("9 % 5 % 3", 1.0), ("x * rate / x", 0.5),
+    ] {
+        assert_eq!(eval(text, &values), Ok(want), "{text}");
+    }
+}
+-- hidden/keep.rs --
+use formula::eval;
+use std::collections::HashMap;
+
+#[test]
+fn errors_and_simple_formulas() {
+    let values = HashMap::from([("x", 3.0)]);
+    assert_eq!(eval("2 * (3 + x)", &values), Ok(12.0));
+    assert_eq!(eval("-x", &values), Ok(-3.0));
+    for bad in ["", "1 +", "(1", "1 2", "y", "1 $ 2", ")", "1.2.3"] {
+        assert!(eval(bad, &values).is_err(), "{bad}");
+    }
+}
+-- edit/src/parser.rs --
+<<<<
+self.expression(if right { own + 1 } else { own })?;
+====
+self.expression(if right { own } else { own + 1 })?;
+>>>>
+-- wrong/src/parser.rs --
+<<<<
+self.expression(if right { own + 1 } else { own })?;
+====
+self.expression(own + 1)?;
+>>>>

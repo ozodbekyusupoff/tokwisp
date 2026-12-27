@@ -1,0 +1,123 @@
+   Compiling ledger v0.3.0 (/home/dev/app/ledger)
+warning: unused dependency `anyhow`
+ --> Cargo.toml:9:1
+  |
+9 | anyhow = "1"
+  | ^^^^^^^^^^^^
+  |
+  = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `anyhow`
+warning: unused dependency `clap`
+ --> Cargo.toml:8:1
+  |
+8 | clap = { version = "4", features = ["derive"] }
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+help: consider removing the dependency on `clap`
+warning: unused dependency `regex`
+  --> Cargo.toml:10:1
+   |
+10 | regex = "1"
+   | ^^^^^^^^^^^
+   |
+help: consider removing the dependency on `regex`
+warning: unused dependency `serde`
+ --> Cargo.toml:6:1
+  |
+6 | serde = { version = "1", features = ["derive"] }
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+help: consider removing the dependency on `serde`
+warning: unused dependency `serde_json`
+ --> Cargo.toml:7:1
+  |
+7 | serde_json = "1"
+  | ^^^^^^^^^^^^^^^^
+  |
+help: consider removing the dependency on `serde_json`
+warning: unused dependency `thiserror`
+  --> Cargo.toml:11:1
+   |
+11 | thiserror = "2"
+   | ^^^^^^^^^^^^^^^
+   |
+help: consider removing the dependency on `thiserror`
+warning: `ledger` (manifest) generated 6 warnings
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.16s
+     Running unittests src/lib.rs (target/debug/build/ledger/487441948c621ead/out/ledger-487441948c621ead)
+
+running 50 tests
+test account::tests::adds_negative ... ok
+test account::tests::adds_positive ... ok
+test account::tests::clones_equal ... ok
+test account::tests::is_empty_when_zero ... ok
+test account::tests::is_not_empty_with_value ... ok
+test account::tests::keeps_id ... ok
+test account::tests::round_trips ... ok
+test account::tests::creates_from_parts ... ok
+test account::tests::handles_overflow_edge ... ok
+test account::tests::rejects_error_codes ... ok
+test amount::tests::adds_positive ... ok
+test amount::tests::clones_equal ... ok
+test amount::tests::creates_from_parts ... ok
+test amount::tests::is_empty_when_zero ... ok
+test amount::tests::adds_negative ... FAILED
+test amount::tests::is_not_empty_with_value ... ok
+test amount::tests::handles_overflow_edge ... FAILED
+test amount::tests::keeps_id ... ok
+test amount::tests::rejects_error_codes ... ok
+test amount::tests::round_trips ... ok
+test currency::tests::adds_negative ... ok
+test currency::tests::adds_positive ... ok
+test currency::tests::clones_equal ... ok
+test currency::tests::creates_from_parts ... ok
+test currency::tests::handles_overflow_edge ... ok
+test currency::tests::is_empty_when_zero ... ok
+test currency::tests::is_not_empty_with_value ... ok
+test currency::tests::keeps_id ... ok
+test currency::tests::rejects_error_codes ... ok
+test currency::tests::round_trips ... ok
+test journal::tests::adds_negative ... ok
+test journal::tests::adds_positive ... ok
+test journal::tests::clones_equal ... ok
+test journal::tests::creates_from_parts ... ok
+test journal::tests::handles_overflow_edge ... ok
+test journal::tests::is_empty_when_zero ... ok
+test journal::tests::is_not_empty_with_value ... ok
+test journal::tests::keeps_id ... ok
+test journal::tests::rejects_error_codes ... ok
+test journal::tests::round_trips ... ok
+test report::tests::adds_negative ... ok
+test report::tests::adds_positive ... ok
+test report::tests::clones_equal ... ok
+test report::tests::creates_from_parts ... ok
+test report::tests::handles_overflow_edge ... ok
+test report::tests::is_empty_when_zero ... ok
+test report::tests::is_not_empty_with_value ... ok
+test report::tests::keeps_id ... ok
+test report::tests::rejects_error_codes ... ok
+test report::tests::round_trips ... ok
+
+failures:
+
+---- amount::tests::adds_negative stdout ----
+
+thread 'amount::tests::adds_negative' (1547886) panicked at src/amount.rs:19:54:
+assertion `left == right` failed: refund must not change the balance
+  left: 38
+ right: 42
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- amount::tests::handles_overflow_edge stdout ----
+
+thread 'amount::tests::handles_overflow_edge' (1547890) panicked at src/amount.rs:7:44:
+attempt to add with overflow
+
+
+failures:
+    amount::tests::adds_negative
+    amount::tests::handles_overflow_edge
+
+test result: FAILED. 48 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--lib`

@@ -1,0 +1,16 @@
+[package]
+name = "tokwisp-compress"
+description = "Deterministic, reversible tool-output compression"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+
+[dependencies]
+serde.workspace = true
+tokwisp-tokens.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true

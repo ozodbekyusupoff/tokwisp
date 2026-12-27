@@ -1,0 +1,43 @@
+[package]
+name = "tokwisp"
+description = "Fewer tokens. Same intelligence."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+
+[[bin]]
+name = "tokwisp"
+path = "src/main.rs"
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+tokwisp-tokens = { workspace = true, features = ["exact"] }
+tokwisp-compress.workspace = true
+tokwisp-context.workspace = true
+tokwisp-store.workspace = true
+memchr = "2"
+# install, update
+jsonc-parser = { version = "0.34", features = ["cst", "serde_json"] }
+sha2 = "0.11"
+tempfile = "3"
+toml_edit = "0.25"
+ureq = { version = "3", default-features = false, features = ["rustls"] }
+# dashboard
+ctrlc = { version = "3", features = ["termination"] }
+form_urlencoded = "1"
+getrandom = "0.4"
+subtle = "2"
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[target.'cfg(windows)'.dependencies]
+zip = { version = "9", default-features = false, features = ["deflate"] }
+
+[target.'cfg(not(windows))'.dependencies]
+flate2 = "1"
+tar = { version = "0.4", default-features = false }

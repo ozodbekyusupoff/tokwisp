@@ -1,0 +1,212 @@
+[96mts/address.ts[0m:[93m4[0m:[93m43[0m - [91merror[0m[90m TS2339: [0mProperty 'quantity' does not exist on type 'Item'.
+
+[7m4[0m   for (const item of items) total += item.quantity * item.price;
+[7m [0m [91m                                          ~~~~~~~~[0m
+
+[96mts/address.ts[0m:[93m5[0m:[93m3[0m - [91merror[0m[90m TS2322: [0mType 'number' is not assignable to type 'string'.
+
+[7m5[0m   return total;
+[7m [0m [91m  ~~~~~~[0m
+
+[96mts/address.ts[0m:[93m7[0m:[93m39[0m - [91merror[0m[90m TS2322: [0mType 'string' is not assignable to type 'number'.
+
+[7m7[0m export const addressDefault: Item = { qty: '1', price: 2 };
+[7m [0m [91m                                      ~~~[0m
+
+  [96mts/address.ts[0m:[93m1[0m:[93m18[0m
+    [7m1[0m interface Item { qty: number; price: number }
+    [7m [0m [96m                 ~~~[0m
+    The expected type comes from property 'qty' which is declared here on type 'Item'
+
+[96mts/address.ts[0m:[93m10[0m:[93m10[0m - [91merror[0m[90m TS2304: [0mCannot find name 'missingAddress'.
+
+[7m10[0m   return missingAddress(res);
+[7m  [0m [91m         ~~~~~~~~~~~~~~[0m
+
+[96mts/cart.ts[0m:[93m4[0m:[93m43[0m - [91merror[0m[90m TS2339: [0mProperty 'quantity' does not exist on type 'Item'.
+
+[7m4[0m   for (const item of items) total += item.quantity * item.price;
+[7m [0m [91m                                          ~~~~~~~~[0m
+
+[96mts/cart.ts[0m:[93m5[0m:[93m3[0m - [91merror[0m[90m TS2322: [0mType 'number' is not assignable to type 'string'.
+
+[7m5[0m   return total;
+[7m [0m [91m  ~~~~~~[0m
+
+[96mts/cart.ts[0m:[93m7[0m:[93m36[0m - [91merror[0m[90m TS2322: [0mType 'string' is not assignable to type 'number'.
+
+[7m7[0m export const cartDefault: Item = { qty: '1', price: 2 };
+[7m [0m [91m                                   ~~~[0m
+
+  [96mts/cart.ts[0m:[93m1[0m:[93m18[0m
+    [7m1[0m interface Item { qty: number; price: number }
+    [7m [0m [96m                 ~~~[0m
+    The expected type comes from property 'qty' which is declared here on type 'Item'
+
+[96mts/cart.ts[0m:[93m10[0m:[93m10[0m - [91merror[0m[90m TS2304: [0mCannot find name 'missingCart'.
+
+[7m10[0m   return missingCart(res);
+[7m  [0m [91m         ~~~~~~~~~~~[0m
+
+[96mts/coupon.ts[0m:[93m4[0m:[93m43[0m - [91merror[0m[90m TS2339: [0mProperty 'quantity' does not exist on type 'Item'.
+
+[7m4[0m   for (const item of items) total += item.quantity * item.price;
+[7m [0m [91m                                          ~~~~~~~~[0m
+
+[96mts/coupon.ts[0m:[93m5[0m:[93m3[0m - [91merror[0m[90m TS2322: [0mType 'number' is not assignable to type 'string'.
+
+[7m5[0m   return total;
+[7m [0m [91m  ~~~~~~[0m
+
+[96mts/coupon.ts[0m:[93m7[0m:[93m38[0m - [91merror[0m[90m TS2322: [0mType 'string' is not assignable to type 'number'.
+
+[7m7[0m export const couponDefault: Item = { qty: '1', price: 2 };
+[7m [0m [91m                                     ~~~[0m
+
+  [96mts/coupon.ts[0m:[93m1[0m:[93m18[0m
+    [7m1[0m interface Item { qty: number; price: number }
+    [7m [0m [96m                 ~~~[0m
+    The expected type comes from property 'qty' which is declared here on type 'Item'
+
+[96mts/coupon.ts[0m:[93m10[0m:[93m10[0m - [91merror[0m[90m TS2304: [0mCannot find name 'missingCoupon'.
+
+[7m10[0m   return missingCoupon(res);
+[7m  [0m [91m         ~~~~~~~~~~~~~[0m
+
+[96mts/order.ts[0m:[93m4[0m:[93m43[0m - [91merror[0m[90m TS2339: [0mProperty 'quantity' does not exist on type 'Item'.
+
+[7m4[0m   for (const item of items) total += item.quantity * item.price;
+[7m [0m [91m                                          ~~~~~~~~[0m
+
+[96mts/order.ts[0m:[93m5[0m:[93m3[0m - [91merror[0m[90m TS2322: [0mType 'number' is not assignable to type 'string'.
+
+[7m5[0m   return total;
+[7m [0m [91m  ~~~~~~[0m
+
+[96mts/order.ts[0m:[93m7[0m:[93m37[0m - [91merror[0m[90m TS2322: [0mType 'string' is not assignable to type 'number'.
+
+[7m7[0m export const orderDefault: Item = { qty: '1', price: 2 };
+[7m [0m [91m                                    ~~~[0m
+
+  [96mts/order.ts[0m:[93m1[0m:[93m18[0m
+    [7m1[0m interface Item { qty: number; price: number }
+    [7m [0m [96m                 ~~~[0m
+    The expected type comes from property 'qty' which is declared here on type 'Item'
+
+[96mts/order.ts[0m:[93m10[0m:[93m10[0m - [91merror[0m[90m TS2304: [0mCannot find name 'missingOrder'.
+
+[7m10[0m   return missingOrder(res);
+[7m  [0m [91m         ~~~~~~~~~~~~[0m
+
+[96mts/price.ts[0m:[93m4[0m:[93m43[0m - [91merror[0m[90m TS2339: [0mProperty 'quantity' does not exist on type 'Item'.
+
+[7m4[0m   for (const item of items) total += item.quantity * item.price;
+[7m [0m [91m                                          ~~~~~~~~[0m
+
+[96mts/price.ts[0m:[93m5[0m:[93m3[0m - [91merror[0m[90m TS2322: [0mType 'number' is not assignable to type 'string'.
+
+[7m5[0m   return total;
+[7m [0m [91m  ~~~~~~[0m
+
+[96mts/price.ts[0m:[93m7[0m:[93m37[0m - [91merror[0m[90m TS2322: [0mType 'string' is not assignable to type 'number'.
+
+[7m7[0m export const priceDefault: Item = { qty: '1', price: 2 };
+[7m [0m [91m                                    ~~~[0m
+
+  [96mts/price.ts[0m:[93m1[0m:[93m18[0m
+    [7m1[0m interface Item { qty: number; price: number }
+    [7m [0m [96m                 ~~~[0m
+    The expected type comes from property 'qty' which is declared here on type 'Item'
+
+[96mts/price.ts[0m:[93m10[0m:[93m10[0m - [91merror[0m[90m TS2304: [0mCannot find name 'missingPrice'.
+
+[7m10[0m   return missingPrice(res);
+[7m  [0m [91m         ~~~~~~~~~~~~[0m
+
+[96mts/search.ts[0m:[93m4[0m:[93m43[0m - [91merror[0m[90m TS2339: [0mProperty 'quantity' does not exist on type 'Item'.
+
+[7m4[0m   for (const item of items) total += item.quantity * item.price;
+[7m [0m [91m                                          ~~~~~~~~[0m
+
+[96mts/search.ts[0m:[93m5[0m:[93m3[0m - [91merror[0m[90m TS2322: [0mType 'number' is not assignable to type 'string'.
+
+[7m5[0m   return total;
+[7m [0m [91m  ~~~~~~[0m
+
+[96mts/search.ts[0m:[93m7[0m:[93m38[0m - [91merror[0m[90m TS2322: [0mType 'string' is not assignable to type 'number'.
+
+[7m7[0m export const searchDefault: Item = { qty: '1', price: 2 };
+[7m [0m [91m                                     ~~~[0m
+
+  [96mts/search.ts[0m:[93m1[0m:[93m18[0m
+    [7m1[0m interface Item { qty: number; price: number }
+    [7m [0m [96m                 ~~~[0m
+    The expected type comes from property 'qty' which is declared here on type 'Item'
+
+[96mts/search.ts[0m:[93m10[0m:[93m10[0m - [91merror[0m[90m TS2304: [0mCannot find name 'missingSearch'.
+
+[7m10[0m   return missingSearch(res);
+[7m  [0m [91m         ~~~~~~~~~~~~~[0m
+
+[96mts/stock.ts[0m:[93m4[0m:[93m43[0m - [91merror[0m[90m TS2339: [0mProperty 'quantity' does not exist on type 'Item'.
+
+[7m4[0m   for (const item of items) total += item.quantity * item.price;
+[7m [0m [91m                                          ~~~~~~~~[0m
+
+[96mts/stock.ts[0m:[93m5[0m:[93m3[0m - [91merror[0m[90m TS2322: [0mType 'number' is not assignable to type 'string'.
+
+[7m5[0m   return total;
+[7m [0m [91m  ~~~~~~[0m
+
+[96mts/stock.ts[0m:[93m7[0m:[93m37[0m - [91merror[0m[90m TS2322: [0mType 'string' is not assignable to type 'number'.
+
+[7m7[0m export const stockDefault: Item = { qty: '1', price: 2 };
+[7m [0m [91m                                    ~~~[0m
+
+  [96mts/stock.ts[0m:[93m1[0m:[93m18[0m
+    [7m1[0m interface Item { qty: number; price: number }
+    [7m [0m [96m                 ~~~[0m
+    The expected type comes from property 'qty' which is declared here on type 'Item'
+
+[96mts/stock.ts[0m:[93m10[0m:[93m10[0m - [91merror[0m[90m TS2304: [0mCannot find name 'missingStock'.
+
+[7m10[0m   return missingStock(res);
+[7m  [0m [91m         ~~~~~~~~~~~~[0m
+
+[96mts/user.ts[0m:[93m4[0m:[93m43[0m - [91merror[0m[90m TS2339: [0mProperty 'quantity' does not exist on type 'Item'.
+
+[7m4[0m   for (const item of items) total += item.quantity * item.price;
+[7m [0m [91m                                          ~~~~~~~~[0m
+
+[96mts/user.ts[0m:[93m5[0m:[93m3[0m - [91merror[0m[90m TS2322: [0mType 'number' is not assignable to type 'string'.
+
+[7m5[0m   return total;
+[7m [0m [91m  ~~~~~~[0m
+
+[96mts/user.ts[0m:[93m7[0m:[93m36[0m - [91merror[0m[90m TS2322: [0mType 'string' is not assignable to type 'number'.
+
+[7m7[0m export const userDefault: Item = { qty: '1', price: 2 };
+[7m [0m [91m                                   ~~~[0m
+
+  [96mts/user.ts[0m:[93m1[0m:[93m18[0m
+    [7m1[0m interface Item { qty: number; price: number }
+    [7m [0m [96m                 ~~~[0m
+    The expected type comes from property 'qty' which is declared here on type 'Item'
+
+[96mts/user.ts[0m:[93m10[0m:[93m10[0m - [91merror[0m[90m TS2304: [0mCannot find name 'missingUser'.
+
+[7m10[0m   return missingUser(res);
+[7m  [0m [91m         ~~~~~~~~~~~[0m
+
+
+Found 32 errors in 8 files.
+
+Errors  Files
+     4  ts/address.ts[90m:4[0m
+     4  ts/cart.ts[90m:4[0m
+     4  ts/coupon.ts[90m:4[0m
+     4  ts/order.ts[90m:4[0m
+     4  ts/price.ts[90m:4[0m
+     4  ts/search.ts[90m:4[0m
+     4  ts/stock.ts[90m:4[0m
+     4  ts/user.ts[90m:4[0m

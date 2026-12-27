@@ -1,0 +1,24 @@
+const express = require('express');
+const { cartWithTax } = require('./src/cart');
+function readCart(req) { return JSON.parse('{"items": null}').items; }
+function checkout(req) { return cartWithTax(readCart(req)); }
+const app = express();
+app.get('/checkout', (req, res) => { res.json(checkout(req)); });
+app.use((err, req, res, next) => { console.error(err); res.status(500).end(); server.close(); });
+const server = app.listen(0, () => require('http').get({ port: server.address().port, path: '/checkout' }));
+const RATE = 0.2;
+function cartTotal(items) {
+  return items.reduce((sum, item) => sum + item.qty * item.price, 0);
+}
+function cartWithTax(items) {
+  return Math.round(cartTotal(items) * (1 + RATE) * 100) / 100;
+}
+module.exports = { cartTotal, cartWithTax };
+const RATE = 0.2;
+function orderTotal(items) {
+  return items.reduce((sum, item) => sum + item.qty * item.price, 0);
+}
+function orderWithTax(items) {
+  return Math.round(orderTotal(items) * (1 + RATE) * 100) / 100;
+}
+module.exports = { orderTotal, orderWithTax };

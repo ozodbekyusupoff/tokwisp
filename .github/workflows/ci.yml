@@ -1,0 +1,123 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  rust:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest, ubuntu-24.04-arm, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    steps:
+      - if: runner.os == 'Windows' # fixtures and copies must keep their line ends
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install stable --no-self-update --profile minimal --component rustfmt,clippy && rustup default stable
+        shell: bash # the comma means something else in PowerShell
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo fmt --all --check
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - run: cargo test --workspace --locked
+
+  packages:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash # PowerShell goes on after a command that failed
+    steps:
+      - if: runner.os == 'Windows' # fixtures and copies must keep their line ends
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: One version, current copies
+        run: |
+          node scripts/sync-version.mjs --check
+          node scripts/sync-copies.mjs --check
+          node --test scripts/scripts.test.mjs
+      - name: Hook launcher and skill
+        run: node --test integrations/test/launcher.test.mjs integrations/test/skill.test.mjs
+      - name: Installer
+        run: npm test
+        working-directory: packages/installer
+      - name: OpenCode plugin
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run check
+          npm test
+        working-directory: integrations/opencode
+      - name: VS Code extension
+        run: |
+          npm ci --no-audit --no-fund
+          npm run package
+          npm test
+        working-directory: integrations/vscode
+
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: Swatinem/rust-cache@v2
+      - name: Dashboard
+        run: |
+          npm ci --no-audit --no-fund
+          npm test
+          npm run build
+        working-directory: apps/dashboard
+      - id: wasm
+        run: echo "bindgen=$(sed -n '/^name = "wasm-bindgen"$/{n;s/version = "\(.*\)"/\1/p;}' Cargo.lock)" >>"$GITHUB_OUTPUT"
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: wasm-bindgen@${{ steps.wasm.outputs.bindgen }}
+      - name: Website
+        run: |
+          rustup target add wasm32-unknown-unknown
+          npm ci --no-audit --no-fund
+          npm run wasm
+          npm test
+          npm run build
+        working-directory: apps/website
+      - name: Third-party notices are current
+        run: node scripts/third-party-notices.mjs --check
+
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-audit
+      - run: cargo audit
+      # The dashboard ships inside the program. The website's packages only run at build time, on our own files.
+      - run: npm audit --omit=dev --audit-level=high
+        working-directory: apps/dashboard

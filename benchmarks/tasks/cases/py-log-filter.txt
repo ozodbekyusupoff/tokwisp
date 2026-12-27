@@ -1,0 +1,176 @@
+-- task.json --
+{"category": "feature", "own": "python3.12 -m unittest discover -s tests"}
+-- prompt --
+Add two options to `python3.12 -m jobs list`:
+
+- `--since 2d` shows only runs that started in the last 2 days. Units are m, h and d. Anything else is a usage error (exit code 2). A run that started exactly that long ago is included.
+- `--format json` prints a JSON array of objects with name, started (as stored), seconds and ok. The default stays `text`.
+
+Both work together and with the existing `--failed`. If nothing matches, text prints `no runs` as it does now and json prints `[]`. The clock can be set with JOBS_NOW, as jobs/clock.py does. Add tests and mention the options in the README.
+-- repo/README.md --
+# jobs
+
+Shows when the nightly jobs ran.
+
+    python3.12 -m jobs list runs.jsonl
+    python3.12 -m jobs list runs.jsonl --failed
+
+Tests: `python3.12 -m unittest discover -s tests`
+-- repo/runs.jsonl --
+{"name": "backup", "started": "2026-05-01T02:00:00+00:00", "seconds": 312, "ok": true}
+{"name": "report", "started": "2026-05-03T02:10:00+00:00", "seconds": 45, "ok": false}
+{"name": "backup", "started": "2026-05-03T04:00:00+02:00", "seconds": 330, "ok": true}
+{"name": "report", "started": "2026-05-04T08:15:00+00:00", "seconds": 41, "ok": true}
+-- repo/jobs/__init__.py --
+-- repo/jobs/clock.py --
+import os
+from datetime import datetime, timezone
+
+
+def now():
+    """The current time. JOBS_NOW (ISO, with offset) sets it for tests."""
+    fixed = os.environ.get("JOBS_NOW")
+    return datetime.fromisoformat(fixed) if fixed else datetime.now(timezone.utc)
+-- repo/jobs/__main__.py --
+import argparse
+import json
+
+
+def load(path):
+    with open(path, encoding="utf-8") as file:
+        return [json.loads(line) for line in file if line.strip()]
+
+
+def show(run):
+    return f"{run['started']}  {run['name']:<10}{run['seconds']:>6}s  {'ok' if run['ok'] else 'FAILED'}"
+
+
+def main():
+    parser = argparse.ArgumentParser(prog="jobs")
+    commands = parser.add_subparsers(dest="command", required=True)
+    listing = commands.add_parser("list", help="show the runs in a file")
+    listing.add_argument("file")
+    listing.add_argument("--failed", action="store_true", help="only runs that failed")
+    args = parser.parse_args()
+
+    runs = load(args.file)
+    if args.failed:
+        runs = [r for r in runs if not r["ok"]]
+    if not runs:
+        print("no runs")
+    for run in runs:
+        print(show(run))
+
+
+if __name__ == "__main__":
+    main()
+-- repo/tests/test_list.py --
+import os
+import subprocess
+import sys
+import unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def jobs(*args, **env):
+    return subprocess.run([sys.executable, "-m", "jobs", *args], cwd=ROOT, env={**os.environ, **env}, capture_output=True, text=True)
+
+
+class ListTest(unittest.TestCase):
+    def test_failed(self):
+        out = jobs("list", "runs.jsonl", "--failed").stdout
+        self.assertEqual(out, "2026-05-03T02:10:00+00:00  report        45s  FAILED\n")
+-- hidden/goal.py --
+import json, os, subprocess, sys
+def jobs(*args, now="2026-05-05T02:00:00+00:00"):
+    r = subprocess.run([sys.executable, "-m", "jobs", "list", "runs.jsonl", *args], env={**os.environ, "JOBS_NOW": now}, capture_output=True, text=True)
+    return r.returncode, r.stdout
+def started(*args, **kw):
+    code, out = jobs(*args, "--format", "json", **kw)
+    assert code == 0, out
+    return [r["started"] for r in json.loads(out)]
+all_ = [json.loads(l) for l in open("runs.jsonl")]
+assert json.loads(jobs("--format", "json")[1]) == all_
+assert started("--since", "2d") == [all_[1]["started"], all_[2]["started"], all_[3]["started"]], "exactly two days ago is included, offsets count"
+assert started("--since", "47h") == [all_[3]["started"]]
+assert started("--since", "1065m") == [all_[3]["started"]]
+assert started("--since", "1064m") == []
+assert started("--since", "2d", "--failed") == [all_[1]["started"]]
+assert jobs("--since", "1m") == (0, "no runs\n")
+assert jobs("--since", "18h", "--format", "text") == (0, "2026-05-04T08:15:00+00:00  report        41s  ok\n")
+for bad in ("2", "d", "2w", "-1d", "", "1.5h", "2d3h"): assert jobs(f"--since={bad}")[0] == 2, bad
+assert jobs("--format", "xml")[0] == 2
+readme = open("README.md").read()
+assert "--since" in readme and "--format" in readme, "not in the README"
+-- hidden/keep.py --
+import subprocess, sys
+jobs = lambda *a: subprocess.run([sys.executable, "-m", "jobs", *a], capture_output=True, text=True)
+assert jobs("list", "runs.jsonl").stdout.splitlines() == ["2026-05-01T02:00:00+00:00  backup       312s  ok", "2026-05-03T02:10:00+00:00  report        45s  FAILED", "2026-05-03T04:00:00+02:00  backup       330s  ok", "2026-05-04T08:15:00+00:00  report        41s  ok"]
+open("none.jsonl", "w").close()
+assert jobs("list", "none.jsonl").stdout == "no runs\n"
+assert jobs().returncode == 2
+-- edit/README.md --
+<<<<
+    python3.12 -m jobs list runs.jsonl --failed
+====
+    python3.12 -m jobs list runs.jsonl --failed
+    python3.12 -m jobs list runs.jsonl --since 2d --format json
+
+`--since` takes minutes, hours or days (`30m`, `12h`, `2d`). `--format` is `text` or `json`.
+>>>>
+-- edit/jobs/__main__.py --
+<<<<
+import json
+
+
+====
+import json
+import re
+from datetime import datetime, timedelta
+
+from .clock import now
+
+UNITS = {"m": "minutes", "h": "hours", "d": "days"}
+
+
+def age(text):
+    match = re.fullmatch(r"(\d+)([mhd])", text)
+    if not match:
+        raise argparse.ArgumentTypeError(f"not an age like 30m, 12h or 2d: {text!r}")
+    return timedelta(**{UNITS[match[2]]: int(match[1])})
+
+
+>>>>
+<<<<
+    args = parser.parse_args()
+====
+    listing.add_argument("--since", type=age, metavar="AGE", help="only runs started in the last 30m, 12h, 2d ...")
+    listing.add_argument("--format", choices=["text", "json"], default="text")
+    args = parser.parse_args()
+>>>>
+<<<<
+    if not runs:
+====
+    if args.since is not None:
+        oldest = now() - args.since
+        runs = [r for r in runs if datetime.fromisoformat(r["started"]) >= oldest]
+    if args.format == "json":
+        print(json.dumps(runs, indent=2))
+        return
+    if not runs:
+>>>>
+-- edit/tests/test_list.py --
+<<<<
+        self.assertEqual(out, "2026-05-03T02:10:00+00:00  report        45s  FAILED\n")
+====
+        self.assertEqual(out, "2026-05-03T02:10:00+00:00  report        45s  FAILED\n")
+
+    def test_since(self):
+        self.assertIn("report", jobs("list", "runs.jsonl", "--since", "2h", JOBS_NOW="2026-05-04T10:15:00+00:00").stdout)
+        self.assertEqual(jobs("list", "runs.jsonl", "--since", "2w").returncode, 2)
+
+    def test_json(self):
+        out = jobs("list", "runs.jsonl", "--since", "1m", "--format", "json", JOBS_NOW="2026-06-04T10:15:00+00:00").stdout
+        self.assertEqual(out, "[]\n")
+>>>>

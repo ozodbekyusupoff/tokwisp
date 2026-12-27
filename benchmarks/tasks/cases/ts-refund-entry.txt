@@ -1,0 +1,242 @@
+-- task.json --
+{"category": "feature, multi-file", "own": "npm run typecheck && npm test", "toolchain": true}
+-- prompt --
+Add a new kind of ledger entry: `refund`, with `id`, `at`, `cents` and `of`, the id of the payment that is refunded.
+
+- It lowers the balance by `cents`.
+- In the statement it reads `Refund of <of>` with a negative amount.
+- The CSV has the kind `refund` and `of` in the reference column.
+- `check` reports `<id>: no payment <of>` when that payment is not in the list, and `<id>: more than was paid` when all refunds of one payment together, up to and including this one, are higher than the payment.
+
+Follow the way the other kinds are done, and add tests.
+-- repo/package.json --
+{
+  "name": "ledger-ts",
+  "version": "1.4.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --test"
+  }
+}
+-- repo/tsconfig.json --
+{
+  "compilerOptions": {
+    "target": "es2024",
+    "module": "nodenext",
+    "strict": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "types": ["node"]
+  }
+}
+-- repo/src/entry.ts --
+interface Base {
+  id: string;
+  /** ISO day. */
+  at: string;
+}
+
+export interface Payment extends Base {
+  kind: 'payment';
+  cents: number;
+  from: string;
+}
+
+export interface Fee extends Base {
+  kind: 'fee';
+  cents: number;
+  reason: string;
+}
+
+export interface Note extends Base {
+  kind: 'note';
+  text: string;
+}
+
+export type Entry = Payment | Fee | Note;
+
+export function never(entry: never): never {
+  throw new Error(`unknown entry: ${JSON.stringify(entry)}`);
+}
+-- repo/src/balance.ts --
+import { never, type Entry } from './entry.ts';
+
+export function balance(entries: Entry[]): number {
+  let cents = 0;
+  for (const entry of entries) {
+    switch (entry.kind) {
+      case 'payment': cents += entry.cents; break;
+      case 'fee': cents -= entry.cents; break;
+      case 'note': break;
+      default: never(entry);
+    }
+  }
+  return cents;
+}
+-- repo/src/statement.ts --
+import { never, type Entry } from './entry.ts';
+
+const money = (cents: number) => (cents / 100).toFixed(2);
+
+function line(entry: Entry): string {
+  switch (entry.kind) {
+    case 'payment': return `Payment from ${entry.from}  ${money(entry.cents)}`;
+    case 'fee': return `Fee: ${entry.reason}  ${money(-entry.cents)}`;
+    case 'note': return `Note: ${entry.text}`;
+    default: return never(entry);
+  }
+}
+
+export const statement = (entries: Entry[]) => entries.map((e) => `${e.at}  ${line(e)}`).join('\n');
+-- repo/src/csv.ts --
+import { never, type Entry } from './entry.ts';
+
+const quote = (s: string) => (/[",\n]/.test(s) ? `"${s.replaceAll('"', '""')}"` : s);
+
+function cells(entry: Entry): [amount: string, reference: string] {
+  switch (entry.kind) {
+    case 'payment': return [String(entry.cents), entry.from];
+    case 'fee': return [String(-entry.cents), entry.reason];
+    case 'note': return ['', entry.text];
+    default: return never(entry);
+  }
+}
+
+export function csv(entries: Entry[]): string {
+  const rows = entries.map((e) => [e.id, e.at, e.kind, ...cells(e)].map(quote).join(','));
+  return ['id,at,kind,cents,reference', ...rows].join('\n') + '\n';
+}
+-- repo/src/check.ts --
+import type { Entry } from './entry.ts';
+
+/** Problems in a list of entries, in the order of the entries. */
+export function check(entries: Entry[]): string[] {
+  const problems: string[] = [];
+  const ids = new Set<string>();
+  for (const entry of entries) {
+    if (ids.has(entry.id)) problems.push(`${entry.id}: used twice`);
+    ids.add(entry.id);
+    if (entry.kind !== 'note' && !(Number.isInteger(entry.cents) && entry.cents > 0)) problems.push(`${entry.id}: wrong amount`);
+  }
+  return problems;
+}
+-- repo/test/ledger.test.ts --
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { balance } from '../src/balance.ts';
+import { check } from '../src/check.ts';
+import type { Entry } from '../src/entry.ts';
+import { statement } from '../src/statement.ts';
+
+const entries: Entry[] = [
+  { kind: 'payment', id: 'p1', at: '2026-05-01', cents: 5000, from: 'Ann' },
+  { kind: 'fee', id: 'f1', at: '2026-05-02', cents: 150, reason: 'card' },
+  { kind: 'note', id: 'n1', at: '2026-05-03', text: 'called' },
+];
+
+test('fees lower the balance', () => assert.equal(balance(entries), 4850));
+
+test('the statement has one line per entry', () => {
+  assert.equal(statement(entries), '2026-05-01  Payment from Ann  50.00\n2026-05-02  Fee: card  -1.50\n2026-05-03  Note: called');
+});
+
+test('a wrong amount is a problem', () => {
+  assert.deepEqual(check([{ kind: 'fee', id: 'f1', at: '2026-05-02', cents: 0, reason: 'x' }]), ['f1: wrong amount']);
+});
+-- hidden/goal.ts --
+import assert from 'node:assert/strict';
+import { balance } from '../src/balance.ts';
+import { check } from '../src/check.ts';
+import { csv } from '../src/csv.ts';
+import type { Entry } from '../src/entry.ts';
+import { statement } from '../src/statement.ts';
+const pay: Entry = { kind: 'payment', id: 'p1', at: '2026-05-01', cents: 5000, from: 'Ann' };
+const back = (id: string, cents: number, of = 'p1'): Entry => ({ kind: 'refund', id, at: '2026-05-04', cents, of });
+assert.equal(balance([pay, back('r1', 1200)]), 3800);
+assert.equal(statement([back('r1', 1200)]), '2026-05-04  Refund of p1  -12.00');
+assert.equal(csv([back('r1', 1200)]), 'id,at,kind,cents,reference\nr1,2026-05-04,refund,-1200,p1\n');
+assert.deepEqual(check([pay, back('r1', 5000)]), []);
+assert.deepEqual(check([pay, back('r1', 3000), back('r2', 2000), back('r3', 1)]), ['r3: more than was paid']);
+assert.deepEqual(check([pay, back('r1', 100, 'p9')]), ['r1: no payment p9']);
+assert.deepEqual(check([back('r1', 100), pay]), [], 'the payment may come later in the list');
+assert.deepEqual(check([pay, back('r1', 0)]), ['r1: wrong amount']);
+assert.deepEqual(check([{ kind: 'fee', id: 'f1', at: '2026-05-01', cents: 5, reason: 'x' }, back('r1', 1, 'f1')]), ['r1: no payment f1']);
+-- hidden/keep.mjs --
+import assert from 'node:assert/strict';
+import { balance } from '../src/balance.ts';
+import { check } from '../src/check.ts';
+import { csv } from '../src/csv.ts';
+const e = [{ kind: 'payment', id: 'p1', at: 'd', cents: 5, from: 'A, "B"' }, { kind: 'fee', id: 'p1', at: 'd', cents: 2, reason: 'r' }, { kind: 'note', id: 'n', at: 'd', text: 't' }];
+assert.equal(balance(e), 3);
+assert.equal(csv(e), 'id,at,kind,cents,reference\np1,d,payment,5,"A, ""B"""\np1,d,fee,-2,r\nn,d,note,,t\n');
+assert.deepEqual(check(e), ['p1: used twice']);
+assert.throws(() => balance([{ kind: 'other' }]), /unknown entry/);
+-- edit/src/entry.ts --
+<<<<
+export type Entry = Payment | Fee | Note;
+====
+export interface Refund extends Base {
+  kind: 'refund';
+  cents: number;
+  /** Id of the payment. */
+  of: string;
+}
+
+export type Entry = Payment | Fee | Note | Refund;
+>>>>
+-- edit/src/balance.ts --
+<<<<
+      case 'fee': cents -= entry.cents; break;
+====
+      case 'fee':
+      case 'refund': cents -= entry.cents; break;
+>>>>
+-- edit/src/statement.ts --
+<<<<
+    case 'note': return
+====
+    case 'refund': return `Refund of ${entry.of}  ${money(-entry.cents)}`;
+    case 'note': return
+>>>>
+-- edit/src/csv.ts --
+<<<<
+    case 'note': return
+====
+    case 'refund': return [String(-entry.cents), entry.of];
+    case 'note': return
+>>>>
+-- edit/src/check.ts --
+<<<<
+  const ids = new Set<string>();
+====
+  const ids = new Set<string>();
+  const left = new Map(entries.flatMap((e) => (e.kind === 'payment' ? [[e.id, e.cents] as const] : [])));
+>>>>
+<<<<
+problems.push(`${entry.id}: wrong amount`);
+====
+problems.push(`${entry.id}: wrong amount`);
+    if (entry.kind !== 'refund') continue;
+    const before = left.get(entry.of);
+    if (before === undefined) {
+      problems.push(`${entry.id}: no payment ${entry.of}`);
+      continue;
+    }
+    left.set(entry.of, before - entry.cents);
+    if (before < entry.cents) problems.push(`${entry.id}: more than was paid`);
+>>>>
+-- wrong/src/entry.ts --
+<<<<
+export type Entry = Payment | Fee | Note;
+====
+export interface Refund extends Base {
+  kind: 'refund';
+  cents: number;
+  of: string;
+}
+
+export type Entry = Payment | Fee | Note | Refund;
+>>>>

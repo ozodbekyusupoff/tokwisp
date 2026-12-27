@@ -1,0 +1,13 @@
+{
+  "name": "tokwisp",
+  "owner": { "name": "Ozodbek Yusupov" },
+  "description": "Fewer tokens. Same intelligence.",
+  "plugins": [
+    {
+      "name": "tokwisp",
+      "source": "./integrations/claude-code",
+      "description": "Local-first token optimizer: shortens noisy tool output before the model reads it.",
+      "category": "productivity"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "hooks": {
+    "preToolUse": [
+      {
+        "command": "sh ./hooks/tokwisp.sh cursor pre-tool-use || exit 1",
+        "matcher": "Shell",
+        "timeout": 5
+      }
+    ],
+    "postToolUse": [
+      {
+        "command": "sh ./hooks/tokwisp.sh cursor post-tool-use || exit 1",
+        "matcher": "MCP:.*",
+        "timeout": 10
+      }
+    ]
+  }
+}

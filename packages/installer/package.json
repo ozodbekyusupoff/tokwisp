@@ -1,0 +1,16 @@
+{
+  "name": "tokwisp",
+  "version": "0.1.0",
+  "description": "Fewer tokens. Same intelligence. Local-first token optimizer for AI coding agents.",
+  "license": "MIT",
+  "author": "Ozodbek Yusupov",
+  "homepage": "https://tokwisp.web.app",
+  "repository": { "type": "git", "url": "git+https://github.com/ozodbekyusupoff/tokwisp.git", "directory": "packages/installer" },
+  "bugs": "https://github.com/ozodbekyusupoff/tokwisp/issues",
+  "keywords": ["tokens", "context", "llm", "agents", "mcp", "claude-code", "codex"],
+  "mcpName": "io.github.ozodbekyusupoff/tokwisp",
+  "bin": { "tokwisp": "bin/tokwisp.js", "tw": "bin/tokwisp.js" },
+  "files": ["bin"],
+  "scripts": { "test": "node --test test/*.test.mjs" },
+  "engines": { "node": ">=18" }
+}

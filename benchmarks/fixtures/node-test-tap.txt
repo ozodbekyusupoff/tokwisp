@@ -1,0 +1,618 @@
+TAP version 13
+# Subtest: address
+    # Subtest: sums 0 items
+    ok 1 - sums 0 items
+      ---
+      duration_ms: 0.424209
+      type: 'test'
+      ...
+    # Subtest: sums 1 items
+    ok 2 - sums 1 items
+      ---
+      duration_ms: 0.069042
+      type: 'test'
+      ...
+    # Subtest: sums 2 items
+    ok 3 - sums 2 items
+      ---
+      duration_ms: 0.052083
+      type: 'test'
+      ...
+    # Subtest: sums 3 items
+    ok 4 - sums 3 items
+      ---
+      duration_ms: 0.048917
+      type: 'test'
+      ...
+    # Subtest: sums 4 items
+    ok 5 - sums 4 items
+      ---
+      duration_ms: 0.546375
+      type: 'test'
+      ...
+    # Subtest: sums 5 items
+    ok 6 - sums 5 items
+      ---
+      duration_ms: 0.046209
+      type: 'test'
+      ...
+    # Subtest: sums 6 items
+    ok 7 - sums 6 items
+      ---
+      duration_ms: 0.040792
+      type: 'test'
+      ...
+    # Subtest: sums 7 items
+    ok 8 - sums 7 items
+      ---
+      duration_ms: 0.057958
+      type: 'test'
+      ...
+    # Subtest: sums 8 items
+    ok 9 - sums 8 items
+      ---
+      duration_ms: 0.057708
+      type: 'test'
+      ...
+    # Subtest: sums 9 items
+    ok 10 - sums 9 items
+      ---
+      duration_ms: 0.09125
+      type: 'test'
+      ...
+    # Subtest: adds tax
+    ok 11 - adds tax
+      ---
+      duration_ms: 0.0675
+      type: 'test'
+      ...
+    1..11
+ok 1 - address
+  ---
+  duration_ms: 2.183666
+  type: 'suite'
+  ...
+# Subtest: cart
+    # Subtest: sums 0 items
+    ok 1 - sums 0 items
+      ---
+      duration_ms: 8.8815
+      type: 'test'
+      ...
+    # Subtest: sums 1 items
+    ok 2 - sums 1 items
+      ---
+      duration_ms: 0.78825
+      type: 'test'
+      ...
+    # Subtest: sums 2 items
+    ok 3 - sums 2 items
+      ---
+      duration_ms: 0.170791
+      type: 'test'
+      ...
+    # Subtest: sums 3 items
+    ok 4 - sums 3 items
+      ---
+      duration_ms: 0.863667
+      type: 'test'
+      ...
+    # Subtest: sums 4 items
+    ok 5 - sums 4 items
+      ---
+      duration_ms: 17.058041
+      type: 'test'
+      ...
+    # Subtest: sums 5 items
+    ok 6 - sums 5 items
+      ---
+      duration_ms: 0.232583
+      type: 'test'
+      ...
+    # Subtest: sums 6 items
+    ok 7 - sums 6 items
+      ---
+      duration_ms: 0.135833
+      type: 'test'
+      ...
+    # Subtest: sums 7 items
+    ok 8 - sums 7 items
+      ---
+      duration_ms: 0.351833
+      type: 'test'
+      ...
+    # Subtest: sums 8 items
+    ok 9 - sums 8 items
+      ---
+      duration_ms: 0.368208
+      type: 'test'
+      ...
+    # Subtest: sums 9 items
+    ok 10 - sums 9 items
+      ---
+      duration_ms: 0.625666
+      type: 'test'
+      ...
+    # Subtest: adds tax
+    ok 11 - adds tax
+      ---
+      duration_ms: 0.214708
+      type: 'test'
+      ...
+    1..11
+ok 2 - cart
+  ---
+  duration_ms: 36.107
+  type: 'suite'
+  ...
+# Subtest: coupon
+    # Subtest: sums 0 items
+    ok 1 - sums 0 items
+      ---
+      duration_ms: 0.7425
+      type: 'test'
+      ...
+    # Subtest: sums 1 items
+    ok 2 - sums 1 items
+      ---
+      duration_ms: 0.220542
+      type: 'test'
+      ...
+    # Subtest: sums 2 items
+    ok 3 - sums 2 items
+      ---
+      duration_ms: 0.139291
+      type: 'test'
+      ...
+    # Subtest: sums 3 items
+    ok 4 - sums 3 items
+      ---
+      duration_ms: 0.128167
+      type: 'test'
+      ...
+    # Subtest: sums 4 items
+    ok 5 - sums 4 items
+      ---
+      duration_ms: 2.397416
+      type: 'test'
+      ...
+    # Subtest: sums 5 items
+    ok 6 - sums 5 items
+      ---
+      duration_ms: 0.066625
+      type: 'test'
+      ...
+    # Subtest: sums 6 items
+    ok 7 - sums 6 items
+      ---
+      duration_ms: 0.046
+      type: 'test'
+      ...
+    # Subtest: sums 7 items
+    ok 8 - sums 7 items
+      ---
+      duration_ms: 0.054542
+      type: 'test'
+      ...
+    # Subtest: sums 8 items
+    ok 9 - sums 8 items
+      ---
+      duration_ms: 0.054667
+      type: 'test'
+      ...
+    # Subtest: sums 9 items
+    ok 10 - sums 9 items
+      ---
+      duration_ms: 0.080167
+      type: 'test'
+      ...
+    # Subtest: adds tax
+    ok 11 - adds tax
+      ---
+      duration_ms: 0.060083
+      type: 'test'
+      ...
+    1..11
+ok 3 - coupon
+  ---
+  duration_ms: 5.521667
+  type: 'suite'
+  ...
+# Subtest: order
+    # Subtest: sums 0 items
+    ok 1 - sums 0 items
+      ---
+      duration_ms: 17.961417
+      type: 'test'
+      ...
+    # Subtest: sums 1 items
+    ok 2 - sums 1 items
+      ---
+      duration_ms: 0.139209
+      type: 'test'
+      ...
+    # Subtest: sums 2 items
+    ok 3 - sums 2 items
+      ---
+      duration_ms: 0.062875
+      type: 'test'
+      ...
+    # Subtest: sums 3 items
+    ok 4 - sums 3 items
+      ---
+      duration_ms: 1.45075
+      type: 'test'
+      ...
+    # Subtest: sums 4 items
+    ok 5 - sums 4 items
+      ---
+      duration_ms: 0.891292
+      type: 'test'
+      ...
+    # Subtest: sums 5 items
+    ok 6 - sums 5 items
+      ---
+      duration_ms: 0.844833
+      type: 'test'
+      ...
+    # Subtest: sums 6 items
+    ok 7 - sums 6 items
+      ---
+      duration_ms: 1.038875
+      type: 'test'
+      ...
+    # Subtest: sums 7 items
+    ok 8 - sums 7 items
+      ---
+      duration_ms: 0.299292
+      type: 'test'
+      ...
+    # Subtest: sums 8 items
+    ok 9 - sums 8 items
+      ---
+      duration_ms: 0.321708
+      type: 'test'
+      ...
+    # Subtest: sums 9 items
+    ok 10 - sums 9 items
+      ---
+      duration_ms: 0.233667
+      type: 'test'
+      ...
+    # Subtest: adds tax
+    not ok 11 - adds tax
+      ---
+      duration_ms: 1.586209
+      type: 'test'
+      location: '/home/dev/app/web/nt/order.test.js:15:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        12 !== 11.5
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 11.5
+      actual: 12
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (/home/dev/app/web/nt/order.test.js:15:31)
+        Test.runInAsyncScope (node:async_hooks:227:14)
+        Test.run (node:internal/test_runner/test:1382:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:960:18)
+        Test.postRun (node:internal/test_runner/test:1522:19)
+        Test.run (node:internal/test_runner/test:1447:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:960:7)
+      ...
+    1..11
+not ok 4 - order
+  ---
+  duration_ms: 26.255459
+  type: 'suite'
+  location: '/home/dev/app/web/nt/order.test.js:4:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: price
+    # Subtest: sums 0 items
+    ok 1 - sums 0 items
+      ---
+      duration_ms: 0.394084
+      type: 'test'
+      ...
+    # Subtest: sums 1 items
+    ok 2 - sums 1 items
+      ---
+      duration_ms: 0.064708
+      type: 'test'
+      ...
+    # Subtest: sums 2 items
+    ok 3 - sums 2 items
+      ---
+      duration_ms: 0.05075
+      type: 'test'
+      ...
+    # Subtest: sums 3 items
+    ok 4 - sums 3 items
+      ---
+      duration_ms: 0.047125
+      type: 'test'
+      ...
+    # Subtest: sums 4 items
+    ok 5 - sums 4 items
+      ---
+      duration_ms: 0.569833
+      type: 'test'
+      ...
+    # Subtest: sums 5 items
+    ok 6 - sums 5 items
+      ---
+      duration_ms: 0.050375
+      type: 'test'
+      ...
+    # Subtest: sums 6 items
+    ok 7 - sums 6 items
+      ---
+      duration_ms: 0.043709
+      type: 'test'
+      ...
+    # Subtest: sums 7 items
+    ok 8 - sums 7 items
+      ---
+      duration_ms: 0.056791
+      type: 'test'
+      ...
+    # Subtest: sums 8 items
+    ok 9 - sums 8 items
+      ---
+      duration_ms: 0.0575
+      type: 'test'
+      ...
+    # Subtest: sums 9 items
+    ok 10 - sums 9 items
+      ---
+      duration_ms: 0.09075
+      type: 'test'
+      ...
+    # Subtest: adds tax
+    ok 11 - adds tax
+      ---
+      duration_ms: 0.062375
+      type: 'test'
+      ...
+    1..11
+ok 5 - price
+  ---
+  duration_ms: 2.228
+  type: 'suite'
+  ...
+# Subtest: search
+    # Subtest: sums 0 items
+    ok 1 - sums 0 items
+      ---
+      duration_ms: 0.42025
+      type: 'test'
+      ...
+    # Subtest: sums 1 items
+    ok 2 - sums 1 items
+      ---
+      duration_ms: 0.067583
+      type: 'test'
+      ...
+    # Subtest: sums 2 items
+    ok 3 - sums 2 items
+      ---
+      duration_ms: 0.089083
+      type: 'test'
+      ...
+    # Subtest: sums 3 items
+    ok 4 - sums 3 items
+      ---
+      duration_ms: 0.081333
+      type: 'test'
+      ...
+    # Subtest: sums 4 items
+    ok 5 - sums 4 items
+      ---
+      duration_ms: 1.008333
+      type: 'test'
+      ...
+    # Subtest: sums 5 items
+    ok 6 - sums 5 items
+      ---
+      duration_ms: 0.23325
+      type: 'test'
+      ...
+    # Subtest: sums 6 items
+    ok 7 - sums 6 items
+      ---
+      duration_ms: 0.151208
+      type: 'test'
+      ...
+    # Subtest: sums 7 items
+    ok 8 - sums 7 items
+      ---
+      duration_ms: 0.164041
+      type: 'test'
+      ...
+    # Subtest: sums 8 items
+    ok 9 - sums 8 items
+      ---
+      duration_ms: 0.072833
+      type: 'test'
+      ...
+    # Subtest: sums 9 items
+    ok 10 - sums 9 items
+      ---
+      duration_ms: 0.089291
+      type: 'test'
+      ...
+    # Subtest: adds tax
+    ok 11 - adds tax
+      ---
+      duration_ms: 0.069083
+      type: 'test'
+      ...
+    1..11
+ok 6 - search
+  ---
+  duration_ms: 3.281
+  type: 'suite'
+  ...
+# Subtest: stock
+    # Subtest: sums 0 items
+    ok 1 - sums 0 items
+      ---
+      duration_ms: 0.3975
+      type: 'test'
+      ...
+    # Subtest: sums 1 items
+    ok 2 - sums 1 items
+      ---
+      duration_ms: 0.068542
+      type: 'test'
+      ...
+    # Subtest: sums 2 items
+    ok 3 - sums 2 items
+      ---
+      duration_ms: 1.639666
+      type: 'test'
+      ...
+    # Subtest: sums 3 items
+    ok 4 - sums 3 items
+      ---
+      duration_ms: 0.106167
+      type: 'test'
+      ...
+    # Subtest: sums 4 items
+    ok 5 - sums 4 items
+      ---
+      duration_ms: 1.638125
+      type: 'test'
+      ...
+    # Subtest: sums 5 items
+    ok 6 - sums 5 items
+      ---
+      duration_ms: 0.137
+      type: 'test'
+      ...
+    # Subtest: sums 6 items
+    ok 7 - sums 6 items
+      ---
+      duration_ms: 0.114333
+      type: 'test'
+      ...
+    # Subtest: sums 7 items
+    ok 8 - sums 7 items
+      ---
+      duration_ms: 0.062625
+      type: 'test'
+      ...
+    # Subtest: sums 8 items
+    ok 9 - sums 8 items
+      ---
+      duration_ms: 0.060333
+      type: 'test'
+      ...
+    # Subtest: sums 9 items
+    ok 10 - sums 9 items
+      ---
+      duration_ms: 0.089958
+      type: 'test'
+      ...
+    # Subtest: adds tax
+    ok 11 - adds tax
+      ---
+      duration_ms: 0.067083
+      type: 'test'
+      ...
+    1..11
+ok 7 - stock
+  ---
+  duration_ms: 5.169208
+  type: 'suite'
+  ...
+# Subtest: user
+    # Subtest: sums 0 items
+    ok 1 - sums 0 items
+      ---
+      duration_ms: 0.464833
+      type: 'test'
+      ...
+    # Subtest: sums 1 items
+    ok 2 - sums 1 items
+      ---
+      duration_ms: 0.068625
+      type: 'test'
+      ...
+    # Subtest: sums 2 items
+    ok 3 - sums 2 items
+      ---
+      duration_ms: 0.054125
+      type: 'test'
+      ...
+    # Subtest: sums 3 items
+    ok 4 - sums 3 items
+      ---
+      duration_ms: 0.047917
+      type: 'test'
+      ...
+    # Subtest: sums 4 items
+    ok 5 - sums 4 items
+      ---
+      duration_ms: 1.238209
+      type: 'test'
+      ...
+    # Subtest: sums 5 items
+    ok 6 - sums 5 items
+      ---
+      duration_ms: 0.226541
+      type: 'test'
+      ...
+    # Subtest: sums 6 items
+    ok 7 - sums 6 items
+      ---
+      duration_ms: 0.200583
+      type: 'test'
+      ...
+    # Subtest: sums 7 items
+    ok 8 - sums 7 items
+      ---
+      duration_ms: 0.436584
+      type: 'test'
+      ...
+    # Subtest: sums 8 items
+    ok 9 - sums 8 items
+      ---
+      duration_ms: 0.082084
+      type: 'test'
+      ...
+    # Subtest: sums 9 items
+    ok 10 - sums 9 items
+      ---
+      duration_ms: 0.090458
+      type: 'test'
+      ...
+    # Subtest: adds tax
+    ok 11 - adds tax
+      ---
+      duration_ms: 0.064667
+      type: 'test'
+      ...
+    1..11
+ok 8 - user
+  ---
+  duration_ms: 3.904709
+  type: 'suite'
+  ...
+1..8
+# tests 88
+# suites 8
+# pass 87
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 199.061417

@@ -1,0 +1,38 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.02s
+     Running unittests src/lib.rs (target/debug/build/ledger/487441948c621ead/out/ledger-487441948c621ead)
+
+running 1 test
+test amount::tests::handles_overflow_edge ... FAILED
+
+failures:
+
+---- amount::tests::handles_overflow_edge stdout ----
+
+thread 'amount::tests::handles_overflow_edge' (1547950) panicked at src/amount.rs:7:44:
+attempt to add with overflow
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/panicking.rs:676:5
+   1: core::panicking::panic_fmt
+             at /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/panicking.rs:80:14
+   2: core::panicking::panic_const::panic_const_add_overflow
+             at /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/panicking.rs:175:17
+   3: <ledger::amount::Amount>::add
+             at ./src/amount.rs:7:44
+   4: ledger::amount::tests::handles_overflow_edge
+             at ./src/amount.rs:31:81
+   5: ledger::amount::tests::handles_overflow_edge::{closure#0}
+             at ./src/amount.rs:31:31
+   6: <ledger::amount::tests::handles_overflow_edge::{closure#0} as core::ops::function::FnOnce<()>>::call_once
+             at /home/dev/.rustup/toolchains/stable-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/ops/function.rs:250:5
+   7: <fn() -> core::result::Result<(), alloc::string::String> as core::ops::function::FnOnce<()>>::call_once
+             at /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+
+failures:
+    amount::tests::handles_overflow_edge
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 49 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `--lib`

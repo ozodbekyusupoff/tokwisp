@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "BeforeTool": [
+      {
+        "matcher": "run_shell_command",
+        "hooks": [
+          {
+            "name": "tokwisp",
+            "type": "command",
+            "timeout": 5000,
+            "command": "exec sh -c 'f=$1; shift; [ -r \"$f\" ] || exit 0; . \"$f\"' sh \"${extensionPath}/hooks/tokwisp.sh\" gemini-cli before-tool; tokwisp hook gemini-cli before-tool; exit 0"
+          }
+        ]
+      }
+    ]
+  }
+}

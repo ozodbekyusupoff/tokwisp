@@ -1,0 +1,213 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.15.2, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/dev/app/api
+collected 185 items
+
+tests/test_invoice.py .FF.F                                              [  2%]
+tests/test_total.py .................................................... [ 30%]
+........................................................................ [ 69%]
+........................................................                 [100%]
+
+=================================== FAILURES ===================================
+___________________________ test_discount_over_limit ___________________________
+
+    def test_discount_over_limit():
+>       assert discount(80, 120) == 0
+               ^^^^^^^^^^^^^^^^^
+
+tests/test_invoice.py:8: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+amount = 80, percent = 120
+
+    def discount(amount: float, percent: int) -> float:
+        if percent > 100:
+>           raise InvoiceError(f"discount {percent}% is over 100%")
+E           billing.invoice.InvoiceError: discount 120% is over 100%
+
+billing/invoice.py:19: InvoiceError
+_____________________________ test_total_with_tax ______________________________
+
+    def test_total_with_tax():
+        lines = [{'qty': 3, 'price': 9.99}, {'qty': 1, 'price': 100}]
+>       assert total(lines) == 155.97
+E       AssertionError: assert 155.96 == 155.97
+E        +  where 155.96 = total([{'qty': 3, 'price': 9.99}, {'qty': 1, 'price': 100}])
+
+tests/test_invoice.py:12: AssertionError
+___________________________ test_load_missing_table ____________________________
+
+self = <sqlalchemy.engine.base.Connection object at 0x1085e1940>
+dialect = <sqlalchemy.dialects.sqlite.pysqlite.SQLiteDialect_pysqlite object at 0x1085e0ec0>
+context = <sqlalchemy.dialects.sqlite.base.SQLiteExecutionContext object at 0x1085e1e80>
+statement = <sqlalchemy.dialects.sqlite.base.SQLiteCompiler object at 0x1085e1d30>
+parameters = [(7,)]
+
+    def _exec_single_context(
+        self,
+        dialect: Dialect,
+        context: ExecutionContext,
+        statement: Union[str, Compiled],
+        parameters: Optional[_AnyMultiExecuteParams],
+    ) -> CursorResult[Unpack[TupleAny]]:
+        """continue the _execute_context() method for a single DBAPI
+        cursor.execute() or cursor.executemany() call.
+    
+        """
+        if dialect.bind_typing is BindTyping.SETINPUTSIZES:
+            generic_setinputsizes = context._prepare_set_input_sizes()
+    
+            if generic_setinputsizes:
+                try:
+                    dialect.do_set_input_sizes(
+                        context.cursor, generic_setinputsizes, context
+                    )
+                except BaseException as e:
+                    self._handle_dbapi_exception(
+                        e, str(statement), parameters, None, context
+                    )
+    
+        cursor, str_statement, parameters = (
+            context.cursor,
+            context.statement,
+            context.parameters,
+        )
+    
+        effective_parameters: Optional[_AnyExecuteParams]
+    
+        if not context.executemany:
+            effective_parameters = parameters[0]
+        else:
+            effective_parameters = parameters
+    
+        evt_handled: bool = False
+        try:
+            if self._has_events or self.engine._has_events:
+                for fn in self.dispatch.before_cursor_execute:
+                    str_statement, effective_parameters = fn(
+                        self,
+                        cursor,
+                        str_statement,
+                        effective_parameters,
+                        context,
+                        context.executemany,
+                    )
+    
+            if self._echo:
+                self._log_info(str_statement)
+    
+                stats = context._get_cache_stats()
+    
+                self._log_parameters(
+                    effective_parameters, stats, ismulti=context.executemany
+                )
+    
+            if context.execute_style is ExecuteStyle.EXECUTEMANY:
+                effective_parameters = cast(
+                    "_CoreMultiExecuteParams", effective_parameters
+                )
+                if self.dialect._has_events:
+                    for fn in self.dialect.dispatch.do_executemany:
+                        if fn(
+                            cursor,
+                            str_statement,
+                            effective_parameters,
+                            context,
+                        ):
+                            evt_handled = True
+                            break
+                if not evt_handled:
+                    self.dialect.do_executemany(
+                        cursor,
+                        str_statement,
+                        effective_parameters,
+                        context,
+                    )
+            elif not effective_parameters and context.no_parameters:
+                if self.dialect._has_events:
+                    for fn in self.dialect.dispatch.do_execute_no_params:
+                        if fn(cursor, str_statement, context):
+                            evt_handled = True
+                            break
+                if not evt_handled:
+                    self.dialect.do_execute_no_params(
+                        cursor, str_statement, context
+                    )
+            else:
+                effective_parameters = cast(
+                    "_CoreSingleExecuteParams", effective_parameters
+                )
+                if self.dialect._has_events:
+                    for fn in self.dialect.dispatch.do_execute:
+                        if fn(
+                            cursor,
+                            str_statement,
+                            effective_parameters,
+                            context,
+                        ):
+                            evt_handled = True
+                            break
+                if not evt_handled:
+>                   self.dialect.do_execute(
+                        cursor, str_statement, effective_parameters, context
+                    )
+
+.venv/lib/python3.15/site-packages/sqlalchemy/engine/base.py:1977: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <sqlalchemy.dialects.sqlite.pysqlite.SQLiteDialect_pysqlite object at 0x1085e0ec0>
+cursor = <sqlite3.Cursor object at 0x10859dec0>
+statement = 'select number from invoices where id = ?', parameters = (7,)
+context = <sqlalchemy.dialects.sqlite.base.SQLiteExecutionContext object at 0x1085e1e80>
+
+    def do_execute(self, cursor, statement, parameters, context=None):
+>       cursor.execute(statement, parameters)
+E       sqlite3.OperationalError: no such table: invoices
+
+.venv/lib/python3.15/site-packages/sqlalchemy/engine/default.py:1192: OperationalError
+
+The above exception was the direct cause of the following exception:
+
+    def test_load_missing_table():
+>       assert load('sqlite://', 7) == 'INV-7'
+               ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_invoice.py:18: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+billing/invoice.py:33: in load
+    row = conn.execute(text("select number from invoices where id = :id"), {"id": invoice_id}).one()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/sqlalchemy/engine/base.py:1494: in execute
+    return meth(
+.venv/lib/python3.15/site-packages/sqlalchemy/sql/elements.py:534: in _execute_on_connection
+    return connection._execute_clauseelement(
+.venv/lib/python3.15/site-packages/sqlalchemy/engine/base.py:1714: in _execute_clauseelement
+    ret = self._execute_context(
+.venv/lib/python3.15/site-packages/sqlalchemy/engine/base.py:1868: in _execute_context
+    return self._exec_single_context(
+.venv/lib/python3.15/site-packages/sqlalchemy/engine/base.py:1996: in _exec_single_context
+    self._handle_dbapi_exception(
+.venv/lib/python3.15/site-packages/sqlalchemy/engine/base.py:2351: in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+.venv/lib/python3.15/site-packages/sqlalchemy/engine/base.py:1977: in _exec_single_context
+    self.dialect.do_execute(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <sqlalchemy.dialects.sqlite.pysqlite.SQLiteDialect_pysqlite object at 0x1085e0ec0>
+cursor = <sqlite3.Cursor object at 0x10859dec0>
+statement = 'select number from invoices where id = ?', parameters = (7,)
+context = <sqlalchemy.dialects.sqlite.base.SQLiteExecutionContext object at 0x1085e1e80>
+
+    def do_execute(self, cursor, statement, parameters, context=None):
+>       cursor.execute(statement, parameters)
+E       sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: invoices
+E       [SQL: select number from invoices where id = ?]
+E       [parameters: (7,)]
+E       (Background on this error at: https://sqlalche.me/e/21/e3q8)
+
+.venv/lib/python3.15/site-packages/sqlalchemy/engine/default.py:1192: OperationalError
+=========================== short test summary info ============================
+FAILED tests/test_invoice.py::test_discount_over_limit - billing.invoice.Invo...
+FAILED tests/test_invoice.py::test_total_with_tax - AssertionError: assert 15...
+FAILED tests/test_invoice.py::test_load_missing_table - sqlalchemy.exc.Operat...
+======================== 3 failed, 182 passed in 0.36s =========================

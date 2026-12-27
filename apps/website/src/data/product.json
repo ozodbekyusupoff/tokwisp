@@ -1,0 +1,20 @@
+[
+ {
+  "title": "Nothing is gone for good.",
+  "text": "Every shortened text ends with a reference to the full one. The agent can open all of it, some lines, or only what matches a search.",
+  "command": "tw expand tw_q1rztn90xs --grep ERROR",
+  "output": "121:2026-12-27T09:03:02.857Z ERROR [mail-1] c.s.mail.Mailer - SMTP connection refused by mail.internal:587\n122:2026-12-27T09:03:04.224Z ERROR [mail-1] c.s.mail.Mailer - SMTP connection refused by mail.internal:587\n123:2026-12-27T09:03:06.809Z ERROR [mail-1] c.s.mail.Mailer - SMTP connection refused by mail.internal:587\n432:2026-12-27T09:11:08.948Z ERROR [http-7] c.s.order.OrderController - Order 55120 failed\n443:Caused by: org.postgresql.util.PSQLException: ERROR: new row for relation \"stock\" violates check constraint \"stock_quantity_check\"\n444:\tat org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2725)\n655:2026-12-27T09:16:30.340Z ERROR [mail-1] c.s.mail.Mailer - SMTP connection refused by mail.internal:587"
+ },
+ {
+  "title": "Read the map, not the file.",
+  "text": "Agents often open a whole file to find one function. The outline of this one takes 512 tokens. The file takes 5,223.",
+  "command": "tw outline crates/compress/src/signal.rs",
+  "output": "crates/compress/src/signal.rs (498 lines)\nimports: use crate::detect::Kind; use crate::doc::Doc; use crate::{git, list}; use super::*\n6-18 pub fn is_quiet(kinds: &[Kind]) -> bool\n20-22 pub fn is_note(line: &str) -> bool\n24-73 pub fn mark(doc: &mut Doc, kinds: &[Kind], query: Option<&str>)\n75-79 fn starts_word(t: &str, w: &str) -> bool\n82-92 fn tool_error(line: &str) -> bool\n95-127 fn detail(line: &str, t: &str) -> bool\n130-140 pub fn starts_place(t: &str) -> bool\n142-147 fn has_place(t: &str) -> bool\n150-155 fn starts_row(t: &str) -> bool\n157-162 fn is_method(w: &[u8]) -> bool\n165-173 pub fn status(t: &str) -> u16\n175-177 fn is_status(w: &[u8]) -> bool\n180-209 pub fn scan(s: &str) -> (bool, bool)\n211-255 fn word(w: &[u8], rest: &[u8]) -> Option<bool>\n258-264 fn bad_exit(rest: &[u8]) -> bool\n267-272 fn is_unset(rest: &[u8]) -> bool\n275-279 fn is_name(b: &[u8], st: usize, end: usize) -> bool\n282-300 fn is_zero(w: &[u8], prev: &[u8], rest: &[u8]) -> bool\n302-304 fn mix(h: u64, b: u8) -> u64\n306-308 pub fn hash(s: &str) -> u64\n312-345 pub fn template(s: &str) -> u64\n348-402 pub fn stamp(line: &str) -> usize\n404-410 pub fn contains_ci(hay: &str, low: &[u8]) -> Option<usize>\n413-431 pub fn terms(query: &str) -> Vec<Vec<u8>>\n433-443 fn pin(doc: &mut Doc, query: &str)\n446-498 mod tests\n  450-480 fn words()\n  483-497 fn templates_and_stamps()"
+ },
+ {
+  "title": "It counts its own cost.",
+  "text": "Marker lines and expansions are subtracted from the result. This is the report after printing five of our recorded outputs, so it shows the format, not a typical saving.",
+  "command": "tw stats --all",
+  "output": "TokWisp, all time, all projects\n\n  Tool output      50,987 -> 4,078 tokens (estimated counts)\n  Added by TokWisp 470 tokens (marker lines, session context, schemas, expansions)\n  Net              46.4K tokens saved, 91.1%\n  Where            0 net replaced before the model read it, 46,439 net only printed by the command line\n  Results          5 in 1 sessions, 1 expanded again, 1.9 ms median (5.7 ms p95)\n\n  By technique   tokens  events\n  log-template   41,186       1\n  passed-tests    2,061       1\n  progress        1,364       1\n  git-log         1,018       1\n  dedupe-blocks     622       1\n  stack-trace       374       2\n  noise             215       1\n  ansi               38       1\n  blank-lines        31       1\n\n  By tool   original     net  events\n  Bash:cat    50,987  46,703       4\n  expand           0    -264       1"
+ }
+]

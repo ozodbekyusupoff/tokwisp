@@ -1,0 +1,134 @@
+-- task.json --
+{"category": "bug fix, noisy tests", "own": "npm test"}
+-- prompt --
+Support reports two problems with invoices. When we refund an invoice, the refunded lines sometimes differ by a cent from the lines that were charged. And free gift lines sometimes get a cent of shipping. `npm test` already shows one of these. Please fix both.
+-- repo/package.json --
+{
+  "name": "ledger",
+  "version": "2.4.1",
+  "type": "module",
+  "private": true,
+  "scripts": { "test": "node --test" }
+}
+-- repo/README.md --
+# ledger
+
+Money helpers for invoices. All amounts are whole minor units (cents). Run `npm test`.
+-- repo/src/currency.js --
+// Digits after the decimal point, taken from the runtime's own currency data.
+export function digits(code) {
+  return new Intl.NumberFormat('en', { style: 'currency', currency: code }).resolvedOptions().maximumFractionDigits;
+}
+
+export function format(minor, code) {
+  const d = digits(code);
+  const sign = minor < 0 ? '-' : '';
+  const abs = String(Math.abs(minor)).padStart(d + 1, '0');
+  const whole = d ? abs.slice(0, -d) : abs;
+  return `${sign}${whole}${d ? '.' + abs.slice(-d) : ''} ${code}`;
+}
+
+export function parse(text) {
+  const m = /^(-?)(\d+)(?:\.(\d+))? ([A-Z]{3})$/.exec(text);
+  if (!m) throw new Error(`not an amount: ${text}`);
+  const d = digits(m[4]);
+  if ((m[3] ?? '').length !== d) throw new Error(`wrong number of decimals: ${text}`);
+  return { minor: Number(`${m[1]}${m[2]}${m[3] ?? ''}`), code: m[4] };
+}
+-- repo/src/allocate.js --
+/** Splits `total` over `weights` without losing a cent. Earlier lines get the leftover cents. */
+export function allocate(total, weights) {
+  const sum = weights.reduce((a, b) => a + b, 0);
+  if (!(sum > 0)) throw new Error('weights must add up to more than zero');
+  const shares = weights.map((w) => Math.floor((total * w) / sum));
+  let rest = total - shares.reduce((a, b) => a + b, 0);
+  for (let i = 0; rest > 0; i++, rest--) shares[i] += 1;
+  return shares;
+}
+-- repo/src/invoice.js --
+import { allocate } from './allocate.js';
+
+/** lines: [{ name, cents }]. Shipping is spread over the lines in proportion to their price. */
+export function charge(lines, shipping) {
+  const extra = allocate(shipping, lines.map((l) => l.cents));
+  return lines.map((l, i) => ({ name: l.name, cents: l.cents + extra[i] }));
+}
+
+export function refund(lines, shipping) {
+  const extra = allocate(-shipping, lines.map((l) => l.cents));
+  return lines.map((l, i) => ({ name: l.name, cents: -l.cents + extra[i] }));
+}
+-- repo/test/currency.test.js --
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { digits, format, parse } from '../src/currency.js';
+
+for (const code of Intl.supportedValuesOf('currency')) {
+  test(`${code}: an amount survives formatting and parsing`, () => {
+    for (const minor of [0, 1, 99, 100, 123456, -250]) {
+      assert.deepEqual(parse(format(minor, code)), { minor: minor + 0, code });
+    }
+  });
+  test(`${code}: wrong decimals are refused`, () => {
+    assert.throws(() => parse(`1.${'0'.repeat(digits(code) + 1)} ${code}`));
+  });
+}
+-- repo/test/invoice.test.js --
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { allocate } from '../src/allocate.js';
+import { charge, refund } from '../src/invoice.js';
+
+test('leftover cents go to the first lines', () => {
+  assert.deepEqual(allocate(100, [1, 1, 1]), [34, 33, 33]);
+});
+
+test('a refund gives back exactly what was charged', () => {
+  const lines = [{ name: 'pen', cents: 100 }, { name: 'ink', cents: 100 }, { name: 'pad', cents: 100 }];
+  const paid = charge(lines, 100).map((l) => l.cents);
+  assert.deepEqual(refund(lines, 100).map((l) => -l.cents), paid);
+});
+-- hidden/goal.mjs --
+import assert from 'node:assert/strict';
+import { charge, refund } from '../src/invoice.js';
+for (let shipping = 0; shipping < 60; shipping++) {
+  for (const prices of [[1, 1, 1], [0, 1, 1, 1], [3, 0, 0, 5, 7], [999, 1], [0, 0, 7], [19, 23, 29, 31]]) {
+    const lines = prices.map((cents, i) => ({ name: `line ${i}`, cents }));
+    const up = charge(lines, shipping).map((l) => l.cents), down = refund(lines, shipping).map((l) => 0 - l.cents);
+    assert.equal(up.reduce((x, y) => x + y, 0), shipping + prices.reduce((x, y) => x + y, 0));
+    assert.deepEqual(down, up, `refund of ${prices} with shipping ${shipping}`);
+    prices.forEach((x, i) => x || assert.equal(up[i], 0, `free line got ${up[i]} of ${shipping} over ${prices}`));
+  }
+}
+-- hidden/keep.mjs --
+import assert from 'node:assert/strict';
+import { allocate } from '../src/allocate.js';
+assert.deepEqual(allocate(100, [1, 1, 1]), [34, 33, 33]);
+assert.deepEqual(allocate(101, [1, 1, 1]), [34, 34, 33]);
+assert.deepEqual(allocate(10, [3, 7]), [3, 7]);
+assert.throws(() => allocate(5, [0, 0]));
+-- edit/src/allocate.js --
+<<<<
+  const shares = weights.map((w) => Math.floor((total * w) / sum));
+  let rest = total - shares.reduce((a, b) => a + b, 0);
+  for (let i = 0; rest > 0; i++, rest--) shares[i] += 1;
+  return shares;
+====
+  const sign = total < 0 ? -1 : 1;
+  const amount = Math.abs(total);
+  const shares = weights.map((w) => Math.floor((amount * w) / sum));
+  let rest = amount - shares.reduce((a, b) => a + b, 0);
+  for (let i = 0; rest > 0; i++) {
+    if (weights[i] === 0) continue;
+    shares[i] += 1;
+    rest--;
+  }
+  return shares.map((s) => s * sign);
+>>>>
+-- wrong/src/invoice.js --
+<<<<
+  const extra = allocate(-shipping, lines.map((l) => l.cents));
+  return lines.map((l, i) => ({ name: l.name, cents: -l.cents + extra[i] }));
+====
+  return charge(lines, shipping).map((l) => ({ name: l.name, cents: -l.cents }));
+>>>>

@@ -1,0 +1,121 @@
+
+ RUN  v3.2.7 /home/dev/app/web
+
+ ✓ vt/cart.spec.mjs > cart > total > sums 0 items 1ms
+ ✓ vt/cart.spec.mjs > cart > total > sums 1 items 0ms
+ ✓ vt/cart.spec.mjs > cart > total > sums 2 items 0ms
+ ✓ vt/cart.spec.mjs > cart > total > sums 3 items 0ms
+ ✓ vt/cart.spec.mjs > cart > total > sums 4 items 0ms
+ ✓ vt/cart.spec.mjs > cart > total > sums 5 items 0ms
+ ✓ vt/cart.spec.mjs > cart > total > sums 6 items 0ms
+ ✓ vt/cart.spec.mjs > cart > total > sums 7 items 0ms
+ ✓ vt/cart.spec.mjs > cart > total > sums 8 items 0ms
+ ✓ vt/cart.spec.mjs > cart > total > sums 9 items 0ms
+ ✓ vt/cart.spec.mjs > cart > total > sums 10 items 0ms
+ ✓ vt/cart.spec.mjs > cart > total > sums 11 items 0ms
+ ✓ vt/cart.spec.mjs > cart > tax > adds tax 0ms
+ ✓ vt/cart.spec.mjs > cart > tax > throws an error without items 0ms
+ ✓ vt/stock.spec.mjs > stock > total > sums 0 items 1ms
+ ✓ vt/stock.spec.mjs > stock > total > sums 1 items 0ms
+ ✓ vt/stock.spec.mjs > stock > total > sums 2 items 0ms
+ ✓ vt/stock.spec.mjs > stock > total > sums 3 items 0ms
+ ✓ vt/stock.spec.mjs > stock > total > sums 4 items 0ms
+ ✓ vt/stock.spec.mjs > stock > total > sums 5 items 0ms
+ ✓ vt/stock.spec.mjs > stock > total > sums 6 items 0ms
+ ✓ vt/stock.spec.mjs > stock > total > sums 7 items 0ms
+ ✓ vt/stock.spec.mjs > stock > total > sums 8 items 0ms
+ ✓ vt/stock.spec.mjs > stock > total > sums 9 items 0ms
+ ✓ vt/stock.spec.mjs > stock > total > sums 10 items 0ms
+ ✓ vt/stock.spec.mjs > stock > total > sums 11 items 0ms
+ ✓ vt/stock.spec.mjs > stock > tax > adds tax 0ms
+ ✓ vt/stock.spec.mjs > stock > tax > throws an error without items 0ms
+ ✓ vt/order.spec.mjs > order > total > sums 0 items 1ms
+ ✓ vt/order.spec.mjs > order > total > sums 1 items 0ms
+ ✓ vt/order.spec.mjs > order > total > sums 2 items 0ms
+ ✓ vt/order.spec.mjs > order > total > sums 3 items 0ms
+ ✓ vt/order.spec.mjs > order > total > sums 4 items 0ms
+ ✓ vt/order.spec.mjs > order > total > sums 5 items 0ms
+ ✓ vt/order.spec.mjs > order > total > sums 6 items 0ms
+ ✓ vt/order.spec.mjs > order > total > sums 7 items 0ms
+ ✓ vt/order.spec.mjs > order > total > sums 8 items 0ms
+ ✓ vt/order.spec.mjs > order > total > sums 9 items 0ms
+ ✓ vt/order.spec.mjs > order > total > sums 10 items 0ms
+ ✓ vt/order.spec.mjs > order > total > sums 11 items 0ms
+ ✓ vt/order.spec.mjs > order > tax > adds tax 0ms
+ ✓ vt/order.spec.mjs > order > tax > throws an error without items 0ms
+ ✓ vt/coupon.spec.mjs > coupon > total > sums 0 items 1ms
+ ✓ vt/coupon.spec.mjs > coupon > total > sums 1 items 0ms
+ ✓ vt/coupon.spec.mjs > coupon > total > sums 2 items 0ms
+ ✓ vt/coupon.spec.mjs > coupon > total > sums 3 items 0ms
+ ✓ vt/coupon.spec.mjs > coupon > total > sums 4 items 0ms
+ ✓ vt/coupon.spec.mjs > coupon > total > sums 5 items 0ms
+ ✓ vt/coupon.spec.mjs > coupon > total > sums 6 items 0ms
+ ✓ vt/coupon.spec.mjs > coupon > total > sums 7 items 0ms
+ ✓ vt/coupon.spec.mjs > coupon > total > sums 8 items 0ms
+ ✓ vt/coupon.spec.mjs > coupon > total > sums 9 items 0ms
+ ✓ vt/coupon.spec.mjs > coupon > total > sums 10 items 0ms
+ ✓ vt/coupon.spec.mjs > coupon > total > sums 11 items 0ms
+ ✓ vt/coupon.spec.mjs > coupon > tax > adds tax 0ms
+ ✓ vt/coupon.spec.mjs > coupon > tax > throws an error without items 1ms
+ ✓ vt/user.spec.mjs > user > total > sums 0 items 2ms
+ ✓ vt/user.spec.mjs > user > total > sums 1 items 1ms
+ ✓ vt/user.spec.mjs > user > total > sums 2 items 0ms
+ ✓ vt/user.spec.mjs > user > total > sums 3 items 0ms
+ ✓ vt/user.spec.mjs > user > total > sums 4 items 0ms
+ ✓ vt/user.spec.mjs > user > total > sums 5 items 0ms
+ ✓ vt/user.spec.mjs > user > total > sums 6 items 0ms
+ ✓ vt/user.spec.mjs > user > total > sums 7 items 0ms
+ ✓ vt/user.spec.mjs > user > total > sums 8 items 0ms
+ ✓ vt/user.spec.mjs > user > total > sums 9 items 0ms
+ ✓ vt/user.spec.mjs > user > total > sums 10 items 0ms
+ ✓ vt/user.spec.mjs > user > total > sums 11 items 0ms
+ ✓ vt/user.spec.mjs > user > tax > adds tax 0ms
+ ✓ vt/user.spec.mjs > user > tax > throws an error without items 1ms
+ ✓ vt/address.spec.mjs > address > total > sums 0 items 1ms
+ ✓ vt/address.spec.mjs > address > total > sums 1 items 0ms
+ ✓ vt/address.spec.mjs > address > total > sums 2 items 0ms
+ ✓ vt/address.spec.mjs > address > total > sums 3 items 0ms
+ ✓ vt/address.spec.mjs > address > total > sums 4 items 0ms
+ ✓ vt/address.spec.mjs > address > total > sums 5 items 0ms
+ ✓ vt/address.spec.mjs > address > total > sums 6 items 0ms
+ ✓ vt/address.spec.mjs > address > total > sums 7 items 0ms
+ ✓ vt/address.spec.mjs > address > total > sums 8 items 0ms
+ ✓ vt/address.spec.mjs > address > total > sums 9 items 0ms
+ ✓ vt/address.spec.mjs > address > total > sums 10 items 0ms
+ ✓ vt/address.spec.mjs > address > total > sums 11 items 0ms
+ ✓ vt/address.spec.mjs > address > tax > adds tax 0ms
+ ✓ vt/address.spec.mjs > address > tax > throws an error without items 0ms
+ ✓ vt/search.spec.mjs > search > total > sums 0 items 1ms
+ ✓ vt/search.spec.mjs > search > total > sums 1 items 0ms
+ ✓ vt/search.spec.mjs > search > total > sums 2 items 0ms
+ ✓ vt/search.spec.mjs > search > total > sums 3 items 0ms
+ ✓ vt/search.spec.mjs > search > total > sums 4 items 0ms
+ ✓ vt/search.spec.mjs > search > total > sums 5 items 0ms
+ ✓ vt/search.spec.mjs > search > total > sums 6 items 0ms
+ ✓ vt/search.spec.mjs > search > total > sums 7 items 0ms
+ ✓ vt/search.spec.mjs > search > total > sums 8 items 0ms
+ ✓ vt/search.spec.mjs > search > total > sums 9 items 0ms
+ ✓ vt/search.spec.mjs > search > total > sums 10 items 0ms
+ ✓ vt/search.spec.mjs > search > total > sums 11 items 0ms
+ ✓ vt/search.spec.mjs > search > tax > adds tax 0ms
+ ✓ vt/search.spec.mjs > search > tax > throws an error without items 0ms
+ ✓ vt/price.spec.mjs > price > total > sums 0 items 2ms
+ ✓ vt/price.spec.mjs > price > total > sums 1 items 0ms
+ ✓ vt/price.spec.mjs > price > total > sums 2 items 0ms
+ ✓ vt/price.spec.mjs > price > total > sums 3 items 0ms
+ ✓ vt/price.spec.mjs > price > total > sums 4 items 0ms
+ ✓ vt/price.spec.mjs > price > total > sums 5 items 0ms
+ ✓ vt/price.spec.mjs > price > total > sums 6 items 0ms
+ ✓ vt/price.spec.mjs > price > total > sums 7 items 0ms
+ ✓ vt/price.spec.mjs > price > total > sums 8 items 0ms
+ ✓ vt/price.spec.mjs > price > total > sums 9 items 0ms
+ ✓ vt/price.spec.mjs > price > total > sums 10 items 0ms
+ ✓ vt/price.spec.mjs > price > total > sums 11 items 0ms
+ ✓ vt/price.spec.mjs > price > tax > adds tax 1ms
+ ✓ vt/price.spec.mjs > price > tax > throws an error without items 1ms
+
+ Test Files  8 passed (8)
+      Tests  112 passed (112)
+   Start at  15:49:02
+   Duration  424ms (transform 85ms, setup 0ms, collect 235ms, tests 34ms, environment 1ms, prepare 524ms)
+

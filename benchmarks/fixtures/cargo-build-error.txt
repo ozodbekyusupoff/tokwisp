@@ -1,0 +1,71 @@
+   Compiling ledger v0.3.0 (/home/dev/app/ledger)
+error[E0308]: mismatched types
+  --> src/journal.rs:37:22
+   |
+37 |     let total: u32 = entry.value;
+   |                ---   ^^^^^^^^^^^ expected `u32`, found `i64`
+   |                |
+   |                expected due to this
+   |
+help: you can convert an `i64` to a `u32` and panic if the converted value doesn't fit
+   |
+37 |     let total: u32 = entry.value.try_into().unwrap();
+   |                                 ++++++++++++++++++++
+
+error[E0609]: no field `name` on type `&Journal`
+  --> src/journal.rs:38:22
+   |
+38 |     let name = entry.name.clone();
+   |                      ^^^^ unknown field
+   |
+   = note: available fields are: `id`, `value`
+
+error[E0425]: cannot find function `missing_function` in this scope
+  --> src/journal.rs:42:5
+   |
+42 |     missing_function(total);
+   |     ^^^^^^^^^^^^^^^^ not found in this scope
+
+error[E0308]: mismatched types
+   --> src/journal.rs:43:8
+    |
+ 43 |     Ok("done")
+    |     -- ^^^^^^ expected `u32`, found `&str`
+    |     |
+    |     arguments to this enum variant are incorrect
+    |
+help: the type constructed contains `&'static str` due to the type of the argument passed
+   --> src/journal.rs:43:5
+    |
+ 43 |     Ok("done")
+    |     ^^^------^
+    |        |
+    |        this argument influences the type of `Ok`
+note: tuple variant defined here
+   --> /home/dev/.rustup/toolchains/stable-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/result.rs:562:5
+    |
+562 |     Ok(#[stable(feature = "rust1", since = "1.0.0")] T),
+    |     ^^
+
+warning: variable does not need to be mutable
+  --> src/report.rs:37:9
+   |
+37 |     let mut unused = 0;
+   |         ----^^^^^^
+   |         |
+   |         help: remove this `mut`
+   |
+   = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `unused`
+  --> src/report.rs:37:9
+   |
+37 |     let mut unused = 0;
+   |         ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_unused`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+Some errors have detailed explanations: E0308, E0425, E0609.
+For more information about an error, try `rustc --explain E0308`.
+warning: `ledger` (lib) generated 2 warnings
+error: could not compile `ledger` (lib) due to 4 previous errors; 2 warnings emitted

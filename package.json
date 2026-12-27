@@ -1,0 +1,12 @@
+{
+  "name": "tokwisp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Fewer tokens. Same intelligence. Local-first token optimizer for AI coding agents.",
+  "license": "MIT",
+  "homepage": "https://tokwisp.web.app",
+  "repository": { "type": "git", "url": "git+https://github.com/ozodbekyusupoff/tokwisp.git" },
+  "bin": { "tokwisp": "packages/installer/bin/tokwisp.js", "tw": "packages/installer/bin/tokwisp.js" },
+  "files": ["packages/installer/bin", "packages/installer/package.json"],
+  "engines": { "node": ">=18" }
+}

@@ -1,0 +1,40 @@
+a816260 Cover coupon edge cases
+4c7c7d7 Move config into one file
+72cf096 Bump express to 4.19
+9d76a9a Document the webhook format
+d5dc932 Handle empty address book
+1116650 Speed up search index build
+9ca932b Drop support for Node 16
+c2d2c0d Rename cart helpers
+5560624 Fix rounding error in tax totals
+5302563 Add retry to upload queue
+a02d38b Cover coupon edge cases
+0dd7db0 Move config into one file
+f264b2d Bump express to 4.19
+3c3712e Document the webhook format
+a42bb06 Handle empty address book
+2148a4e Speed up search index build
+8dd8170 Drop support for Node 16
+5940288 Rename cart helpers
+2e551f2 Fix rounding error in tax totals
+cd7b2c4 Add retry to upload queue
+1ba167d Cover coupon edge cases
+4b8027f Move config into one file
+b1403b9 Bump express to 4.19
+556140d Document the webhook format
+2837d9e Handle empty address book
+99158d9 Speed up search index build
+d6db8a9 Drop support for Node 16
+725f4c5 Rename cart helpers
+546d6e2 Fix rounding error in tax totals
+2a07284 Add retry to upload queue
+04047c1 Cover coupon edge cases
+682b44f Move config into one file
+9dca831 Bump express to 4.19
+fea2caa Document the webhook format
+b3399d2 Handle empty address book
+dd75e2c Speed up search index build
+a954184 Drop support for Node 16
+6161b8f Rename cart helpers
+b1c64cb Fix rounding error in tax totals
+1179128 Add retry to upload queue

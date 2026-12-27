@@ -1,0 +1,39 @@
+---
+import demo from '../data/demo-analytics.json';
+import { int, pct, percent } from '../lib/format.ts';
+const days = demo.days as [string, number, number][];
+const sources = demo.sources as [string, number, number][];
+const sum = (i: 1 | 2) => days.reduce((n, d) => n + d[i], 0);
+const max = Math.max(...days.map((d) => d[1]));
+const smax = Math.max(...sources.map((d) => d[1]));
+const k = (n: number) => `${Math.round(n / 1000)}K`;
+---
+<section class="section border-y border-line bg-surface" id="analytics">
+  <div class="wrap">
+    <div class="mb-12 grid items-end gap-6 lg:grid-cols-[1fr_26rem]">
+      <h2 class="h2">Find out where every token goes.</h2>
+      <p class="lead"><code>tw dashboard</code> opens a page on your own machine: by day, by tool, by project, by model. It works offline.</p>
+    </div>
+    <figure>
+      <div class="grid gap-x-16 gap-y-12 border-y border-line py-10 lg:grid-cols-[1.4fr_1fr]">
+        <div>
+          <p class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1"><span class="font-display text-lg font-medium">Tool output this week</span><span class="num text-sm text-muted">{int(sum(1))} tokens printed, {int(sum(2))} sent, {percent(pct(sum(1), sum(2)))} fewer</span></p>
+          <ol class="mt-8 grid grid-cols-7 gap-2 sm:gap-4">
+            {days.map(([day, a, b]) => (
+              <li><svg viewBox="0 0 10 100" preserveAspectRatio="none" class="h-56 w-full" aria-hidden="true"><rect y={100 - (a / max) * 100} width="10" height={(a / max) * 100} fill="#2a2e3a" /><rect y={100 - (b / max) * 100} width="10" height={(b / max) * 100} fill="#8b5cf6" /></svg>
+              <span class="mt-2 block text-center text-sm text-muted">{day}<span class="sr-only">: {int(a)} tokens printed, {int(b)} sent</span></span></li>
+            ))}
+          </ol>
+          <p class="mt-5 flex gap-6 text-sm text-muted"><span class="flex items-center gap-2"><svg width="12" height="12" aria-hidden="true"><rect width="12" height="12" fill="#8b5cf6" /></svg>Sent to the agent</span><span class="flex items-center gap-2"><svg width="12" height="12" aria-hidden="true"><rect width="12" height="12" fill="#3b4050" /></svg>Left out</span></p>
+        </div>
+        <div>
+          <p class="font-display text-lg font-medium">By tool</p>
+          <dl class="mt-8 space-y-6">
+            {sources.map(([name, a, b]) => <div><dt class="flex justify-between text-sm"><code>{name}</code><span class="num text-muted">{k(a)} → {k(b)}</span></dt><dd class="mt-2"><svg viewBox="0 0 100 3" preserveAspectRatio="none" class="h-2.5 w-full" aria-hidden="true"><rect width={(a / smax) * 100} height="3" fill="#2a2e3a" /><rect width={(b / smax) * 100} height="3" fill="#8b5cf6" /></svg></dd></div>)}
+          </dl>
+        </div>
+      </div>
+      <figcaption class="mt-4 text-sm text-muted"><strong class="font-medium text-text">Demo data.</strong> These numbers are invented to show the layout. They are not a result. Try the same view with <code>tw dashboard --demo</code>.</figcaption>
+    </figure>
+  </div>
+</section>

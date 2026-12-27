@@ -1,0 +1,223 @@
+-- task.json --
+{"category": "Rust compile errors", "own": "cargo test -q", "broken": true}
+-- prompt --
+I moved the word index from `String` keys to borrowed `&str` keys to save memory, and now it does not compile. Finish the change: `cargo test` must pass, `Index` keeps borrowing from the text (no `String` keys and no leaking), and the functions keep doing what their comments say.
+-- repo/Cargo.toml --
+[package]
+name = "wordindex"
+version = "0.2.0"
+edition = "2024"
+-- repo/src/lib.rs --
+//! An index of the words in a text.
+mod index;
+mod query;
+
+pub use index::{Index, Place};
+pub use query::{best, common};
+-- repo/src/index.rs --
+use std::collections::HashMap;
+
+/// Where a word starts: line and column, both from 1. Columns count characters.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+pub struct Place {
+    pub line: usize,
+    pub column: usize,
+}
+
+/// All places of all words. Words are runs of letters and digits, compared as they are written.
+#[derive(Debug, Default)]
+pub struct Index {
+    places: HashMap<&str, Vec<Place>>,
+}
+
+impl Index {
+    pub fn new(text: &str) -> Self {
+        let mut index = Index::default();
+        for (number, line) in text.lines().enumerate() {
+            index.add_line(number + 1, line);
+        }
+        index
+    }
+
+    fn add_line(&mut self, number: usize, line: &str) {
+        let mut start = None;
+        for (at, c) in line.char_indices().chain([(line.len(), ' ')]) {
+            match (c.is_alphanumeric(), start) {
+                (true, None) => start = Some(at),
+                (false, Some(from)) => {
+                    let column = line[..from].chars().count() + 1;
+                    self.places.entry(&line[from..at]).or_default().push(Place { line: number, column });
+                    start = None;
+                }
+                _ => {}
+            }
+        }
+    }
+
+    /// The places of a word, in the order of the text.
+    pub fn places(&self, word: &str) -> &[Place] {
+        self.places.get(word).unwrap_or_default()
+    }
+
+    /// Every word with its number of places.
+    pub fn counts(&self) -> impl Iterator<Item = (&str, usize)> {
+        self.places.iter().map(|(word, places)| (word, places.len()))
+    }
+
+    /// Joins two indexes. Places of `other` come after `lines` more lines.
+    pub fn merge(&mut self, other: Index, lines: usize) {
+        for (word, places) in &other.places {
+            let known = self.places.entry(word).or_default();
+            for place in places {
+                place.line += lines;
+                known.push(place);
+            }
+        }
+    }
+}
+-- repo/src/query.rs --
+use crate::Index;
+
+/// The most frequent words, most frequent first, words with the same number in alphabetical order.
+pub fn best(index: &Index, limit: usize) -> Vec<(&str, usize)> {
+    let mut all = index.counts().collect();
+    all.sort_by(|a, b| b.1.cmp(&a.1).then(a.0.cmp(b.0)));
+    all.truncate(limit);
+    all
+}
+
+/// Words that are in both indexes, in alphabetical order. The result borrows from the first text only.
+pub fn common(a: &Index, b: &Index) -> Vec<&str> {
+    let mut words: Vec<_> = a.counts().map(|(w, _)| w).filter(|w| !b.places(w).is_empty()).collect();
+    words.sort_unstable();
+    words
+}
+-- repo/tests/index.rs --
+use wordindex::{Index, Place, best, common};
+
+#[test]
+fn places_are_lines_and_columns() {
+    let index = Index::new("one two\n two, één two");
+    assert_eq!(index.places("two"), [Place { line: 1, column: 5 }, Place { line: 2, column: 2 }, Place { line: 2, column: 11 }]);
+    assert!(index.places("three").is_empty());
+}
+
+#[test]
+fn best_is_sorted() {
+    assert_eq!(best(&Index::new("b a b c a b"), 2), [("b", 3), ("a", 2)]);
+}
+
+#[test]
+fn common_words() {
+    assert_eq!(common(&Index::new("x y z"), &Index::new("z x")), ["x", "z"]);
+}
+-- hidden/goal.rs --
+use wordindex::{Index, Place, best, common};
+
+#[test]
+fn merge_moves_the_places() {
+    let (first, second) = (String::from("a b"), String::from("b\nc b"));
+    let mut index = Index::new(&first);
+    index.merge(Index::new(&second), 1);
+    assert_eq!(index.places("b"), [Place { line: 1, column: 3 }, Place { line: 2, column: 1 }, Place { line: 3, column: 3 }]);
+    assert_eq!(index.places("c"), [Place { line: 3, column: 1 }]);
+}
+
+#[test]
+fn results_borrow_from_the_text_and_not_from_the_other_index() {
+    let text = String::from("tea for two tea");
+    let shared = {
+        let other_text = String::from("two tea");
+        let index = Index::new(&text);
+        let other = Index::new(&other_text);
+        assert_eq!(best(&index, 1), [("tea", 2)]);
+        let shared: Vec<String> = common(&index, &other).into_iter().map(String::from).collect();
+        shared
+    };
+    assert_eq!(shared, ["tea", "two"]);
+    let index = Index::new(&text);
+    let words = {
+        let other_text = String::from("two");
+        common(&index, &Index::new(&other_text))
+    };
+    assert_eq!(words, ["two"]);
+}
+
+#[test]
+fn unicode_columns_and_word_ends() {
+    let index = Index::new("éé x1\r\n\n-x1-");
+    assert_eq!(index.places("x1"), [Place { line: 1, column: 4 }, Place { line: 3, column: 2 }]);
+    assert_eq!(index.counts().count(), 2);
+}
+
+#[test]
+fn keys_are_borrowed() {
+    let code = std::fs::read_to_string("src/index.rs").unwrap();
+    assert!(!code.contains("HashMap<String") && !code.contains("leak") && !code.contains("unsafe") && !code.contains("HashMap<Cow"), "the keys are not borrowed");
+}
+-- solution/src/query.rs --
+use crate::Index;
+
+/// The most frequent words, most frequent first, words with the same number in alphabetical order.
+pub fn best<'t>(index: &Index<'t>, limit: usize) -> Vec<(&'t str, usize)> {
+    let mut all: Vec<_> = index.counts().collect();
+    all.sort_by(|a, b| b.1.cmp(&a.1).then(a.0.cmp(b.0)));
+    all.truncate(limit);
+    all
+}
+
+/// Words that are in both indexes, in alphabetical order. The result borrows from the first text only.
+pub fn common<'t>(a: &Index<'t>, b: &Index) -> Vec<&'t str> {
+    let mut words: Vec<_> = a.counts().map(|(w, _)| w).filter(|w| !b.places(w).is_empty()).collect();
+    words.sort_unstable();
+    words
+}
+-- edit/src/index.rs --
+<<<<
+pub struct Index {
+    places: HashMap<&str, Vec<Place>>,
+}
+
+impl Index {
+    pub fn new(text: &str) -> Self {
+====
+pub struct Index<'t> {
+    places: HashMap<&'t str, Vec<Place>>,
+}
+
+impl<'t> Index<'t> {
+    pub fn new(text: &'t str) -> Self {
+>>>>
+<<<<
+    fn add_line(&mut self, number: usize, line: &str) {
+====
+    fn add_line(&mut self, number: usize, line: &'t str) {
+>>>>
+<<<<
+        self.places.get(word).unwrap_or_default()
+====
+        self.places.get(word).map_or(&[], Vec::as_slice)
+>>>>
+<<<<
+    pub fn counts(&self) -> impl Iterator<Item = (&str, usize)> {
+        self.places.iter().map(|(word, places)| (word, places.len()))
+====
+    pub fn counts(&self) -> impl Iterator<Item = (&'t str, usize)> {
+        self.places.iter().map(|(word, places)| (*word, places.len()))
+>>>>
+<<<<
+    pub fn merge(&mut self, other: Index, lines: usize) {
+        for (word, places) in &other.places {
+            let known = self.places.entry(word).or_default();
+            for place in places {
+                place.line += lines;
+                known.push(place);
+            }
+        }
+====
+    pub fn merge(&mut self, other: Index<'t>, lines: usize) {
+        for (word, places) in other.places {
+            let known = self.places.entry(word).or_default();
+            known.extend(places.into_iter().map(|p| Place { line: p.line + lines, ..p }));
+        }
+>>>>

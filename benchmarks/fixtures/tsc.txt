@@ -1,0 +1,32 @@
+ts/address.ts(4,43): error TS2339: Property 'quantity' does not exist on type 'Item'.
+ts/address.ts(5,3): error TS2322: Type 'number' is not assignable to type 'string'.
+ts/address.ts(7,39): error TS2322: Type 'string' is not assignable to type 'number'.
+ts/address.ts(10,10): error TS2304: Cannot find name 'missingAddress'.
+ts/cart.ts(4,43): error TS2339: Property 'quantity' does not exist on type 'Item'.
+ts/cart.ts(5,3): error TS2322: Type 'number' is not assignable to type 'string'.
+ts/cart.ts(7,36): error TS2322: Type 'string' is not assignable to type 'number'.
+ts/cart.ts(10,10): error TS2304: Cannot find name 'missingCart'.
+ts/coupon.ts(4,43): error TS2339: Property 'quantity' does not exist on type 'Item'.
+ts/coupon.ts(5,3): error TS2322: Type 'number' is not assignable to type 'string'.
+ts/coupon.ts(7,38): error TS2322: Type 'string' is not assignable to type 'number'.
+ts/coupon.ts(10,10): error TS2304: Cannot find name 'missingCoupon'.
+ts/order.ts(4,43): error TS2339: Property 'quantity' does not exist on type 'Item'.
+ts/order.ts(5,3): error TS2322: Type 'number' is not assignable to type 'string'.
+ts/order.ts(7,37): error TS2322: Type 'string' is not assignable to type 'number'.
+ts/order.ts(10,10): error TS2304: Cannot find name 'missingOrder'.
+ts/price.ts(4,43): error TS2339: Property 'quantity' does not exist on type 'Item'.
+ts/price.ts(5,3): error TS2322: Type 'number' is not assignable to type 'string'.
+ts/price.ts(7,37): error TS2322: Type 'string' is not assignable to type 'number'.
+ts/price.ts(10,10): error TS2304: Cannot find name 'missingPrice'.
+ts/search.ts(4,43): error TS2339: Property 'quantity' does not exist on type 'Item'.
+ts/search.ts(5,3): error TS2322: Type 'number' is not assignable to type 'string'.
+ts/search.ts(7,38): error TS2322: Type 'string' is not assignable to type 'number'.
+ts/search.ts(10,10): error TS2304: Cannot find name 'missingSearch'.
+ts/stock.ts(4,43): error TS2339: Property 'quantity' does not exist on type 'Item'.
+ts/stock.ts(5,3): error TS2322: Type 'number' is not assignable to type 'string'.
+ts/stock.ts(7,37): error TS2322: Type 'string' is not assignable to type 'number'.
+ts/stock.ts(10,10): error TS2304: Cannot find name 'missingStock'.
+ts/user.ts(4,43): error TS2339: Property 'quantity' does not exist on type 'Item'.
+ts/user.ts(5,3): error TS2322: Type 'number' is not assignable to type 'string'.
+ts/user.ts(7,36): error TS2322: Type 'string' is not assignable to type 'number'.
+ts/user.ts(10,10): error TS2304: Cannot find name 'missingUser'.

@@ -1,0 +1,86 @@
+{
+  "description": "Shortens long tool output before Claude reads it.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "eval 'set -- claude-code pre-tool-use; f=$CLAUDE_PLUGIN_ROOT/hooks/tokwisp.sh; [ -r \"$f\" ] || exit 0; . \"$f\"'; tokwisp hook claude-code pre-tool-use; exit 0",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "^(Bash|Read|Grep|WebFetch|Agent|Task|mcp__(?!plugin_tokwisp_).*)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "eval 'set -- claude-code post-tool-use; f=$CLAUDE_PLUGIN_ROOT/hooks/tokwisp.sh; [ -r \"$f\" ] || exit 0; . \"$f\"'; tokwisp hook claude-code post-tool-use; exit 0",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "eval 'set -- claude-code session-start; f=$CLAUDE_PLUGIN_ROOT/hooks/tokwisp.sh; [ -r \"$f\" ] || exit 0; . \"$f\"'; tokwisp hook claude-code session-start; exit 0",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "eval 'set -- claude-code pre-compact; f=$CLAUDE_PLUGIN_ROOT/hooks/tokwisp.sh; [ -r \"$f\" ] || exit 0; . \"$f\"'; tokwisp hook claude-code pre-compact; exit 0",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "eval 'set -- claude-code stop; f=$CLAUDE_PLUGIN_ROOT/hooks/tokwisp.sh; [ -r \"$f\" ] || exit 0; . \"$f\"'; tokwisp hook claude-code stop; exit 0",
+            "timeout": 30,
+            "async": true
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "eval 'set -- claude-code subagent-stop; f=$CLAUDE_PLUGIN_ROOT/hooks/tokwisp.sh; [ -r \"$f\" ] || exit 0; . \"$f\"'; tokwisp hook claude-code subagent-stop; exit 0",
+            "timeout": 30,
+            "async": true
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "eval 'set -- claude-code session-end; f=$CLAUDE_PLUGIN_ROOT/hooks/tokwisp.sh; [ -r \"$f\" ] || exit 0; . \"$f\"'; tokwisp hook claude-code session-end; exit 0",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
