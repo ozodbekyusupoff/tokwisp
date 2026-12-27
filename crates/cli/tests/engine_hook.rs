@@ -373,6 +373,11 @@ fn other_tools_keep_their_shape() {
         .is_none());
 }
 
+/// How a wrapped command names the program: forward slashes, so that Git Bash and PowerShell both take it unquoted.
+fn shell_bin() -> String {
+    BIN.replace('\\', "/")
+}
+
 fn pre(w: &World, mode: &str, command: &str) -> Value {
     json!({"session_id": "s1", "cwd": w.project, "permission_mode": mode, "hook_event_name": "PreToolUse", "tool_name": "Bash",
         "tool_input": {"command": command, "description": "Run tests", "timeout": 120000}})
@@ -393,7 +398,7 @@ fn noisy_commands_are_wrapped_only_where_no_prompt_or_rule_is_affected() {
     let r = w.hook("claude", "PreToolUse", &free).unwrap();
     assert_eq!(
         r["hookSpecificOutput"]["updatedInput"],
-        json!({"command": format!("{BIN} run -- npm test"), "description": "Run tests", "timeout": 120000})
+        json!({"command": format!("{} run -- npm test", shell_bin()), "description": "Run tests", "timeout": 120000})
     );
     assert!(r["hookSpecificOutput"].get("permissionDecision").is_none());
     assert!(w
@@ -473,7 +478,7 @@ fn noisy_commands_are_wrapped_only_where_no_prompt_or_rule_is_affected() {
 #[test]
 fn other_agents_get_their_own_shapes() {
     let w = World::new();
-    let wrapped = format!("{BIN} run -- cargo test");
+    let wrapped = format!("{} run -- cargo test", shell_bin());
     w.ok(&["config", "set", "wrap", "auto"]);
     let codex = json!({"session_id": "c", "cwd": w.project, "permission_mode": "bypassPermissions", "tool_name": "Bash", "tool_input": {"command": "cargo test"}});
     assert_eq!(

@@ -225,7 +225,12 @@ impl Hook<'_> {
             _ => return None,
         }
         let command = input.get("command")?.as_str()?;
-        let new = wrap::rewrite(command, &std::env::current_exe().ok()?)?;
+        let me = crate::cmd::core::shell_path(&std::env::current_exe().ok()?);
+        // Codex on Windows may hand the command to PowerShell, where a quoted path is a string and not a program.
+        if cfg!(windows) && self.who.agent == "codex" && wrap::quote(&me) != me {
+            return None;
+        }
+        let new = wrap::rewrite(command, std::path::Path::new(&me))?;
         let argv = wrap::argv_of(command)?;
         let program = argv.first()?;
         if self.ctx.excluded(program)

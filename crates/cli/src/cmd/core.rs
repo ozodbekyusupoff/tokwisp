@@ -206,7 +206,7 @@ pub fn me() -> &'static str {
 }
 
 /// With `/` on Windows too, so that neither Git Bash nor PowerShell needs quotes for a plain path.
-fn shell_path(p: &Path) -> String {
+pub fn shell_path(p: &Path) -> String {
     let p = p.to_string_lossy();
     if cfg!(windows) {
         p.replace('\\', "/")
